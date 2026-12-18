@@ -237,7 +237,7 @@
      quick reopen or a fresh install minutes after the last
      use skipped the loading screen entirely. Both are gone,
      and the heartbeat key is cleared below. */
-  window.__twBuild = "2026-12-18-assets-base";
+  window.__twBuild = "2026-12-18-smooth";
   /* Monotonic build sequence for the automatic update
      system (see the twMasterData block and the auto-update
      section near the end of the main script). Bump this by
@@ -247,7 +247,7 @@
      slug can sort earlier), so this number is what an
      installed copy compares against the published master to
      decide whether a newer master exists. */
-  window.__twSeq = 21;
+  window.__twSeq = 22;
   /* ---------- app-code auto-update (18 Dec 2026) ----------
      Nathan's ask: "Make auto update app code." Until now the
      launch check pulled only family DATA (the master delta);
@@ -1315,7 +1315,7 @@
        its scroll area ends above the bottom inset */
     max-height:calc(100vh - 76px - env(safe-area-inset-top,0px)
       - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    max-height:calc(100dvh - 76px - env(safe-area-inset-top,0px)
+    max-height:calc(100svh - 76px - env(safe-area-inset-top,0px)
       - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     overflow:auto;overscroll-behavior:contain;
     background-color:#2b1a0d;
@@ -1521,8 +1521,8 @@
     animation:xmas-twinkle 1.7s ease-in-out infinite alternate;
     animation-delay:var(--d,0s)}
   @keyframes xmas-twinkle{
-    from{opacity:1;filter:brightness(1.18)}
-    to{opacity:.5;filter:brightness(.72)}}
+    from{opacity:1}
+    to{opacity:.45}}
   @media (prefers-reduced-motion:reduce){
     .xmas-lights i{animation:none;opacity:1;filter:none}}
   /* the same string of lights frames the card in the pinch viewer:
@@ -1882,7 +1882,7 @@
      never clip either side. */
   .search-results{position:fixed;left:50%;transform:translateX(-50%);
     z-index:35;width:min(350px,calc(100vw - 24px));
-    max-height:min(56dvh,460px);
+    max-height:min(56svh,460px);
     overflow:auto;padding:6px;border-radius:16px;
     border:2px solid #8a5a1c;color:#2b1608;
     background-image:var(--treasure-sm),
@@ -1945,7 +1945,7 @@
     box-shadow:var(--shadow);overflow:hidden;
     /* title + compact toolbar + tree fill the first screen: no
        scrolling down to reach the tree, on phone or desktop */
-    height:calc(100vh - 196px);height:calc(100dvh - 196px);
+    height:calc(100vh - 196px);height:calc(100svh - 196px);
     min-height:400px;max-height:920px;
     overscroll-behavior:none;
     /* pan/zoom is one GPU transform on the chart, map-style; the fixed
@@ -2158,9 +2158,9 @@
        frame on a phone and fills it side to side on desktop,
        with no empty sky band around the tree */
     width:min(100%,calc((100vh - 196px)*var(--scene-aspect,.96)));
-    width:min(100%,calc((100dvh - 196px)*var(--scene-aspect,.96)));
+    width:min(100%,calc((100svh - 196px)*var(--scene-aspect,.96)));
     height:auto;aspect-ratio:var(--scene-aspect,.96);
-    max-height:calc(100vh - 196px);max-height:calc(100dvh - 196px);
+    max-height:calc(100vh - 196px);max-height:calc(100svh - 196px);
     margin-left:auto;margin-right:auto;
     clip-path:polygon(
       14px 5px, 7% 1px, 15% 6px, 24% 2px, 33% 7px, 42% 2px, 51% 6px,
@@ -2945,7 +2945,7 @@
        tall — the hollow takes what's left after the frame rails
        (15px + 17px borders, 1px + 2px padding) */
     max-height:calc(75vh - 35px);
-    max-height:calc(75dvh - 35px);overflow:auto;overscroll-behavior:contain;
+    max-height:calc(75svh - 35px);overflow:auto;overscroll-behavior:contain;
     overflow-anchor:none;scrollbar-gutter:stable}
   /* bubble furniture recoloured for the wooden hollow */
   .sheet .frame .vitals{background:rgba(0,0,0,.3);border-color:rgba(246,179,82,.3)}
@@ -3186,7 +3186,7 @@
   .sheet .pending-photo .pending-thumb{display:block;margin:0 auto;padding:0;border:none;
     background:none;cursor:zoom-in;width:100%;max-width:100%}
   .sheet .pending-photo img{display:block;width:100%;height:auto;
-    max-height:min(62dvh,560px);object-fit:contain;border-radius:8px;
+    max-height:min(62svh,560px);object-fit:contain;border-radius:8px;
     background:rgba(0,0,0,.35)}
   .sheet .pending-photo label{display:block;font-weight:800;font-size:.9rem;margin:12px 0 6px}
   .sheet .pending-photo input{width:100%;min-height:48px;border:1px solid var(--line);
@@ -3207,7 +3207,7 @@
   .sheet .rec{border:none;background:none;color:var(--ink);padding:0;
     text-align:left;cursor:zoom-in;width:100%}
   .sheet .rec img,.sheet .rec-main img{display:block;width:100%;
-    height:auto;max-height:min(68dvh,640px);object-fit:contain;
+    height:auto;max-height:min(68svh,640px);object-fit:contain;
     border-radius:8px;background:rgba(0,0,0,.35);
     box-shadow:inset 0 0 0 1px rgba(246,179,82,.18)}
   .sheet .rec small,.sheet .rec-main small{display:block;padding:2px 1px 0;color:var(--muted);
@@ -3298,7 +3298,7 @@
      gesture from fighting page scroll or browser page-zoom. The
      stage takes the card's spare height so a landscape recipe card
      has a tall area to pan across once zoomed in. */
-  .rec-viewer .rv-stage{flex:1 1 55%;min-height:min(52dvh,540px);
+  .rec-viewer .rv-stage{flex:1 1 55%;min-height:min(52svh,540px);
     position:relative;overflow:hidden;
     margin:4px 8px;border-radius:8px;background:rgba(0,0,0,.28);
     touch-action:none;overscroll-behavior:contain;cursor:grab}
@@ -3319,12 +3319,12 @@
   .rec-viewer .rv-stage.zoomed .rv-hint{opacity:0}
   /* the caption scrolls in its own band so a long certificate
      note can never squeeze the photo into a strip */
-  .rec-viewer .rv-cap{flex:0 1 auto;max-height:min(30dvh,300px);
+  .rec-viewer .rv-cap{flex:0 1 auto;max-height:min(30svh,300px);
     overflow-y:auto;overscroll-behavior:contain;
     padding:12px 14px 16px;max-width:940px;margin:0 auto;width:100%;
     overflow-wrap:break-word;line-height:1.45}
   @media (max-height:760px){
-    .rec-viewer .rv-cap{max-height:min(21dvh,210px)}}
+    .rec-viewer .rv-cap{max-height:min(21svh,210px)}}
   .rec-viewer .rv-cap h4{font-family:"Bitter",Georgia,serif;font-weight:900;font-size:1.15rem;margin:0 0 4px}
   .rec-viewer .rv-cap p{margin:0 0 4px;font-size:.95rem}
   .rec-viewer .rv-cap .rv-src{color:var(--muted);font-size:.85rem}
@@ -3470,7 +3470,7 @@
       - env(safe-area-inset-right,0px)));
     max-height:calc(100vh - 36px - env(safe-area-inset-top,0px)
       - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    max-height:calc(100dvh - 36px - env(safe-area-inset-top,0px)
+    max-height:calc(100svh - 36px - env(safe-area-inset-top,0px)
       - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     overflow:auto;overscroll-behavior:contain;
     appearance:none;-webkit-appearance:none;
@@ -3630,7 +3630,7 @@
        and its content scrolls within it */
     max-height:min(calc(100vh - 20px - env(safe-area-inset-top,0px)
       - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))),820px);
-    max-height:min(calc(100dvh - 20px - env(safe-area-inset-top,0px)
+    max-height:min(calc(100svh - 20px - env(safe-area-inset-top,0px)
       - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))),820px);
     overflow:auto;overflow-x:hidden;overscroll-behavior:contain;
     border:solid transparent;border-width:14px 9px 16px;overflow-wrap:break-word;
@@ -3645,7 +3645,7 @@
       calc(20px + env(safe-area-inset-left,0px))}
     .dialog{max-height:min(calc(100vh - 40px - env(safe-area-inset-top,0px)
         - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))),820px);
-      max-height:min(calc(100dvh - 40px - env(safe-area-inset-top,0px)
+      max-height:min(calc(100svh - 40px - env(safe-area-inset-top,0px)
         - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))),820px)}}
   .dialog h3{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.55rem;margin:0 0 4px}
   .dialog .sub2{color:var(--muted);margin:0 0 14px;font-size:.95rem}
@@ -3741,7 +3741,7 @@
       font-size:16px;padding:2px 10px}
     .zval{min-width:40px;font-size:clamp(12px,3.6vw,13.5px)}
     header .rings{right:-240px;top:-240px;opacity:.35}
-    .viewport{height:64vh;height:64dvh;min-height:380px}
+    .viewport{height:64vh;height:64svh;min-height:380px}
     .tree-viewport{height:auto;min-height:0}
   }
   /* ---------- full screen tree ----------
@@ -4705,6 +4705,75 @@
     body.printing-poster .poster-stage canvas{width:100%;height:auto;
       max-height:none}
   }
+  /* ---------- smoothing pass (seq 22, 18 Dec 2026) ----------
+     Nathan: "App is super glitchy now. On this day scroll
+     lag. Page glitches.. cuts out.." Nothing here changes
+     how anything looks at rest; it stops the page paying
+     for paint it is not showing:
+       - the perpetual animations (On This Day ticker,
+         header band and notes, Christmas bulbs) pause
+         while off screen, while the page is scrolling,
+         and while a dialog covers them, instead of
+         compositing full-width layers behind every
+         scroll (the ticker running under the On This
+         Day dialog was its scroll lag);
+       - scroll containers are promoted and hinted so
+         their scrolling is a compositor move, and the
+         sticky heads inside them wear a two-stop
+         gradient instead of the fourteen-layer map,
+         which repainted on every scroll frame;
+       - the ticker's edge fade is two gradient veils
+         instead of a mask over moving text;
+       - (content-visibility was tried for the
+         below-the-fold blocks and dropped: skipped
+         content painting in late on a fast scroll is
+         the same "cuts out" glitch being fixed);
+       - frame heights use svh (above), so browser
+         chrome sliding away mid-scroll no longer
+         resizes the tree and dialogs under the finger. */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;
+    overscroll-behavior-x:none}
+  html,body{overflow-x:clip}
+  .dialog,.sheet .inner,.place-viewer .pv-card,
+  .conflict-viewer .cv-card,.rec-viewer .rv-cap,
+  .search-results,#settingsMenu{
+    will-change:scroll-position;
+    -webkit-overflow-scrolling:touch}
+  .dialog,.place-viewer .pv-card,.conflict-viewer .cv-card{
+    transform:translate3d(0,0,0);
+    -webkit-backface-visibility:hidden;backface-visibility:hidden}
+  #menuBtn,#homeBtn{will-change:transform}
+  header,.otd-ticker{contain:layout style}
+  .dialog,.place-viewer .pv-card,.conflict-viewer .cv-card,
+  #settingsMenu,.search-results{
+    overflow-anchor:none;scrollbar-gutter:stable}
+  .otd-head,.conflict-viewer .cv-bar{
+    background-image:linear-gradient(180deg,#3a2511,#2b1a0d)}
+  .sheet .row{
+    background-image:linear-gradient(180deg,#3a2511,#2e1c0d)}
+  .otd-ticker-viewport{position:relative;
+    -webkit-mask-image:none;mask-image:none}
+  .otd-ticker-viewport::before,.otd-ticker-viewport::after{
+    content:"";position:absolute;top:0;bottom:0;z-index:1;
+    pointer-events:none}
+  .otd-ticker-viewport::before{left:0;width:18px;
+    background:linear-gradient(90deg,#2b1a0d,rgba(43,26,13,0))}
+  .otd-ticker-viewport::after{right:0;width:26px;
+    background:linear-gradient(270deg,#2b1a0d,rgba(43,26,13,0))}
+  @media (prefers-reduced-motion:reduce){
+    .otd-ticker-viewport::before,.otd-ticker-viewport::after{
+      display:none}}
+  html.tw-scrolling .otd-ticker-track,
+  html.tw-overlay-open .otd-ticker-track,
+  .otd-ticker.tw-anim-paused .otd-ticker-track,
+  html.tw-scrolling .title-inst,
+  html.tw-overlay-open .title-inst,
+  header.tw-anim-paused .title-inst,
+  html.tw-scrolling header .header-note,
+  html.tw-overlay-open header .header-note,
+  header.tw-anim-paused .header-note,
+  .xmas-lights.tw-anim-paused i{
+    animation-play-state:paused}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet.open .inner,.sheet.open .frame{animation:none}
     .title-inst,header .header-note{animation:none}}
 </style>
@@ -6202,7 +6271,7 @@
           aria-label="View larger: Cookbook — My Favorite Recipes by Sharon E Steck">
           <img src="assets/sharon-cookbook-cover.jpg"
             alt="Cookbook — My Favorite Recipes by Sharon E Steck, with strawberry pies on the cover"
-            decoding="async">
+            loading="lazy" decoding="async">
         </button>
         <button type="button" class="recipe-delete" id="recipesCoverDelete">Delete photo</button>
       </div>
@@ -6477,7 +6546,7 @@
           are no longer how updates reach anyone.
      =========================================================== -->
 <script type="application/json" id="twMasterData">
-{"twMaster":1,"build":"2026-12-18-assets-base","seq":21,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
+{"twMaster":1,"build":"2026-12-18-smooth","seq":22,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
 </script>
 
 <script>
@@ -13273,10 +13342,28 @@ document.addEventListener("pointerdown", function(e){
 });
 /* rotation / resize: keep the same point of the tree centred */
 var resizeRaf = null;
+var lastWinW = window.innerWidth, lastWinH = window.innerHeight;
 window.addEventListener("resize", function(){
   if(resizeRaf) return;
   resizeRaf = requestAnimationFrame(function(){
     resizeRaf = null;
+    /* the browser chrome sliding in and out while the page
+       scrolls fires resize with only the height wobbling:
+       the svh-sized frames did not change, so re-fitting
+       the tree and re-measuring every open bubble for it
+       was pure scroll jank. Rotation and the keyboard
+       change the width or move the height far more, and
+       still take the full path below. */
+    var winW = window.innerWidth, winH = window.innerHeight;
+    var chromeWobble = winW === lastWinW &&
+      Math.abs(winH - lastWinH) <= 160 &&
+      !(typeof fsActive !== "undefined" && fsActive);
+    lastWinW = winW; lastWinH = winH;
+    if(chromeWobble){
+      bubbleRectDirty = true;
+      if(sheet.classList.contains("open")) queueBubblePosition();
+      return;
+    }
     [views.tree, views.chart].forEach(function(a){
       if(a.vp.hidden || !a.w) return;
       var oldW = a.vpW, oldH = a.vpH;
@@ -14291,8 +14378,10 @@ function closeBubble(refit){
   if(window.__twSaveSession) window.__twSaveSession();
 }
 document.addEventListener("scroll", function(){
-  bubbleRectDirty = true; queueBubblePosition();
-}, true);
+  bubbleRectDirty = true;
+  if(sheet.classList.contains("open") || pendingBubbleOpen)
+    queueBubblePosition();
+}, {capture:true, passive:true});
 /* resize is handled with the navigation resize listener above */
 document.addEventListener("pointerdown", function(e){
   if(!sheet.classList.contains("open") && !pendingBubbleOpen) return;
@@ -27415,6 +27504,21 @@ function twSaveSession(){
       conflictIndex: conflictIndex,
       s: a ? a.s : 0, tx: a ? a.tx : 0, ty: a ? a.ty : 0
     };
+    /* the two-second heartbeat only rewrites storage when
+       the place actually changed (or the stamp needs its
+       freshness renewed): synchronous localStorage writes
+       on a timer were a periodic hitch mid-scroll, and the
+       restore window is 90s, so renewing every 20s keeps
+       a live stamp with a tenth of the writes */
+    var sig = JSON.stringify([stamp.build, stamp.view,
+      stamp.branch, stamp.personId, stamp.overlay,
+      stamp.placeId, stamp.conflictIndex,
+      Math.round(stamp.s * 1000), Math.round(stamp.tx),
+      Math.round(stamp.ty)]);
+    if(sig === twSaveSession._sig &&
+       Date.now() - (twSaveSession._at || 0) < 20000) return;
+    twSaveSession._sig = sig;
+    twSaveSession._at = Date.now();
     var raw = JSON.stringify(stamp);
     /* three copies, because no single store survives every
        reboot (see the head script): localStorage can lose
@@ -27450,6 +27554,76 @@ document.addEventListener("visibilitychange", function(){
   if(document.hidden) twSaveSession();
 });
 window.addEventListener("pagehide", twSaveSession);
+
+
+/* ---------- smoothing pass (seq 22) ----------
+   Pause the perpetual animations whenever nobody can see
+   them: off screen (IntersectionObserver on the header,
+   the ticker, and each string of Christmas bulbs), while
+   the page itself is scrolling, and while a dialog covers
+   the home page. The CSS half lives at the end of the
+   main stylesheet; this only toggles the classes. */
+(function(){
+  var root = document.documentElement;
+  /* any scroll, page or dialog, stills the ticker and the
+     header band until the finger's momentum settles */
+  var scrollTimer = null;
+  document.addEventListener("scroll", function(){
+    if(!root.classList.contains("tw-scrolling"))
+      root.classList.add("tw-scrolling");
+    if(scrollTimer) clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function(){
+      scrollTimer = null;
+      root.classList.remove("tw-scrolling");
+    }, 140);
+  }, {capture:true, passive:true});
+  /* a dialog over the home page stills everything behind
+     it; the bulbs inside a dialog are left to the
+     IntersectionObserver below, so they keep twinkling */
+  var overlayRaf = false;
+  function syncOverlay(){
+    overlayRaf = false;
+    var open = !!document.querySelector(
+      ".overlay.open,.rec-viewer.open,.place-viewer.open," +
+      ".conflict-viewer.open,#sheet.open");
+    if(open !== root.classList.contains("tw-overlay-open"))
+      root.classList.toggle("tw-overlay-open", open);
+    watchLights();
+  }
+  function queueSync(){
+    if(overlayRaf) return;
+    overlayRaf = true;
+    requestAnimationFrame(syncOverlay);
+  }
+  var io = ("IntersectionObserver" in window)
+    ? new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          en.target.classList.toggle(
+            "tw-anim-paused", !en.isIntersecting);
+        });
+      }, {rootMargin:"80px"})
+    : null;
+  function watch(el){
+    if(el && io && !el.classList.contains("tw-observed")){
+      el.classList.add("tw-observed");
+      io.observe(el);
+    }
+  }
+  function watchLights(){
+    document.querySelectorAll(".xmas-lights")
+      .forEach(watch);
+  }
+  watch(document.querySelector("header"));
+  watch(document.getElementById("otdTicker"));
+  watchLights();
+  if("MutationObserver" in window){
+    new MutationObserver(queueSync).observe(document.body, {
+      attributes:true, attributeFilter:["class"],
+      childList:true, subtree:true
+    });
+  }
+  syncOverlay();
+})();
 
 /* ---------- first render ---------- */
 views.chart.s = window.innerWidth < 560 ? 0.62 : 0.85;
