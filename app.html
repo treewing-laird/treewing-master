@@ -237,7 +237,7 @@
      quick reopen or a fresh install minutes after the last
      use skipped the loading screen entirely. Both are gone,
      and the heartbeat key is cleared below. */
-  window.__twBuild = "2026-12-18-code-auto-update";
+  window.__twBuild = "2026-12-18-code-local-assets";
   /* Monotonic build sequence for the automatic update
      system (see the twMasterData block and the auto-update
      section near the end of the main script). Bump this by
@@ -247,7 +247,7 @@
      slug can sort earlier), so this number is what an
      installed copy compares against the published master to
      decide whether a newer master exists. */
-  window.__twSeq = 16;
+  window.__twSeq = 18;
   /* ---------- app-code auto-update (18 Dec 2026) ----------
      Nathan's ask: "Make auto update app code." Until now the
      launch check pulled only family DATA (the master delta);
@@ -259,12 +259,21 @@
          single-file build with every image inlined; that
          is too big for the update host and the Android
          bridge's 8 MB fetch cap);
-       - assets/   = the artifact assets folder, published
-         alongside it, because installed copies carry no
-         loose asset files (the export inlines them), so
-         fetched code has its relative asset paths pointed
-         at the update host before it is stored (see
-         twValidateAppHtml in the main script).
+       - assets/   = NOT fetched and NOT rewritten.
+         Installed copies bundle the assets folder beside
+         the code, and the swap is document.write on the
+         same file: origin, so fetched code keeps its
+         relative assets/ paths exactly as published and
+         they resolve against the bundled assets on the
+         device (see twValidateAppHtml in the main
+         script). Never point them at the update host:
+         that made every image depend on the network and
+         the GitHub copy staying in step. The trade-off:
+         a code update cannot bring a NEW asset file to
+         an installed copy — new or changed assets only
+         arrive with a fresh package install, so code
+         pushed through here must only reference assets
+         already bundled on devices.
      How a launch goes on an installed copy: this
      bootstrapper runs first. If a newer build's code is
      already cached on the device (IndexedDB, meta in
@@ -1224,7 +1233,8 @@
   .about-dialog .about-grade .swatch{flex:none;margin-top:3px}
   .about-dialog .about-build{color:var(--muted);font-size:13px;
     margin:16px 0 0;text-align:center}
-  /* Our Veterans: an honour roll reached from the menu — one
+  /* Our Veterans: an honour roll reached from the menu and
+     from the bubble underneath the tree — one
      serviceman after another down the panel, oldest first,
      each name tapping through to that person's bubble */
   .veterans-dialog{width:min(680px,100%)}
@@ -1256,6 +1266,35 @@
   .veterans-foot{font-size:clamp(14.5px,4.2vw,16.5px);line-height:1.55;
     color:var(--muted);margin:14px 0 2px;padding-top:14px;
     border-top:1px solid rgba(246,179,82,.35)}
+  /* the veterans bubble underneath the tree: a centred plaque
+     in the same root frame as the branch bubbles, tapping
+     through to the same honour roll the menu opens */
+  .veterans-bubble{display:block;width:min(780px,100%);
+    margin:22px auto 0;padding:16px 20px 18px;text-align:center;
+    color:var(--ink);background-color:#2b1a0d;background-clip:border-box;
+    border:solid transparent;border-width:14px 9px 16px;
+    border-image:url("assets/plaque-frame-small.webp") 89 104 89 104 / 19px 15px 21px / 4px 4px 4px stretch;
+    box-shadow:0 18px 48px rgba(0,0,0,.5),
+      inset 0 6px 20px rgba(0,0,0,.55),
+      inset 0 -7px 18px rgba(0,0,0,.5);
+    transition:filter .2s ease,transform .2s ease;
+    -webkit-tap-highlight-color:transparent}
+  .veterans-bubble:hover{filter:brightness(1.1)}
+  .veterans-bubble:active{transform:translateY(1px)}
+  .veterans-bubble:focus-visible{outline:3px solid var(--brass);
+    outline-offset:3px}
+  .veterans-bubble-title{display:block;
+    font-family:"Bitter",Georgia,serif;font-weight:900;
+    font-size:clamp(22px,6vw,30px);line-height:1.15}
+  .veterans-bubble-title .vet-star{color:var(--brass)}
+  .veterans-bubble-sub{display:block;margin-top:5px;
+    color:var(--brass);font-weight:700;
+    font-size:clamp(14px,4vw,16px);line-height:1.45}
+  .veterans-bubble-names{display:block;margin-top:8px;
+    color:var(--muted);font-size:clamp(13.5px,3.9vw,15px);
+    line-height:1.55;overflow-wrap:break-word}
+  @media (prefers-reduced-motion:reduce){
+    .veterans-bubble{transition:none}}
   /* Sharon's Recipes: cookbook cover up top, then one bold recipe
      card after another down the panel. Tapping the cover or a card
      opens the same pinch-zoom photo viewer as every other photo. */
@@ -3533,6 +3572,7 @@
     .controls .tgroup{max-width:100%;min-width:0}
     .controls .tgroup.zoom{order:2;margin-top:6px}
     .view-stage{order:3;min-width:0}
+    .veterans-bubble{order:4}
     /* px-clamped like the bubble text, so a phone's system font
        scaling can't blow the trays wider than the screen */
     .zbtn{min-height:27px;padding:2px 7px;
@@ -3576,6 +3616,7 @@
   body.fs .home-intro,body.fs .legend,body.fs .hint,
   body.fs .edit-status,body.fs .aftertree,
   body.fs h2,body.fs .lede,body.fs .branch-vine,body.fs .notes,
+  body.fs .veterans-bubble,
   body.fs footer{display:none}
   body.fs .wrap{max-width:none;padding:0;height:100vh;height:100dvh;
     display:flex;flex-direction:column;position:relative}
@@ -5080,6 +5121,13 @@
     </div>
   </div>
 
+  <button class="veterans-bubble" id="veteransBubbleBtn" type="button"
+    aria-haspopup="dialog" aria-controls="veteransOverlay">
+    <span class="veterans-bubble-title"><span class="vet-star" aria-hidden="true">&#9733;</span> Our Veterans</span>
+    <span class="veterans-bubble-sub">Six men who wore a uniform &middot; colonial militia to the Army of 1962</span>
+    <span class="veterans-bubble-names">Capt. John Marsh &middot; Thomas D. Marsh &middot; Walter E. Marsh &middot; Gordon Pocock &middot; James Pocock &middot; Bill Laird</span>
+  </button>
+
   <div class="legend" id="timelineNoDates" hidden></div>
 
   <p class="hint" id="chartHint"></p>
@@ -6235,8 +6283,13 @@
           code/layout-only builds included, no exceptions —
           bumps seq (step 1) and publishes, in that same
           repo, app.html = the artifact index.html verbatim
-          (NOT the exported single-file build) plus any
-          changed files under assets/. Installed copies
+          (NOT the exported single-file build). Assets are
+          not part of the code pull: fetched code keeps its
+          relative assets/ paths and uses the assets folder
+          bundled with the installed copy, so a code-only
+          push must not reference asset files devices do
+          not already carry — new/changed assets ride the
+          next package install. Installed copies
           compare master seq to their running code seq: a
           newer seq fetches app.html, validates it against
           this block, caches it and swaps it in on launch,
@@ -6250,7 +6303,7 @@
           are no longer how updates reach anyone.
      =========================================================== -->
 <script type="application/json" id="twMasterData">
-{"twMaster":1,"build":"2026-12-18-code-auto-update","seq":16,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
+{"twMaster":1,"build":"2026-12-18-code-local-assets","seq":18,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
 </script>
 
 <script>
@@ -19150,7 +19203,8 @@ $("sourcesBtn").addEventListener("click", function(){
 });
 $("aboutBtn").addEventListener("click", openAbout);
 $("aboutCloseX").addEventListener("click", closeAbout);
-/* Our Veterans: the honour roll from the menu; a name tap
+/* Our Veterans: the honour roll from the menu and from the
+   bubble underneath the tree; a name tap
    closes the panel and glides to that person's bubble, the
    same flight a What's-new photo tap makes */
 function openVeterans(){
@@ -19168,6 +19222,7 @@ function closeVeterans(){
   $("veteransOverlay").classList.remove("open");
 }
 $("veteransBtn").addEventListener("click", openVeterans);
+$("veteransBubbleBtn").addEventListener("click", openVeterans);
 $("veteransCloseX").addEventListener("click", closeVeterans);
 document.querySelectorAll("[data-vet-person]").forEach(function(btn){
   btn.addEventListener("click", function(){
@@ -24646,14 +24701,12 @@ window.addEventListener("online", retryQueuedUpdates);
 var TW_MASTER_JSON_URL =
   "https://raw.githubusercontent.com/treewing-laird/treewing-master/main/master.json";
 /* the app code itself, same repo: app.html is this file
-   verbatim, and the published asset folder beside it is
-   where fetched code's relative asset paths are pointed
-   (installed copies carry no loose asset files — the
-   export inlines them into the baked build) */
+   verbatim. Its relative assets/ paths are left exactly
+   as they are — installed copies bundle the assets
+   folder, so they resolve locally on the device; they
+   are never rewritten to the update host */
 var TW_APP_HTML_URL =
   "https://raw.githubusercontent.com/treewing-laird/treewing-master/main/app.html";
-var TW_ASSET_BASE =
-  "https://raw.githubusercontent.com/treewing-laird/treewing-master/main/";
 var TW_PUBLISHED_URL =
   "https://muse.ai/s/family-tree-chart-x0t6xl8xoxbxhphxb/OWkJ1dT1BhCqXtComJoJJ4Mb57cetMX3Z29Z1rJSS1M";
 var TW_MASTER_APPLIED_KEY = "tw-master-applied";
@@ -25858,8 +25911,10 @@ function twCodeCacheMeta(){
   }catch(e){ return null; }
 }
 /* validate fetched code against the master that announced
-   it; returns the HTML ready to store (asset paths pointed
-   at the update host), or null for anything that is not
+   it; returns the HTML ready to store, byte for byte as
+   fetched — relative assets/ paths stay local so the
+   installed copy uses its bundled assets — or null for
+   anything that is not
    exactly that build. The updater-presence check protects
    the chain: a build that somehow lost the bootstrapper
    is refused, so one bad push can never strand every
@@ -25875,15 +25930,13 @@ function twValidateAppHtml(html, master){
   var embedded = twParseMasterHtml(html);
   if(!embedded || embedded.seq !== master.seq) return null;
   if(html.slice(-400).indexOf("</html>") === -1) return null;
-  /* point relative asset paths at the published asset
-     folder. The patterns are built in pieces so this
-     function's own source, once rewritten into the cached
-     copy, still matches the next build's relative paths. */
-  var A = "assets" + "/";
-  return html
-    .split('"' + A).join('"' + TW_ASSET_BASE + A)
-    .split("'" + A).join("'" + TW_ASSET_BASE + A)
-    .split("(" + A).join("(" + TW_ASSET_BASE + A);
+  /* store it verbatim: do NOT rewrite relative assets/
+     paths to the update host. The cached copy boots by
+     document.write on the installed copy's own file:
+     origin, so assets/... resolves against the assets
+     folder bundled with the app — local, offline, and
+     always in step with the package. */
+  return html;
 }
 /* fetch + cache + swap in the newer build's code.
    Resolves true only when the swap happened (the document
