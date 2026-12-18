@@ -237,7 +237,7 @@
      quick reopen or a fresh install minutes after the last
      use skipped the loading screen entirely. Both are gone,
      and the heartbeat key is cleared below. */
-  window.__twBuild = "2026-12-18-code-local-assets";
+  window.__twBuild = "2026-12-18-cross-rule";
   /* Monotonic build sequence for the automatic update
      system (see the twMasterData block and the auto-update
      section near the end of the main script). Bump this by
@@ -247,7 +247,7 @@
      slug can sort earlier), so this number is what an
      installed copy compares against the published master to
      decide whether a newer master exists. */
-  window.__twSeq = 18;
+  window.__twSeq = 19;
   /* ---------- app-code auto-update (18 Dec 2026) ----------
      Nathan's ask: "Make auto update app code." Until now the
      launch check pulled only family DATA (the master delta);
@@ -1003,10 +1003,18 @@
   .intro-rule::before,.intro-rule::after{content:"";flex:1;height:1px;
     background:linear-gradient(90deg,transparent,
       rgba(246,179,82,.75),transparent)}
-  .intro-rule span{flex:none;width:11px;height:11px;border-radius:50%;
-    background:#ffe2a3;
-    box-shadow:0 0 16px 5px rgba(255,205,110,.65),
-      0 0 44px 18px rgba(255,180,80,.28)}
+  /* a glowing gold cross on the rule, in place of the orb
+     that sat here before (Nathan, 18 Dec 2026) */
+  .intro-rule span{position:relative;flex:none;
+    width:16px;height:22px;
+    filter:drop-shadow(0 0 6px rgba(255,205,110,.8))
+      drop-shadow(0 0 16px rgba(255,180,80,.45))}
+  .intro-rule span::before,.intro-rule span::after{
+    content:"";position:absolute;border-radius:2px;
+    background:linear-gradient(180deg,#fff3d6,#ffe2a3 55%,#f6b352)}
+  .intro-rule span::before{left:50%;top:0;width:4px;height:100%;
+    transform:translateX(-50%)}
+  .intro-rule span::after{left:0;top:6px;width:100%;height:4px}
   .intro-copy{text-align:left;
     font-family:"Libre Caslon Text",Georgia,serif;
     font-size:clamp(1.02rem,2.6vw,1.14rem);line-height:1.65;
@@ -6303,7 +6311,7 @@
           are no longer how updates reach anyone.
      =========================================================== -->
 <script type="application/json" id="twMasterData">
-{"twMaster":1,"build":"2026-12-18-code-local-assets","seq":18,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
+{"twMaster":1,"build":"2026-12-18-cross-rule","seq":19,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
 </script>
 
 <script>
