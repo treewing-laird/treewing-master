@@ -237,7 +237,7 @@
      quick reopen or a fresh install minutes after the last
      use skipped the loading screen entirely. Both are gone,
      and the heartbeat key is cleared below. */
-  window.__twBuild = "2026-12-19-loadpage-share-ticker-smooth";
+  window.__twBuild = "2026-12-19-obituary-sweep";
   /* Monotonic build sequence for the automatic update
      system (see the twMasterData block and the auto-update
      section near the end of the main script). Bump this by
@@ -247,7 +247,7 @@
      slug can sort earlier), so this number is what an
      installed copy compares against the published master to
      decide whether a newer master exists. */
-  window.__twSeq = 51;
+  window.__twSeq = 55;
   window.__twCodeUpdater = 2;
   /* The ONLY reloads that skip the load page are the ones
      TreeWing itself asks for to rebuild the tree in place
@@ -3603,6 +3603,10 @@
     font-size:1rem;line-height:1.18}
   .sheet .child-grid .cmeta{display:block;color:var(--muted);font-size:.8rem;margin-top:2px;line-height:1.3}
   .sheet .sources{font-size:.88rem;color:var(--muted)}
+  .sheet .obit-block{margin:.9em 0;padding:.85em 1em;border:1px solid var(--line,rgba(120,90,40,.35));border-radius:10px;background:rgba(120,90,40,.07)}
+  .sheet .obit-head{margin:0 0 .5em;font-weight:700}
+  .sheet .obit-text{margin:0 0 .6em;line-height:1.6}
+  .sheet .obit-block .sources{margin:0}
   /* record photos in the bubble: thumbnails only — the full image
      loads when one is tapped, so the tree never carries them */
   .sheet .records{margin-top:14px;padding-top:12px;border-top:1.5px solid var(--brass)}
@@ -4154,7 +4158,14 @@
   .dialog .export-status.bad{border-color:#e8875a;color:#ffb08a;background:var(--spec-bg)}
   .dialog .note2{color:var(--muted);font-size:.9rem;margin-top:12px}
   .dialog hr{border:none;border-top:1px solid var(--line);margin:22px 0 4px}
-
+  /* Update page (seq 52): short family-proof page — check +
+     send fallback only. Import and reset were deleted outright
+     at Nathan's ask (19 Dec 2026): auto-update brings family
+     changes in, so nobody needs a way to import over or reset
+     away their additions here. (Reset still lives in the menu.) */
+  #transferOverlay .transfer-head{font-family:"Libre Caslon Text",Georgia,serif;
+    font-size:1.15rem;margin:18px 0 4px;color:var(--ink)}
+  #transferOverlay .transfer-note{margin:0 0 2px}
   @media (max-width:640px){
     header .inner{padding:11px 16px 9px}
     h1{font-size:1.95rem}
@@ -6103,7 +6114,7 @@
      run the full width of the screen, edge to edge -->
 <button class="otd-ticker" id="otdTicker" type="button"
   aria-label="Open On This Day">
-  <span class="otd-ticker-label" aria-hidden="true"><span class="otd-ticker-dot"></span>On this day<span class="otd-ticker-chev">&#8250;</span></span>
+  <span class="otd-ticker-label" aria-hidden="true"><span class="otd-ticker-dot"></span><span id="otdTickerLabelText">On this day</span><span class="otd-ticker-chev">&#8250;</span></span>
   <span class="otd-ticker-viewport" aria-hidden="true"><span class="otd-ticker-track" id="otdTickerTrack"><span class="otd-ticker-group"><span class="otd-ticker-item"><b>Today</b><span>Family dates</span></span><span class="otd-ticker-sep">&#10022;</span></span></span></span>
 </button>
 
@@ -6532,30 +6543,19 @@
   <div class="dialog">
     <button type="button" class="xclose" id="transferCloseX" aria-label="Close update">✕</button>
     <h3 id="transferTitle">Pass the tree on</h3>
-    <p class="sub2">Added names, dates, or photos? Saving sends
-      them to the TreeWing mailbox automatically,
-      and they will be folded into the master tree for
-      everyone. This page is the fallback: one tap sends any
-      unsent changes since your last send right away.
-      Only new changes are sent each time — TreeWing remembers
-      what already went.</p>
-    <p class="sub2">TreeWing also keeps the tree current: the
-      Android and Windows copies check on every launch and
-      pull in new names, dates, and photos automatically,
-      no tap needed, and anything you have
-      added but not sent yet stays untouched. A newer
-      version of the TreeWing app itself pulls in the same
-      way, automatically — a fresh install is only needed
-      when a release adds new picture files to the package,
-      and the web link is always the newest. After an
-      update, a What&rsquo;s new button lists what family
-      has added since your last visit. This button is
-      just the manual fallback.</p>
+    <p class="sub2">TreeWing updates itself when it opens, and
+      saving sends your additions automatically — you don&rsquo;t
+      normally need this page. It&rsquo;s the fallback if
+      something didn&rsquo;t go through.</p>
     <div class="rowbtns">
       <button type="button" class="btn-ghost" id="checkUpdateBtn">Check for updates now</button>
     </div>
     <div class="export-status" id="checkUpdateStatus" role="status" aria-live="polite"></div>
     <hr>
+    <h4 class="transfer-head">Send unsent changes</h4>
+    <p class="note2 transfer-note">If a save didn&rsquo;t send,
+      one tap sends it now. Only changes since your last send
+      go — TreeWing remembers what already went.</p>
     <label for="senderName">Your name (optional — goes in the email subject, then remembered)</label>
     <input type="text" id="senderName" autocomplete="name"
       placeholder="e.g. Sherbie">
@@ -6567,24 +6567,6 @@
       <button type="button" class="btn-ghost" id="shareBtn">Share backup file</button>
     </div>
     <div class="export-status" id="exportStatus" role="status" aria-live="polite"></div>
-    <hr>
-    <label for="importFile">Update — choose a backup file from family</label>
-    <input type="text" id="importFileName" readonly placeholder="No file chosen" aria-label="Chosen file">
-    <input type="file" class="filepick" id="importFile" accept=".json,application/json,text/plain" aria-hidden="true" tabindex="-1">
-    <div class="rowbtns">
-      <button type="button" class="btn-ghost" id="chooseFileBtn">Choose file…</button>
-    </div>
-    <label for="importText">…or paste a backup here</label>
-    <textarea class="mono" id="importText" placeholder="Paste the exported text here"></textarea>
-    <div class="err" id="transferErr" role="alert"></div>
-    <div class="rowbtns">
-      <button type="button" class="btn-primary" id="importMergeBtn">Apply update</button>
-      <button type="button" class="btn-ghost" id="importReplaceBtn">Replace my changes</button>
-    </div>
-    <hr>
-    <div class="rowbtns">
-      <button type="button" class="btn-danger" id="resetBtn">Reset to original tree</button>
-    </div>
   </div>
 </div>
 
@@ -6630,8 +6612,8 @@
     <p class="about-grade"><span class="swatch sw-probable" aria-hidden="true"></span><span><b>Probable</b> — strong secondary evidence</span></p>
     <p class="about-grade"><span class="swatch sw-spec" aria-hidden="true"></span><span><b>Speculative</b> — tree-only or inferred</span></p>
     <p>It&rsquo;s editable — add relatives, photos, and your own branch from
-      the ☰ menu; saving sends your additions back automatically, and
-      Update brings in changes from family, and the Android
+      the ☰ menu; saving sends your additions back automatically,
+      family changes come back in on their own, and the Android
       and Windows copies pull in the newest master tree —
       names, dates, and photos — automatically on launch.
       A newer version of the app itself pulls in the same
@@ -7023,8 +7005,10 @@
             Baptiste Meloche (b. 1771, settled 1786), but Julise cannot yet be placed in that
             family, and Henry Pocock of Sanderstead (m. Sarah Cooper, 1793) is possible kin of
             Robert Pocock, relation unknown. Gordon&rsquo;s brother James Walter Pocock
-            (1933–2010) is proven by his VA record; sister Lilly Emma&rsquo;s 1919 birth conflicts
-            with her parents&rsquo; stated August 1919 marriage and stays speculative.</li>
+            (1933–2010) is proven by his VA record; Gordon&rsquo;s 2007 obituary proves a sister
+            Lilly Reid predeceased him — probably the Platt tree&rsquo;s Lilly Emma, whose 1919
+            birth conflicts with her parents&rsquo; stated August 1919 marriage, so her exact
+            1919–1991 dates stay speculative.</li>
           <li><b>Bernice Robak: no breakthrough.</b> Her obituary text, 1930/1940 censuses, cemetery,
             and any record of Anthony Robak or Mary Rudny in Michigan remain not found in open
             sources; Anthony and Mary stay probable adoptive parents from the single marriage
@@ -7382,7 +7366,7 @@
           the web link is always current.
      =========================================================== -->
 <script type="application/json" id="twMasterData">
-{"twMaster":1,"build":"2026-12-19-loadpage-share-ticker-smooth","seq":51,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
+{"twMaster":1,"build":"2026-12-19-obituary-sweep","seq":55,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
 </script>
 
 <script>
@@ -7429,6 +7413,11 @@ var SRC_1900 = ["WikiTree — Seaman Laird profile, transcribing the 1900 census
                 "https://www.wikitree.com/wiki/Laird-4403"];
 var SRC_BAPTISM = ["FamilySearch — baptism index entry for Hilton Thomas Laird (recorded as Thomas Leo Hilton Laird), St. Thomas, Ontario, 1905",
                    "https://www.familysearch.org/ark:/61903/1:1:6ZJN-LBBQ"];
+/* sources for Darlene's siblings, found December 19, 2026 */
+var SRC_GORDON_OBIT = ["Livingston County Daily Press and Argus, 3 May 2007 — Gordon Pocock obituary, naming his surviving children with spouses and towns and his predeceased sister Lilly Reid (2007 Livingston County Area Obituary Book)",
+                       "https://multifamilyclients.co/files/original/6a06fab08824d1ecbc89bc9bdab9b1e2.pdf"];
+var SRC_WALTER_NUMIDENT = ["SortedByName — NUMIDENT / SS-5-derived Pocock entries: Walter Gordon Pocock, son of Gordon Pocock and Bernice Robak, b. Detroit, d. 11 May 2001, birth date conflicted across his own applications",
+                           "https://sortedbyname.com/letter_p/pocock/index_8.html"];
 function U(ofWhom){ var u = P("Unknown","","mother of "+ofWhom,"unknown","",null,null,
   "Her name has not been found yet — this is where the branch currently ends.");
   u._placeholder = true; return u; }
@@ -7616,25 +7605,29 @@ var tree = P("Nathan Laird","b. 24 Feb 1981","b. Detroit, Michigan","proven","",
     "Darlene is one of six children of Gordon Henry Pocock and Bernice Mary Robak, alongside Mark, Walter, Annette, Shirley, and Lydia Pocock.",
     [Sib("Mark Pocock","brother","Darlene's brother",
        "Darlene's brother, child of Gordon Henry Pocock and Bernice Mary Robak",
-       "Darlene's brother · dates unknown",
-       "Named in the family account as one of Darlene's siblings. His dates have not been given yet."),
-     Sib("Walter Pocock","brother","Darlene's brother",
+       "Darlene's brother · spouse Christine · of Howell in 2007 · dates unknown",
+       "Son of Gordon Henry Pocock and Bernice Mary Robak, named in Gordon's 2007 obituary as Mark (Christine) Pocock of Howell — his spouse Christine and his Howell residence are proven as named in 2007. His birth and death dates and places, his middle name, and his children have not been found; Gordon's obituary counts 15 grandchildren without naming them, so none are assigned to him here.",
+       {"sources":[SRC_GORDON_OBIT]}),
+     Sib("Walter Gordon Pocock","brother","Darlene's brother",
        "Darlene's brother, child of Gordon Henry Pocock and Bernice Mary Robak",
-       "Darlene's brother · probably Walter Gordon Pocock — dates probable",
-       "Named in the family account as one of Darlene's siblings. He is probably Walter Gordon Pocock, born January 1954 in Detroit and died 11 May 2001 — those dates are probable, not proven."),
-     Sib("Annette Pocock","sister","Darlene's sister",
+       "Darlene's brother · b. Detroit, Jan 1953/54 (21 Jan 1954 probable) · d. 11 May 2001 · wife Rose · children Adam & Sarah",
+       "Walter Gordon Pocock, son of Gordon Henry Pocock and Bernice Mary Robak — proven by his Social Security NUMIDENT/SS-5-derived entry naming both parents, with Detroit, Michigan as his birthplace and 11 May 2001 as his death date. His exact birth date conflicts across his own applications: 21 January 1953 on the earliest, 22 January 1954 on the 1979–81 applications, and 21 January 1954 on the latest application, the death record, and the Death Master File — so 21 January 1954 is probable, not proven, and the 1953/54 conflict stands until a birth record is read. He is not named in Gordon's 2007 obituary, surviving or predeceased; the omission is proven, the reason unknown. His wife was Rose — family-confirmed in December 2026, her maiden name and dates unknown — and his children Adam Walter Pocock and Sarah Pocock are likewise family-confirmed, their dates and places not known yet. His death place and burial have not been found.",
+       {"sources":[SRC_WALTER_NUMIDENT, SRC_GORDON_OBIT]}),
+     Sib("Annette Pocock Dubanik","sister","Darlene's sister",
        "Darlene's sister, child of Gordon Henry Pocock and Bernice Mary Robak",
-       "Darlene's sister · dates unknown",
-       "Named in the family account as one of Darlene's siblings. Her dates have not been given yet."),
+       "Darlene's sister · spouse Anthony Dubanik · of Howell in 2007 · dates unknown",
+       "Daughter of Gordon Henry Pocock and Bernice Mary Robak, named in Gordon's 2007 obituary as Annette (Anthony) Dubanik of Howell — her married name Dubanik, her spouse Anthony Dubanik, and her Howell residence are proven as named in 2007. Her birth and death dates and places, her middle name, and her children have not been found.",
+       {"sources":[SRC_GORDON_OBIT]}),
      Sib("Shirley Pocock","sister","Darlene's sister",
        "Darlene's sister, child of Gordon Henry Pocock and Bernice Mary Robak",
-       "Darlene's sister · dates unknown",
-       "Named in the family account as one of Darlene's siblings. Her dates have not been given yet."),
-     Sib("Lydia Pocock","sister","Darlene's sister",
+       "Darlene's sister · recorded as Katherine Hornberger · spouse Robert · of Detroit in 2007 · dates unknown",
+       "Darlene's sister, known in the family as Shirley Pocock. Gordon's 2007 obituary names her as Katherine (Robert) Hornberger of Detroit — Katherine is the name in the record, Shirley the family name, Hornberger her married name, and Robert her spouse; the family confirmed in December 2026 that Katherine and Shirley are the same person, so she stands here once, not twice. Which name came first is not known, so no full-name order is claimed. Her birth and death dates and places and her children have not been found.",
+       {"sources":[SRC_GORDON_OBIT]}),
+     Sib("Lydia Pocock Phillips","sister","Darlene's sister",
        "Darlene's sister, child of Gordon Henry Pocock and Bernice Mary Robak",
-       "Darlene's sister · dates and places unknown (family account)",
-       "Named in the family account, 15 December 2026, as a sister of Darlene Pocock — a daughter of Gordon Henry Pocock and Bernice Mary Robak. Nothing else is known about her yet: her dates and places have not been given, and no record for her has been found, so she is graded probable on family account alone.",
-       {"grade": "probable"})]),
+       "Darlene's sister · Lydia Phillips of Jackson, Michigan in 2007 · dates unknown",
+       "Daughter of Gordon Henry Pocock and Bernice Mary Robak, named in Gordon's 2007 obituary as Lydia Phillips of Jackson, Michigan, with no spouse named — Phillips is her name as of 2007, proven as named, and her spouse has not been identified. Her birth and death dates and places, her middle name, and her children have not been found.",
+       {"sources":[SRC_GORDON_OBIT]})]),
   "Michael and Darlene's five children, oldest to youngest: Sharon Laird Steck, Erin Michelle, Mary Laird Williamson, Nathan, and Anthony Matthew. Nathan is fourth of the five.",
   [Sib("Sharon Laird Steck","sister","Michael & Darlene's daughter",
      "Child of Michael Laird and Darlene Pocock · oldest of the five Laird siblings",
@@ -7681,10 +7674,13 @@ var VITAL = {
   "Eric Williamson":            ["Unknown","Unknown","Unknown","Unknown"],
   "Jason Steck":                ["Unknown","Unknown","Unknown","Unknown"],
   "Mark Pocock":                ["Unknown","Unknown","Unknown","Unknown"],
-  "Walter Pocock":              ["Jan 1954 (probable)","Detroit, Michigan (probable)","11 May 2001 (probable)","Unknown"],
-  "Annette Pocock":             ["Unknown","Unknown","Unknown","Unknown"],
+  "Walter Gordon Pocock":       ["21 Jan 1954 (probable; 1953/54 conflict)","Detroit, Michigan","11 May 2001","Unknown"],
+  "Annette Pocock Dubanik":     ["Unknown","Unknown","Unknown","Unknown"],
   "Shirley Pocock":             ["Unknown","Unknown","Unknown","Unknown"],
-  "Lydia Pocock":               ["Unknown","Unknown","Unknown","Unknown"],
+  "Lydia Pocock Phillips":      ["Unknown","Unknown","Unknown","Unknown"],
+  "Rose (wife of Walter Gordon Pocock)": ["Unknown","Unknown","Unknown","Unknown"],
+  "Adam Walter Pocock":         ["Unknown","Unknown","Unknown","Unknown"],
+  "Sarah Pocock":               ["Unknown","Unknown","Unknown","Unknown"],
   "Hilton Thomas Laird":    ["23 Jun 1905","Ontario, Canada","7 Oct 1973 (probable)","Livonia, Michigan"],
   "Seaman Hudson Laird":        ["18 Mar 1863","Elora, Ontario","11 Jan 1941","Detroit, Michigan"],
   "James Laird":                ["c. 1827","Ireland (County Donegal probable)","15 Jun 1893","Brussels, Ontario"],
@@ -8246,6 +8242,40 @@ addSibs("Nathan Laird", null, [
     mary.note += " · m. Eric Williamson";
     mary.detail += " Her husband is Eric Williamson.";
   }
+})();
+/* Walter Gordon Pocock's children, family-confirmed December 19,
+   2026 — they join Darlene's sibling cluster beside their father,
+   the way Daniel's children sit in Michael's cluster. No dates,
+   places, or spouses are known for either yet. */
+addSibs("Darlene Laird", null, [
+  Sib("Rose (wife of Walter Gordon Pocock)","sister","Walter's wife","Wife of Walter Gordon Pocock (family-confirmed)",
+      "Walter's wife · maiden name and dates unknown",
+      "Rose, wife of Walter Gordon Pocock — family-confirmed in December 2026. Only her first name is known: her maiden name, dates, and places have not been found, so no surname is claimed for her here. She is not the speculative Rose Pocock of an earlier Pocock generation elsewhere on the tree.",
+      {"grade": "proven", "kinWord": "Aunt by marriage"}),
+  Sib("Adam Walter Pocock","brother","Walter's son","Son of Walter Gordon Pocock (family-confirmed)",
+      "Walter's son · dates unknown",
+      "Adam Walter Pocock, son of Walter Gordon Pocock and brother of Sarah Pocock — family-confirmed in December 2026. His dates, places, and spouse are not known yet.",
+      {"grade": "proven", "kinWord": "Cousin"}),
+  Sib("Sarah Pocock","sister","Walter's daughter","Daughter of Walter Gordon Pocock (family-confirmed)",
+      "Walter's daughter · dates unknown",
+      "Sarah Pocock, daughter of Walter Gordon Pocock and sister of Adam Walter Pocock — family-confirmed in December 2026. Her dates, places, and spouse are not known yet.",
+      {"grade": "proven", "kinWord": "Cousin"})
+]);
+(function(){ var walter = find("Walter Gordon Pocock"),
+  adam = find("Adam Walter Pocock"), sarah = find("Sarah Pocock");
+  if(!walter || !adam || !sarah) return;
+  adam.father = walter; adam.mother = null;
+  sarah.father = walter; sarah.mother = null;
+  var rose = find("Rose (wife of Walter Gordon Pocock)");
+  if(rose){ rose.father = null; rose.mother = null;
+    rose.kinLinks = [{label:"Husband",person:walter}]; }
+  walter.kinLinks = (walter.kinLinks || []).concat(
+    (rose ? [{label:"Wife",person:rose}] : []).concat(
+    [{label:"Son",person:adam},{label:"Daughter",person:sarah}]));
+  adam.kinLinks = [{label:"Father",person:walter},
+                   {label:"Sister",person:sarah}];
+  sarah.kinLinks = [{label:"Father",person:walter},
+                    {label:"Brother",person:adam}];
 })();
 addSibs("Seaman Hudson Laird", "James Laird's children & grandchildren", [
   Sib("Cymanthia Jane Laird Ainlay","sister","Seaman's half-sister","James Laird's daughter by Eleanor Torrance, Seaman's half-sister","m. William Ainlay 1875 · buried Brussels Cemetery","James Laird's eldest known child, by his first wife Eleanor (Ellen) Torrance: born 10 December 1852 at Haysville, Wilmot Township, married William Ainlay on 12 December 1875, lived at Brussels until about 1905 and then Toronto, and died 15 December 1928 in Toronto, buried in the Brussels Cemetery family plot (proven at index/transcription level; her death registration names James Laird and Ellen Torrance). Her December 1928 obituary is the single most valuable document found in the December 2026 sweep: it names all seven surviving Garrard half-siblings and her stepmother Euphemia in Detroit. Whether her husband William was the William Ainlay who founded Brussels as Ainleyville in 1855 is speculative.",{"grade": "proven"}),
@@ -8891,7 +8921,7 @@ addSibs("Elizabeth Korte", "Elizabeth Korte's family", [
 ]);
 addSibs("Gordon Henry Pocock", "Walter & Margaret Pocock's children", [
   Sib("James Walter Pocock","brother","Gordon's brother","Son of Walter George Pocock and Margaret Clair Farmer (sibling link probable)","US Army SP4 · dates proven by his VA record","Born 25 November 1933, died 9 July 2010, a US Army SP4 — dates and service proven by his VA Veterans Legacy Memorial record; his place as Gordon's brother is probable. He married Fay Ellen Daniels, and their daughter Margaret Ann married into the Platt family, which is why the Platt tree knows this family so well.",{"grade": "probable"}),
-  Sib("Lilly Emma Pocock","sister","Gordon's sister (speculative)","Daughter of Walter George Pocock and Margaret Clair Farmer per the Platt tree (speculative)","1919–1991 per Platt · birth conflicts with parents' marriage date","Per the Platt tree alone, born 21 June 1919 and died 27 July 1991 at Gainesville, Georgia — but that birth predates Walter and Margaret's stated August 1919 marriage, so either the marriage was earlier, her birth year is wrong, or she belongs to a different union. Speculative; do not chart as fact without resolving the conflict.",{"grade": "speculative"}),
+  Sib("Lilly Emma Pocock","sister","Gordon's sister","Daughter of Walter George Pocock and Margaret Clair Farmer (probable)","m. name Reid · predeceased Gordon (proven, 2007 obituary) · 1919–1991 per Platt (speculative, date conflict)","Gordon's 2007 obituary proves he had a sister Lilly Reid who predeceased him — her existence and her married name Reid are proven as named there. That she is the Lilly Emma Pocock of the Platt tree, daughter of Walter George Pocock and Margaret Clair Farmer, is probable: the Platt tree gives her born 21 June 1919 and died 27 July 1991 at Gainesville, Georgia, but that birth predates Walter and Margaret's stated August 1919 marriage, so either the marriage was earlier, her birth year is wrong, or she belongs to a different union. The exact 1919–1991 dates stay speculative until that conflict is resolved; her husband's first name has not been found.",{"grade": "probable", "sources": [SRC_GORDON_OBIT]}),
 ]);
 addSibs("Walter George Pocock", "Henry Albert & Maggie Pocock's children", [
   Sib("Bob Pocock","brother","Walter's brother (speculative)","Son of Henry Albert Pocock and Maggie Mae Ardes per the Platt tree (speculative)","Platt tree only · probably Robert","Named only in the Platt tree as Walter's brother (speculative); 'Bob' is a diminutive, so registrations would likely say Robert.",{"grade": "speculative"}),
@@ -8958,7 +8988,145 @@ setNode("Elizabeth Reuter", {"note": "m. Anthony Esper 24 Oct 1871 · d. 13 Nov 
 setNode("Frank Reuter", {"note": "alive, age 96, in 1922 · origin not found", "detail": "Elizabeth Reuter's father, alive aged 96 in 1922, so born about 1825/26, who 'arrived in a very early day' per the 1922 Detroit history. His exact birth, birthplace, immigration, parents, and death after 1922 were not found in the December 2026 sweep. The Endorf Francis Xavier Reuter (1795–1848) cannot be Elizabeth's father and is at most a speculative candidate for Frank's."});
 setNode("Elizabeth Korte", {"note": "emigrated Germany to Dearborn 1847 (probable)", "detail": "Elizabeth Reuter's mother, firmed up in December 2026: Elizabeth Korte, 1831–1900, sister of Wilhelm Korte (1836–1878), emigrated from Germany to Dearborn in 1847 with her parents and five siblings (probable, from a Korte cousin's comment on Irene Reuter Madar's obituary, consistent with the Dearborn Historical Museum portrait caption naming Frank Reuter, his wife Elizabeth Korte, and children Elizabeth and Peter). Irene Madar's research files are a prime next source for this line."});
 setNode("Veronica Elizabeth Esper", {"detail": "Daughter of Anthony Esper and Elizabeth Reuter, wife of William John Horger. She had nine brothers and sisters; her brother Joseph N. Esper had seven children by Emma Horger."});
-setNode("Gordon Henry Pocock", {"detail": "Gordon served as a Marine PFC with Company C, 5th Amphibious Tractor Battalion, and received a Purple Heart. His battalion fought at Saipan, Tinian, and Iwo Jima; whether Gordon personally was at Iwo Jima — the family rumor says he was wounded there — is unproven until his Marine service file is read. He married Bernice Robak on 27 January 1951 in Windsor, Ontario; the record lists him as a bachelor, a Baptist, and a farmer, which settles the old question of a prior marriage. His brother James Walter Pocock (1933–2010) served in the US Army; a sister Lilly Emma rests on the Platt tree alone with a date conflict. His burial was earlier recorded as Woodmere Cemetery, Detroit, but the VA Veterans Legacy Memorial page now shows no resting-place information for him, so Woodmere is probable and conflicting until the interment record itself is re-read — not settled. "});
+setNode("Gordon Henry Pocock", {"detail": "Gordon served as a Marine PFC with Company C, 5th Amphibious Tractor Battalion, and received a Purple Heart. His battalion fought at Saipan, Tinian, and Iwo Jima; whether Gordon personally was at Iwo Jima — the family rumor says he was wounded there — is unproven until his Marine service file is read. He married Bernice Robak on 27 January 1951 in Windsor, Ontario; the record lists him as a bachelor, a Baptist, and a farmer, which settles the old question of a prior marriage. His brother James Walter Pocock (1933–2010) served in the US Army; his sister Lilly Reid predeceased him (proven by his 2007 obituary, transcribed below) — probably the Lilly Emma Pocock of the Platt tree, whose 1919–1991 dates remain speculative with a marriage-date conflict. His burial was earlier recorded as Woodmere Cemetery, Detroit, but the VA Veterans Legacy Memorial page now shows no resting-place information for him, so Woodmere is probable and conflicting until the interment record itself is re-read — not settled. "});
+/* Gordon's full obituary, found 19 December 2026 — shown in his
+   bubble's More details, above Sources. Text only, no asset. */
+find("Gordon Henry Pocock").obituary = {
+  title: "Obituary — Livingston County Daily Press and Argus, 3 May 2007",
+  text: "POCOCK, GORDON Fowlerville, MI, died April 30, 2007 at the age of 82. Gordon was born April 6, 1925 to Walter and Margaret (Farmer) Pocock in Detroit. He married Bernice Robak January 27, 1951 in Windsor, Ontario and she survives. Gordon is also survived by a son, Mark (Christine) Pocock of Howell; four daughters; Darlene (Michael) Laird of White Lake, Katherine (Robert) Hornberger of Detroit, Annette (Anthony) Dubanik of Howell and Lydia Phillips of Jackson, MI; one brother, James Pocock of Gainesville, GA; 15 grandchildren and 7 great-grandchildren. He is preceded in death by a sister, Lilly Reid. A Healing Farewell will take place at 11:00 AM on Friday May 4, 2007 at Borek Jennings Funeral Home Lamb Chapel, Howell … with Rev. June Westgate officiating. Memorial contributions are suggested to Howell American Legion Post 141…",
+  source: SRC_GORDON_OBIT
+};
+/* Obituary sweep, 19 December 2026: every deceased name on the
+   tree was searched; these 19 finds (14 newspaper obituaries,
+   5 gravestone inscriptions labelled as such) go in each
+   person's bubble More details, like Gordon's above. Gordon,
+   Thomas D. Marsh and Dr. William H. Marsh already had theirs.
+   Text only, no assets. */
+(function(){
+  function obit(name, title, text, sourceLabel, url){
+    var n = find(name); if(!n) return;
+    n.obituary = {title:title, text:text, source:[sourceLabel, url]};
+  }
+  obit("Jane Gallagher",
+    "Obituary — Huron Expositor, 30 August 1901 (reprinted in The Chronicle Telegraph, 19 September 1901)",
+    "107 YEARS OLD\nThe Seaforth Expositor thus refers to the death of the late Mrs. Laird grandmother of Messrs Samuel Seamon and Hilton Laird, of Goderich, which occurred on the 23rd of August:\n\"The oldest resident of the county of Huron, and perhaps the oldest in the Province, passed peacefully from earth on Friday last. We refer to the death of Mrs. John Gallagher Laird, relict of the late Samuel Laird, watch took place at the residence of her son, Mr. John Laird, Seaforth. Mrs Laird had reached the the extraordinary age of 107 years, 9 months and 23 days. Mrs. Laird was a native of Donegal, Ireland. Immediately after her marriage to Mr. Laird, 75 years ago, they started for Canada. They first settled in Ingersoll, but soon after removed to the Township of Wilmot, Waterloo County, where they spent the greater part of life. Mr. Laird died about 17 years ago, in the Township of Morris, and was over 80 years of age. Mrs Laird had a family of three sons and two daughters, but only one son and one daughter survive her. These are Mr. John Laird, of Seaforth, and Mrs. Robert Hayes, of Lucknow. She had been blind for a great many years, but aside from this affliction she enjoyed good health until within a few months of her death, and was remarkably active. She was a most entertaining conversationalist, and took mach pleasure in recounting the incidents of her early and middle life. She was a witness to many and great changes. For the last week of her life she was unconscious, and finally passed away as if in sleep, a complete wearing out of a once remarkably robust physical constitution. The remains were taken to Brussels on Tuesday, and interred in the cemetery there beside those of her deceased husband\" [The claimed age of 107 years 9 months is inflated: the 1871, 1881 and 1891 censuses point to a birth about 1798/99, making her about 102. Transcription errors are retained as printed.]",
+    "Huron Expositor obituary of 30 August 1901, reprinted in The Chronicle Telegraph, 19 September 1901, p. 1, via Waterloo Region Generations transcription",
+    "https://generations.regionofwaterloo.ca/getperson.php?personID=I216310&tree=generations");
+  obit("Cymanthia Jane Laird Ainlay",
+    "Obituary — December 1928",
+    "Passed Away In Toronto\nAfter suffering from a stroke for the last two years, Mrs. William Ainlay passed away Saturday morning last at her home 51 Margueretta Street, Toronto. Deceased was born in Haysville 76 years ago being a daughter of the late James Laird. When a young girl the family. moved to Brussels, and on Dec. 12th, 1875, Cymanthia Jane Laird was united in marriage to William Anilay, who died 6 years ago. The family resided in Brussels until 23 years ago when they moved to Toronto. Deceased is survived by her two sons, William L., of Niagara Falls, and Roy V., of Toronto, who has cared for his mother through all her sickness. The late Mrs. Ainlay is also survived by her step-mother, Mrs. James Laird in Detroit, and 7 brothers, S. W. Laird in Lacombe, Alta., J. A. of Desbarats, Algoma; S. H. James, J. W., and Harry all of Detroit, and Hilton in St. Thomas; and three sisters, Mrs. Constable, London; Mrs. Meldoo, Detroit; and Mrs. Calder of Beaverton. A service was held at the home in Toronto on Sunday evening, and was conducted by Rev. Mr. Hanna, an old Morris Township, boy, and the body was brought to Brussels on Monday for burial, A Service was held in Melville Church, and the service was conducted by Rev. Mr. Fowler, pastor of the church. Interment was made in the family plot in Brussel cemetery. The pallbearers were: A.C. Backer, L. Eekmier, J. Wilton, N. F. Gerry, J. Olver and K. Ferguson. Among the relatives who attended the funeral were her two sons, and S. H., J. W. and Harry Laird all of Detroit, and Mrs. Janet Ainlay and two daughters, Mrs. Kearns and Mrs. Copland, all of Harriston. The family feel very grateful to Dr. Wm. Graham, now of Toronto, and former well known doctor in Brussels for his many calls on their mother, during her long illness. The bereaved have the symapthy of a large circle of friends in Brussels",
+    "Waterloo Region Generations transcription of her December 1928 obituary (newspaper name and exact date not stated on the page retrieved; she died 15 December 1928)",
+    "https://generations.regionofwaterloo.ca/getperson.php?personID=I96058&tree=generations");
+  obit("Frances Eliza Laird Constable",
+    "Obituary — 13 May 1938",
+    "MRS. FRANCES CONSTABLE DIED IN WINDSOR TODAY\nMrs. Frances Elizabeth Constable, former resident of London, died today at the residence of her daughter, Mrs. F. P. Leushner, 219 Josephine avenue, Windsor. She. was in her 84th year. Born at Hagersville [Haysville], Ontario, the daughter of the late Mr. and Mrs. James Laird, Mrs. Constable had resided in this city for many years. She had lived in Windsor during the past four months. Surviving are two daughters, Mrs. J. E. DuVal, city, and Mrs. Leushner, of Windsor; two sons, D. L. Constable, Toronto, and L. E. Constable, of Niagara Falls, N.Y. The remains will be brought by train to London tomorrow and will rest at the A. L. Chapman funeral home until Monday morning. Funeral rites will be held in Centennial United Church Monday afternoon at 2.30 o'clock. Rev. Dr. G. N. Hazen and Rev. W. B. Craw will officiate. Interment will be in Seaforth Cemetery.",
+    "Waterloo Region Generations transcription of her obituary (newspaper and date not stated in the text retrieved; 'died today' was 13 May 1938)",
+    "https://generations.regionofwaterloo.ca/getperson.php?personID=I202216&tree=generations");
+  obit("Rebecca J. Laird",
+    "Obituary — The Brussels Post, 13 May 1925",
+    "Passed Away in Toronto. - Last Friday morning Miss Rebecca J. Laird, daughter of the late William and Elizabeth Laird, of Brussels, passed suddenly away at her home in Toronto. The body was brought to Brussels Saturday morning and interment was made in the family plot at the Brussels Cemetery. Rev. J. P. Mcl.cod conducted the service and the pallbearers' were D. C. Ross, G. R. Weller, A. Strachan, N. F. Gerry, J. Hewitt and A. R. Currie.\n\nThe older citizens will remember the Laird family and extend sympathy to them.",
+    "The Brussels Post, 13 May 1925, p. 8, via Waterloo Region Generations transcription",
+    "https://generations.regionofwaterloo.ca/getperson.php?personID=I395262&tree=generations");
+  obit("Ann Jane Laird Hays",
+    "Obituary — Lucknow Sentinel, 3 September 1936",
+    "Districts Only Centenarian Passed Away Saturday\nMrs. Robert Hays Passed Away Saturday Morning In Her 101st Year - Had Been In Feeble Health For Some Time Funeral Was On Monday To Greenhill Cemetery.\n\nWithin four months of her 101st birthday, Mrs. Robert Hays, formerly Ann Jane Laird, passed away about 8 o'clock on Saturday morning at the home of her only daughter, Mrs. A. G. Elliott of Lucknow. In her passing this village loses who has been held in high regard during a long residence here, and this area loses its oldest resident. On December 23rd last, Mrs. Hays celebrated her one hundredth birthday and was duly and fittingly honored by the village and her friends at that time. The occasion seemingly was the crowning achievement of a long and estimable life. Since then she has been confined to bed for a greater part of the time and for the past month only a stalwart heart has kept life in the frail body of this district's only centenarian, On Saturday morning she peacefully passed away after a month, when each night it was believed, she could not live until morning. Mrs. Hays was born near Ingersoll. Her parents, Mr. and Mrs. Samuel Laird were of Irish birth. After her marriage to Robert Hays (the two) families having been friends of long standing) the young couple took up farming near Seaforth, later moving into that town to reside. Mrs. Hays was left a widow sixty years ago. For upwards to two score years she has lived in Lucknow. The funeral service was held privately on Monday afternoon, with only a few intimate friends present. Her pastor, Rev. C. H. MacDonald had charge of the service, assisted by Rev. J. H Geoghegan, Interment was in Greenhill cemetery with G. S. Robertson, Wm. Murdie, Wm. MacKenzie. G. H. Smith and J… [Transcription truncated here, mid-pallbearer list.]",
+    "Lucknow Sentinel, 3 September 1936, via Waterloo Region Generations transcription (transcription truncated mid-pallbearer list)",
+    "https://generations.regionofwaterloo.ca/ahnentafel.php?personID=I96065&tree=generations&parentset=0&generations=4&tngmore=1");
+  obit("Robert Alexander Hays",
+    "Obituary — Huron Expositor, 27 December 1878",
+    "OBITUARY.-Many.of our readers will regret to learn of the death of Mr. Robt. A. Hays, of this town, which took place at his residence on Sunday morning last. This sad event was not altogether unlooked for, as Mr. Hays has been in very feeble health for several months. Consumption, that insidious but sure destroyer of life, was the disease which cut him off, we might say, in the prime of life. Mr. Hays was an old resident of this neighborhood. His genial manner and whole-souled disposition, combined with excellent social qualities and his unassuming and unobtrusive ways, made him a universal favorite with all who enjoyed his acquaintance. He was a man who made many friends but few enemies. He was buried on Tuesday in the Maitland Bank cemetery. He leaves a widow and one daughter, besides a large circle of other relatives and friends to mourn his demise.",
+    "Huron Expositor, 27 December 1878, via Waterloo Region Generations transcription",
+    "https://generations.regionofwaterloo.ca/getperson.php?personID=I171184&tree=generations");
+  obit("John Marsh (1618)",
+    "Gravestone inscription — Palisado Cemetery, Windsor",
+    "Marsh, John, died Sept. 28, 1688, age 70 yrs.",
+    "Hale Collection of Connecticut Cemetery Inscriptions (1934), Connecticut Headstone Inscriptions 128-1, Palisado Cemetery, Windsor, quoted on WeRelate — identification probable",
+    "https://www.werelate.org/wiki/Person:John_Marsh_(4)");
+  obit("Capt. John Marsh (1668)",
+    "Gravestone inscription — Ancient Burying Ground, Hartford",
+    "Here lied internd the Body of John Marsh Esq who Dec'd Oct'r the 1 A:D 1744 in the 76 year of his Age",
+    "Gravestone, Ancient Burying Ground / Centre Church, Hartford (Find A Grave Memorial #11438813, quoted on WikiTree; Hale Connecticut Headstone Inscriptions Vol. 19, p. 12) — identification probable",
+    "https://www.WikiTree.com/wiki/Marsh-214");
+  obit("Ebenezer Marsh (1701)",
+    "Obituary notice — Litchfield, April 1773",
+    "In Litchfield, April, 1773, Col. Ebenezer Marsh, Esq., aged 72.",
+    "Sketches and chronicles of the town of Litchfield, Connecticut (1859), Part 24, under 'Obituaries'; an original notice in The Massachusetts Gazette, 6 May 1773, is cited but its full text was not retrieved",
+    "https://ldsgenealogy.com/CT/books/Sketches-and-chronicles-of-the-town-of-Litchfield-Connecticut-historical-biographical-and-statistical-together-with-a-complete-official-register-of-the-town-part-24.htm");
+  obit("William Marsh (1705)",
+    "Gravestone inscription — West Burying Ground, Litchfield",
+    "Capt William Marsh died Aug 6, 1798 aged 92. Adjacent stone: Susannah wife of Capt. William Marsh died July 21, 1803 aged 93.",
+    "Charles Thomas Payne, Litchfield and Morris Inscriptions (1905), West Burying Ground, Litchfield, p. 35",
+    "https://dn720304.ca.archive.org/0/items/litchfieldmorris00payne/litchfieldmorris00payne_djvu.txt");
+  obit("Isaac Marsh (1709)",
+    "Gravestone inscription — West Burying Ground, Litchfield",
+    "In Memory of Isaac Marsh who died Mar 8. 1788 aet 78. Adjacent stone: In memory of Susanna wife of Isaac Marsh who died Apr 6, 1788 ae 73.",
+    "Charles Thomas Payne, Litchfield and Morris Inscriptions (1905), West Burying Ground, Litchfield, p. 34",
+    "https://dn720304.ca.archive.org/0/items/litchfieldmorris00payne/litchfieldmorris00payne_djvu.txt");
+  obit("Roger Marsh (1733)",
+    "Gravestone inscription — Northfield Burying Ground, Litchfield",
+    "Roger Marsh, Esq. died April 13, 1818 AEt 85. Adjacent stone: In memory of Mrs Lucy wife of Roger Marsh, Esq who died May 18, 1806 AEt 67.",
+    "Charles Thomas Payne, Litchfield and Morris Inscriptions (1905), Northfield Burying Ground, Litchfield, p. 164",
+    "https://dn720304.ca.archive.org/0/items/litchfieldmorris00payne/litchfieldmorris00payne_djvu.txt");
+  obit("Miner Parker Marsh",
+    "Obituary — Wellsboro Agitator, 11 July 1906",
+    "Mr. Miner P. Marsh, aged 78, died at his home at Marshlands on July 2nd after an illness of only a few days. He was born at Colesville, NY, October 19, 1827. His wife, nee Katherine Tornham [Farnham] and these children survive him: Mr. Jesse Marsh of Mansfield, and Mrs. Cora Wetmore, Harry, Anna and Hugh Marsh of Marshlands. The deceased was one of the early settlers in Gaines Township and was a man of sterling worth. He was a member of the Free Baptist Church and was respected by all who knew him. Funeral services were held last Wednesday afternoon.",
+    "Wellsboro Agitator, 11 July 1906, transcribed at Joyce Tice, Knowlton Cemetery obituaries",
+    "https://www.joycetice.com/obitcemt/knowobitk.htm");
+  obit("Harry Marsh (Miner's son)",
+    "Obituary — Wellsboro Gazette, 11 November 1948",
+    "Harry W. Marsh aged 80 years, of Marshlands, died last Thursday at the home of his daughter, Mrs. L. L. Dimmick, of Galeton. He is survived by his widow, son, Ernest Marsh, of Elmira; daughters, Mrs. Dimmick and, Mrs. Genevieve Kennedy, of Galeton; brothers, J. M. Marsh, of Bath, H. L. Marsh, of Marshlands; one sister, Mrs. Cora Wetmore, of Marshlands. Mr. Marsh had been a tax collector and school director of Gaines township for many years. He was a member of the Baptist Church and Marshlands Grange. The funeral, was held Sunday, burial in the Knowlton cemetery.",
+    "Wellsboro Gazette, 11 November 1948, transcribed at Joyce Tice, Knowlton Cemetery obituaries",
+    "https://www.joycetice.com/obitcemt/knowobitk.htm");
+  obit("Sarah Caroline Watrous Marsh",
+    "Obituary — Wellsboro Agitator, 24 November 1920",
+    "Gaines, Nov. 22.—The burial of Mrs. D. K. Marsh, who died at the home of her daughter, Mrs. Emma M. Champaign, at Ithaca, N. Y., took place at the Knowlton cemetery here, Friday, Nov. 19. The burial was in charge of Undertakers H. Bookmiller & Son. Deceased was the daughter of the late Mr. and Mrs. Wm. Watrous, pioneer residents on Elk Run, and the wife of D. K. Marsh, the well-known merchant and postmaster at Marshlands, who preceded her in death several years. After the death of her husband she went to Ithaca to reside with her daughter. She was about 80 years of age. She leaves two sons, H. F. Marsh, Esq., of Wellsboro, and Editor W. W. Marsh, of the Westfield Free Press; one daughter, Mrs. Emma M. Champaign, of Ithaca, N. Y., and at last accounts two brothers and one sister, Miles Watrous, of Oregon; Chas. B. Watrous, of Loman, Minn., and Mrs. Walter Marsh, of Nebraska, were alive. She also leaves several grandchildren and other relatives to mourn her loss. She was a member of the Marshlands M. E. church a good share of her life. \"Aunt Sarah,\" as she was familiarly called by those who knew her best, was universally loved and respected by all of her friends and acquaintances. One by one our old pioneer residents have passed over the river, until only a few are left, and the ones left are really of the second generation.",
+    "Wellsboro Agitator, 24 November 1920, transcribed at Joyce Tice, Knowlton Cemetery obituaries (headed 'WATROUS Sarah G', apparently a transcription error)",
+    "https://www.joycetice.com/obitcemt/knowobitk.htm");
+  obit("A. V. Wetmore",
+    "Obituary — Wellsboro Agitator, 21 May 1924",
+    "A. Vine Wetmore died Tuesday, May 13, and the funeral was held May 15. He was 80 years of age and had resided on the farm where he died nearly all of his life. He was the son of the late Warren and Susan Wetmore, pioneer settlers on Elk Run. He leaves his wife, one son, Lynn; two daughters, Mrs. Grace Tinder and Mrs. Clara Persing, and several grandchildren. He had been fairly well and able to work until within the last few months, even running his cider mill last fall. The immediate cause of his death was liver complaint, which had been coming on for some time. He was a kind husband, father and neighbor and will be greatly missed by his friends and acquaintances. Jesse M. Marsh of Lambscreek, was out to attend the funeral of his brother-in-law, A. V. Wetmore, and also visited his mother, Mrs. Kathryn Marsh and other relatives.",
+    "Wellsboro Agitator, 21 May 1924, p. 1, transcribed at Joyce Tice, Knowlton Cemetery obituaries",
+    "https://www.joycetice.com/obitcemt/knowobitk.htm");
+  obit("Blanche Williams Marsh",
+    "Obituary — Wellsboro Agitator, 12 January 1949",
+    "[Blanche W. Marsh,] aged 76 years, of Marshlands, died at the home of her daughter, Mrs. S. A. Kennedy, in Galeton, Wednesday, Jan. 5th. She was the widow of Harry H. Marsh, who died two months ago, and the daughter of the late Frederick and Marinda Williams. She was a member of the Baptist church and the Marshfield Grange. Surviving, in addition to Mrs. Kennedy, is a daughter, Mrs. L. L. Dimmick, of Galeton; a son Ernest, of Elmira, and two sisters, Mrs. Frank Hammond, of Elkland, and Mrs. Richamel Carl, of Seligman, Arizona. Prayer services were held at the Kennedy home Saturday and the funeral at the Marshlands Community church, Rev. Edward Closs, of Gaines, officiating; burial in the Knowlton cemetery.",
+    "Wellsboro Agitator, 12 January 1949, transcribed at Joyce Tice, Knowlton Cemetery obituaries (headed 'WILLIAMS Blanche W. Marsh')",
+    "https://www.joycetice.com/obitcemt/knowobitk.htm");
+  obit("Catherine A. Farnham Marsh",
+    "Obituary — Wellsboro Agitator, 15 July 1925",
+    "Gaines, July 18 - Mrs. Catherine Marsh, widow of the late Miner P. Marsh, died Monday, July 6, aged 84 years, after a short illness, and the funeral was held from her late home at Marshland, Wednesday, July 8, Rev. F. C. Slocum, of Addison, a former Baptist pastor here, officiating. Burial was in the Knowlton cemetery. She leaves a brother, Ed. Farnham, of New York State; sister, Mrs. Alice Livermore, of Andover, N. Y., and the following children: Harry W. Marsh and Mrs. Cora Wetmore, of Marshland; Jesse M. Marsh, of Lambs Creek, and Hugh L. Marsh, of Galeton; also 12 grandchildren and 16 great-grandchildren. She was the last one left here of our older or first residents. She was a charter member of the Marshlands Baptist church.",
+    "Wellsboro Agitator, 15 July 1925, transcribed at Joyce Tice, Knowlton Cemetery obituaries; a second, shorter obituary ran in the Wellsboro Gazette, 9 July 1925",
+    "https://www.joycetice.com/obitcemt/knowobit.htm");
+  obit("George M. Russell",
+    "Obituary — Wellsboro Gazette, 5 February 1953",
+    "George M. Russell, former Wellsboro resident, died at the Robert Packer Hospital in Sayre, last Friday afternoon following a long illness. For many years he was employed by the Lehigh Valley Railroad. Born in Wellsboro on March 12, 1870, he was the son of Lucius and Eliza Moriae? Russell. Surviving are two sons, Paul E. of Shinglehouse and G. Robert of Athens; a daughter, Mrs. Stephen R. Neily, of Towanda, R. D. 6; seven grandchildren, and five great-grandchildren. Services were held last Sunday at the Johnson and Tussey Funeral home with burial in Wellsboro cemetery.",
+    "Wellsboro Gazette, 5 February 1953, transcribed at Joyce Tice, Wellsboro Cemetery obituaries; a second obituary ran in the Gazette and Bulletin (Williamsport), 2 February 1953",
+    "https://www.joycetice.com/obitcemt/wellobitr.htm");
+  /* Roger Marsh's gravestone reveals his wife Lucy — the sweep
+     had found no spouse for him. She stands in George Marsh
+     (1708)'s cluster like the other Marsh wives, graded
+     probable from the stone; no dates are invented — only
+     what her stone says. */
+  addSibs("George Marsh (1708)", "Marsh branch", [
+    Sib("Lucy Marsh","sister","Roger's wife",
+      "Wife of Roger Marsh (1733) (gravestone)",
+      "d. 18 May 1806, aged 67 (gravestone) · maiden name not found",
+      "Lucy, wife of Roger Marsh (1733) — known only from her gravestone beside his in the Northfield Burying Ground, Litchfield: 'In memory of Mrs Lucy wife of Roger Marsh, Esq who died May 18, 1806 AEt 67' (Payne, Litchfield and Morris Inscriptions, 1905, p. 164). Her maiden name, birthplace, parents and marriage date have not been found, and no birth date is claimed beyond the stone's age. Payne also lists a daughter Honor of Lucy and Roger Marsh, Esq. in the same ground.",
+      {"grade":"probable","kinWord":"Wife","sources":[["Charles Thomas Payne, Litchfield and Morris Inscriptions (1905), Northfield Burying Ground, Litchfield, p. 164 — stones of Roger Marsh, Esq. and his wife Lucy","https://dn720304.ca.archive.org/0/items/litchfieldmorris00payne/litchfieldmorris00payne_djvu.txt"]]})
+  ]);
+  setNode("Lucy Marsh", {"vital":["Unknown","Unknown","18 May 1806 (gravestone, aged 67)","Northfield Burying Ground, Litchfield (burial)"]});
+  setNode("Roger Marsh (1733)", {
+    "note":"1733–1818 · m. Lucy (gravestone)",
+    "detail":"Roger Marsh (1733–1818), son of George Marsh (1708) and Lydia Bird (probable, Four Branches reconstruction). His gravestone in the Northfield Burying Ground, Litchfield, reads 'Roger Marsh, Esq. died April 13, 1818 AEt 85', and the adjacent stone names his wife: 'In memory of Mrs Lucy wife of Roger Marsh, Esq who died May 18, 1806 AEt 67' (Payne, 1905, p. 164) — Lucy was not known until the December 2026 obituary sweep read the stone."});
+  (function(){
+    var roger = find("Roger Marsh (1733)"), lucy = find("Lucy Marsh");
+    if(roger && lucy){
+      roger.kinLinks = (roger.kinLinks || []).concat([{label:"Wife", person:lucy}]);
+      lucy.kinLinks = (lucy.kinLinks || []).concat([{label:"Husband", person:roger}]);
+    }
+  })();
+})();
+
 setNode("Walter George Pocock", {"detail": "Gordon's 1951 marriage record names Walter George Pocock, born Bay City, as his father — that link is proven. Walter's own dates and his parentage by Henry Albert Pocock and Maggie Mae Ardes rest on the Platt tree, partly corroborated by the 1940 census, and stay probable, not proven; his Michigan death certificate of 30 October 1945 would name his parents and settle it. His Platt-tree siblings are graded speculative."});
 setNode("Capt. Henry Albert Pocock", {"note": "probable Erie Belle explosion survivor, 1883 · link to Walter probable", "detail": "Walter's father per the Platt tree, partly corroborated by the 1940 Detroit census household of 'Pocock, Cap.', 75, widowed, born Canada-English, living as father-in-law with Edward Pierson — which also fits Maggie Mae Ardes's newly found death in 1931. He was very probably the Henry Pocock, age 18, who survived the boiler explosion of the wrecking tug Erie Belle off Kincardine, Ontario, on 21 November 1883, dragging James Gardiner out through a porthole, and who returned to Kincardine in 1933 as the sole remaining survivor — a probable identification, not proven, since no source yet gives his middle name or family. A lifetime on the lakes from age 18 would explain the 'Capt.' title and Walter's birth in Bay City, a lake port, in 1891. His 1889 Ontario marriage registration to Maggie Mae Ardes, naming both sets of parents, is the record that could prove this generation and the one above it at once."});
 setNode("Maggie Mae Ardes", {"note": "m. Henry Albert Pocock 18 Dec 1889 · parents not found", "detail": "Henry Albert Pocock's wife, married 18 December 1889. Her dates are newly found: 13 October 1863 – 17 November 1931, Detroit, buried in a Section R whose cemetery the index page did not show (probable) — which explains Henry being widowed in the 1940 census. Her parents and origin were not found; her Michigan death certificate and the 1889 Ontario marriage registration should name them."});
@@ -14826,6 +14994,7 @@ var FIT_SEL = [
   ".rec-viewer .rv-count", ".rec-viewer .rv-controls button",
   ".rec-viewer .rv-cap h4", ".rec-viewer .rv-cap p",
   ".dialog h3", ".dialog .sub2", ".dialog .note2", ".dialog label",
+  "#transferOverlay .transfer-head",
   ".dialog .seg span", ".dialog .rowbtns button", ".dialog .err",
   ".dialog .export-status",
   ".conflict-viewer .cv-back", ".conflict-viewer .cv-count",
@@ -17676,6 +17845,16 @@ function showPerson(node, scrollToCard, anchorEl, opts){
   var more = "";
   if(node.note) more += "<p>"+esc(node.note.charAt(0).toUpperCase()+node.note.slice(1))+".</p>";
   if(node.detail) more += "<p>"+esc(node.detail)+"</p>";
+  if(node.obituary){
+    more += '<div class="obit-block"><p class="obit-head">'
+      + esc(node.obituary.title) + '</p><p class="obit-text">\u201c'
+      + esc(node.obituary.text) + '\u201d</p>'
+      + (node.obituary.source
+        ? '<p class="sources">Source: <a href="' + esc(node.obituary.source[1])
+          + '" target="_blank" rel="noopener noreferrer">'
+          + esc(node.obituary.source[0]) + '</a></p>' : '')
+      + '</div>';
+  }
   if(node.sources && node.sources.length){
     more += '<p class="sources">Sources: ' + node.sources.map(function(s){
       return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer">'
@@ -20305,9 +20484,6 @@ function exportBusy(busy){
   });
 }
 function exportFailed(){
-  var err = $("transferErr");
-  err.textContent = "Saved photos could not be loaded for the backup.";
-  err.classList.add("show");
   exportStatus("The backup could not be prepared — saved photos " +
                "could not be loaded.", "bad");
 }
@@ -20326,7 +20502,6 @@ function webDownload(filename, text){
 function openTransfer(){
   exportReady = false;
   exportTextCache = "";
-  $("transferErr").classList.remove("show");
   exportStatus("");
   exportBusy(false);
   if(editState.senderName && !$("senderName").value)
@@ -20347,7 +20522,6 @@ var closeTransfer = function(){
   $("transferOverlay").classList.remove("open");
 };
 $("transferCloseX").addEventListener("click", closeTransfer);
-$("resetBtn").addEventListener("click", askReset);
 $("toolbarReset").addEventListener("click", askReset);
 
 /* ---------- settings (☰) menu + About ----------
@@ -21891,15 +22065,17 @@ function otdTickerContent(now){
                      now.getFullYear());
   if(otdHasExact(ev)){
     var today = otdEventItems(ev);
-    return {items:today, aria:"Open On This Day. Today: " +
+    return {items:today, heading:"On this day",
+      aria:"Open On This Day. Today: " +
       otdItemsSummary(today) + "."};
   }
   var next = otdUpcoming(now, 366)[0];
   if(!next){
     return {items:[{kind:"Quiet day",
                     text:"no family dates coming up"}],
-      aria:"Open On This Day. No family dates fall today " +
-        "or in the coming year."};
+      heading:"Next Family milestone",
+      aria:"Open Next Family milestone. No family dates " +
+        "fall today or in the coming year."};
   }
   var days = Math.round(
     (Date.UTC(next.date.getFullYear(), next.date.getMonth(),
@@ -21917,8 +22093,9 @@ function otdTickerContent(now){
       return {kind:"Next up", text:when + " · " + shortDate +
         " — " + item.kind + " · " + item.text};
     }),
-    aria:"Open On This Day. No family dates fall today. " +
-      "Next up " + when + ", " + longDate + ": " +
+    heading:"Next Family milestone",
+    aria:"Open Next Family milestone. No family dates " +
+      "fall today. Next up " + when + ", " + longDate + ": " +
       otdItemsSummary(upcoming) + "."
   };
 }
@@ -21943,6 +22120,9 @@ function renderOtdTicker(){
     (now.getMonth() + 1) + "-" + now.getDate();
   var content = otdTickerContent(now);
   ticker.setAttribute("aria-label", content.aria);
+  var labelText = document.getElementById("otdTickerLabelText");
+  if(labelText && content.heading)
+    labelText.textContent = content.heading;
   /* already running today's line at this width: leave the
      loop alone. Rebuilding the track (fonts landing, a
      resize that changed nothing) restarted the scroll
@@ -22040,6 +22220,8 @@ function renderOtd(){
   var month = otdDate.getMonth() + 1, day = otdDate.getDate(),
       year = otdDate.getFullYear();
   var ev = otdEvents(month, day, year);
+  document.getElementById("otdTitle").textContent =
+    otdHasExact(ev) ? "On This Day" : "Next Family milestone";
   document.getElementById("otdDate").textContent =
     otdDate.toLocaleDateString(undefined,
       {weekday:"long", month:"long", day:"numeric", year:"numeric"});
@@ -22167,6 +22349,8 @@ function refreshOtdBadge(){
   var now = new Date();
   var ev = otdEvents(now.getMonth() + 1, now.getDate(), now.getFullYear());
   document.getElementById("menuBadge").hidden = !otdHasExact(ev);
+  document.getElementById("otdBtn").textContent =
+    otdHasExact(ev) ? "On this day" : "Next Family milestone";
   renderOtdTicker();
 }
 refreshOtdBadge();
@@ -24998,19 +25182,19 @@ window.relayFormSendUpdate = relayFormSendUpdate;
        copies never lose a part (double-send at 4-second
        spacing still lost parts 6 and 13 of 13 on
        17 Dec 2026); the copies are byte-identical
-       and import dedupes chunk parts by chunk id + part
-       number. A part counts as sent when any copy is
+       and the receiving side dedupes chunk parts by chunk
+       id + part number. A part counts as sent when any copy is
        accepted. The thank-you plaque shows only after
        every part has at least one accepted copy (the
        one success path in sendUpdatesToNathan), never
        after part 1 alone. A single-part send still goes
        once — small messages deliver reliably, and a
        duplicate of every name add would just be spam.
-   Import & merge reassembles chunks (see parseImport):
-   paste one part or all of them together, duplicates
-   included — complete photos join the merge, incomplete
-   sets are remembered on the device until their missing
-   parts are pasted.
+   The mailbox side reassembles chunks when the send is
+   processed into the master tree: duplicates included,
+   complete photos join the merge, and incomplete sets
+   wait for their missing parts. (The in-app paste-import
+   that used to do this on-device was deleted in seq 52.)
    The relay photo copy itself is max 600px, JPEG q0.6,
    data URL capped at 45k characters (stepping quality
    then dimensions down until it fits; whole in the single
@@ -26197,8 +26381,7 @@ function twMasterChangeCount(data){
     ((data.context && data.context.customBranches)
       ? data.context.customBranches.length : 0);
 }
-/* merge a newer master delta in: the same merge the
-   Update dialog's "Apply update" runs (context fills only
+/* merge a newer master delta in (context fills only
    where missing, records update in place by uid/key, so
    re-applying a cumulative delta never duplicates), then
    the pulled records join the sent baseline — they came
@@ -27417,7 +27600,7 @@ function twCheckUpdateStatus(msg, kind){
       } else {
         twCheckUpdateStatus("Couldn't reach the published " +
           "tree just now. TreeWing retries on its own at " +
-          "next launch — or bring in a backup file below.",
+          "next launch.",
           "bad");
       }
     });
@@ -27521,207 +27704,18 @@ $("shareBtn").addEventListener("click", function(){
                  "use Send updates instead.", "bad");
   }).catch(function(){ exportBusy(false); exportFailed(); });
 });
-$("chooseFileBtn").addEventListener("click", function(){ $("importFile").click(); });
-$("importFile").addEventListener("change", function(){
-  var file = $("importFile").files[0]; if(!file) return;
-  $("importFileName").value = file.name;
-  var reader = new FileReader();
-  reader.onload = function(){ $("importText").value = String(reader.result||""); };
-  reader.readAsText(file);
-});
-/* Chunked relay updates reassemble here. A photo update
-   arrives as several relay emails — part 1 the non-photo
-   delta, then photoChunk slices of each photo record
-   (deltaChunk slices when the delta itself was too long
-   for one message), and every part is sent three times.
-   Paste one part or all of them together, duplicates
-   and all, whole emails or just the JSON: chunk parts
-   dedupe by chunk id + part number, complete
-   photos join the merge, and incomplete chunk sets are
-   remembered on this device (tw-pending-chunks-v1) until
-   their missing parts are pasted in a later merge, so
-   parts can arrive in any order, one at a time. A
-   completed set leaves the pending store only once the
-   merge it rode in on has actually been applied — see
-   _completedChunkKeys in doImport — so cancelling the
-   confirm dialog never loses a photo. */
-var TW_PENDING_CHUNKS_KEY = "tw-pending-chunks-v1";
-function pendingChunksLoad(){
-  try{
-    var raw = window.localStorage.getItem(TW_PENDING_CHUNKS_KEY);
-    var store = raw ? JSON.parse(raw) : null;
-    if(store && typeof store === "object" &&
-       store.photo && store.delta) return store;
-  }catch(e){}
-  return {photo: {}, delta: {}};
-}
-function pendingChunksSave(store){
-  try{
-    window.localStorage.setItem(TW_PENDING_CHUNKS_KEY,
-                                JSON.stringify(store));
-  }catch(e){}
-}
-function validChunk(c){
-  return c && typeof c === "object" &&
-    /^[A-Za-z0-9_-]{1,80}$/.test(String(c.id || "")) &&
-    Number.isInteger(c.part) && Number.isInteger(c.total) &&
-    c.part >= 1 && c.total >= 1 && c.total <= 10000 &&
-    c.part <= c.total &&
-    typeof c.data === "string" && c.data.length <= 20000;
-}
-/* Every top-level JSON object in the pasted text: a bare
-   backup parses whole; relay emails carry report text
-   around the JSON, so scan for balanced braces with
-   string/escape awareness and keep the objects that look
-   like a delta or a chunk part. */
-function extractImportObjects(raw){
-  try{
-    var whole = JSON.parse(raw);
-    if(whole && typeof whole === "object" &&
-       !Array.isArray(whole))
-      return {objects: [whole], multi: false};
-  }catch(e){}
-  var objects = [];
-  for(var i = 0; i < raw.length; i++){
-    if(raw[i] !== "{") continue;
-    var depth = 0, inStr = false, esc = false, end = -1;
-    for(var j = i; j < raw.length; j++){
-      var ch = raw[j];
-      if(inStr){
-        if(esc) esc = false;
-        else if(ch === "\\") esc = true;
-        else if(ch === "\"") inStr = false;
-      } else if(ch === "\"") inStr = true;
-      else if(ch === "{") depth++;
-      else if(ch === "}"){
-        depth--;
-        if(depth === 0){ end = j; break; }
-      }
-    }
-    if(end < 0) break;
-    try{
-      var obj = JSON.parse(raw.slice(i, end + 1));
-      if(obj && typeof obj === "object" &&
-         (Array.isArray(obj.added) || obj.photoChunk ||
-          obj.deltaChunk)){
-        objects.push(obj);
-        i = end;
-      }
-    }catch(e){}
-  }
-  return {objects: objects, multi: objects.length > 1};
-}
-/* Fold extracted objects into delta payloads plus any
-   photos completed from chunks, updating the pending
-   store. Returns {deltas, photos, usedChunks,
-   completedKeys, pendingNote}. */
-function reassembleImportChunks(objects){
-  var store = pendingChunksLoad();
-  var deltas = [], usedChunks = false;
-  /* every part of a multi-part send goes out three times, so
-     duplicates are expected here: chunk parts dedupe by
-     chunk id + part number (first copy wins), and a
-     duplicated part-1 delta dedupes by its exact JSON */
-  var seenDeltas = {};
-  objects.forEach(function(obj){
-    var kind = obj.photoChunk ? "photo"
-      : obj.deltaChunk ? "delta" : null;
-    if(!kind){
-      if(Array.isArray(obj.added) && obj.edits &&
-         typeof obj.edits === "object"){
-        var deltaKey = stableHash(JSON.stringify(obj)) +
-          ":" + JSON.stringify(obj).length;
-        if(!seenDeltas[deltaKey]){
-          seenDeltas[deltaKey] = true;
-          deltas.push(obj);
-        }
-      }
-      return;
-    }
-    var c = kind === "photo" ? obj.photoChunk : obj.deltaChunk;
-    if(!validChunk(c)) return;
-    usedChunks = true;
-    var entry = store[kind][c.id];
-    if(!entry || entry.total !== c.total)
-      entry = store[kind][c.id] = {total: c.total, parts: {},
-        personKey: typeof c.personKey === "string"
-          ? c.personKey.slice(0, 200) : ""};
-    if(!Object.prototype.hasOwnProperty.call(entry.parts,
-                                              c.part))
-      entry.parts[c.part] = c.data;
-  });
-  var photos = [], completedKeys = [], notes = [];
-  ["delta", "photo"].forEach(function(kind){
-    Object.keys(store[kind]).forEach(function(id){
-      var entry = store[kind][id];
-      var have = Object.keys(entry.parts).length;
-      if(have < entry.total){
-        notes.push(kind === "photo"
-          ? "a photo still waiting for chunk parts (have " +
-            have + " of " + entry.total + ")"
-          : "update data still waiting for chunk parts (have " +
-            have + " of " + entry.total + ")");
-        return;
-      }
-      var joined = "";
-      for(var p = 1; p <= entry.total; p++)
-        joined += entry.parts[p] || "";
-      var parsed = null;
-      try{ parsed = JSON.parse(joined); }catch(e){}
-      /* a set can join into parseable JSON yet still be
-         mangled (a relay rewriting characters inside the
-         photo data): only a record that passes the same
-         shape checks the merge applies counts as complete,
-         anything else stays pending with a note instead of
-         being silently dropped */
-      var usable = parsed && typeof parsed === "object" &&
-        (kind === "photo"
-          ? typeof parsed.personKey === "string" &&
-            parsed.personKey &&
-            typeof validPhotoDataUrl === "function" &&
-            validPhotoDataUrl(parsed.dataUrl, 2600000)
-          : Array.isArray(parsed.added) && parsed.edits &&
-            typeof parsed.edits === "object");
-      if(!usable){
-        notes.push(kind === "photo"
-          ? "a photo whose chunk parts could not be read — " +
-            "paste all of its parts again"
-          : "update data whose chunk parts could not be " +
-            "read — paste all of its parts again");
-        return;
-      }
-      completedKeys.push(kind + ":" + id);
-      if(kind === "photo") photos.push(parsed);
-      else deltas.push(parsed);
-    });
-  });
-  pendingChunksSave(store);
-  return {
-    deltas: deltas, photos: photos, usedChunks: usedChunks,
-    completedKeys: completedKeys,
-    pendingNote: notes.length
-      ? "Also remembered on this device: " + notes.join("; ") +
-        ". Paste the missing parts and merge again to " +
-        "complete them — nothing already pasted is lost."
-      : ""
-  };
-}
-function clearCompletedChunks(keys){
-  if(!keys || !keys.length) return;
-  var store = pendingChunksLoad();
-  keys.forEach(function(key){
-    var at = key.indexOf(":");
-    var kind = key.slice(0, at), id = key.slice(at + 1);
-    if(store[kind]) delete store[kind][id];
-  });
-  pendingChunksSave(store);
-}
-/* Several delta payloads pasted together (part 1 plus
-   completed deltaChunks, or a few updates at once) merge
-   into one: lists concatenate (doImport dedups people,
-   branches and marriages by id, later records winning),
-   edits overlay in order, photos dedup by id with the
-   later copy winning. */
+/* Import was deleted from the Update page in seq 52
+   (Nathan, 19 Dec 2026): auto-update brings family changes
+   in on launch, so the file picker, paste box, Apply update
+   / Replace my changes, and the on-device chunk reassembly
+   that fed them are gone. The merge machinery below stays —
+   mergeImportDeltas, sanitizeImportData, and
+   markImportedAsSent are what auto-update applies the
+   master delta with. */
+/* Normalise a delta payload (the master delta an
+   automatic update pulls) into one data object: lists
+   concatenate, edits overlay in order, photos dedup by
+   id with the later copy winning. */
 function mergeImportDeltas(deltas, extraPhotos){
   var data = {added: [], edits: {}, removed: [],
               customBranches: [], marriages: [], photos: [],
@@ -27773,29 +27767,10 @@ function mergeImportDeltas(deltas, extraPhotos){
   });
   return data;
 }
-function parseImport(){
-  var raw = $("importText").value.trim();
-  if(!raw) throw new Error("Choose a backup file or paste one first.");
-  var extracted = extractImportObjects(raw);
-  var reassembled = reassembleImportChunks(extracted.objects);
-  if(!reassembled.deltas.length && !reassembled.photos.length &&
-     !reassembled.usedChunks)
-    throw new Error("That does not look like a TreeWing backup.");
-  var data = mergeImportDeltas(reassembled.deltas,
-                               reassembled.photos);
-  /* chunk parts and multi-part pastes are updates, never
-     a full backup: merge-only, so Replace cannot wipe
-     this device with one part of a split update */
-  if(extracted.multi || reassembled.usedChunks)
-    data.delta = true;
-  data._pendingNote = reassembled.pendingNote;
-  data._completedChunkKeys = reassembled.completedKeys;
-  return sanitizeImportData(data);
-}
-/* Every record that arrives from outside this device — a
-   family backup through Update, or the master delta an
-   automatic update pulls from the published page — passes
-   through here before it can touch the tree. */
+/* Every record that arrives from outside this device —
+   the master delta an automatic update pulls from the
+   published page — passes through here before it can
+   touch the tree. */
 function sanitizeImportData(data){
   /* a backup is data, never code: uids must match a strict pattern or
      they are regenerated (with attach references remapped to match),
@@ -27926,159 +27901,6 @@ function markImportedAsSent(data){
   });
   editState.sentBaseline = base;
 }
-function doImport(replace){
-  var data;
-  try{ data = parseImport(); }
-  catch(e){
-    var err = $("transferErr");
-    err.textContent = e.message; err.classList.add("show"); return;
-  }
-  if(replace && data.delta){
-    var err2 = $("transferErr");
-    err2.textContent = "This is an updates file — only the changes " +
-      "since the sender's last send, not a full backup. " +
-      "Use Apply update so nothing here is lost.";
-    err2.classList.add("show"); return;
-  }
-  var a = data.added.length, e2 = Object.keys(data.edits).length;
-  var rm2 = (data.removed || []).length;
-  var cb2 = (data.customBranches || []).length;
-  var ph2 = (data.photos || []).length;
-  var mg2 = (data.marriages || []).length;
-  var del2 = (data.deletedAdded || []).length +
-             (data.deletedPhotos || []).length;
-  askConfirm(replace ? "Replace your changes?" : "Merge this backup in?",
-    (data.senderName ? "From " + String(data.senderName).slice(0,60) +
-       ". " : "") +
-    "It carries " + a + " added " + (a===1?"person":"people") + ", " +
-    e2 + " edited, " + mg2 + " marriage " +
-    (mg2===1?"entry":"entries") + ", " + cb2 + " family-made " +
-    (cb2===1?"branch":"branches") + ", " + rm2 + " removed " +
-    (rm2===1?"branch":"branches") + ", " + ph2 + " " +
-    (ph2===1?"photo":"photos") +
-    (del2 ? ", and " + del2 + " deletion" + (del2===1?"":"s") : "") +
-    ". " + (replace
-      ? "Your own additions, edits, and photos on this device will be thrown away."
-      : "Yours stay; theirs join them. Anyone or any photo already here is updated, not duplicated.") +
-    (data._pendingNote ? " " + data._pendingNote : ""),
-    replace ? "Replace" : "Merge", function(){
-      var applyPhotos = replace ? photoReplaceAll(data.photos || [])
-                                : photoMerge(data.photos || []);
-      applyPhotos.then(function(){
-        var deletePhotos = replace ? Promise.resolve()
-          : Promise.all((data.deletedPhotos || []).map(function(r){
-              return photoDelete(r.id).catch(function(){});
-            }));
-        return deletePhotos.then(function(){
-        if(replace){
-          var addedAll = (data.context ? data.context.added : [])
-            .concat(data.added);
-          var branchesAll = (data.context
-            ? data.context.customBranches : [])
-            .concat(data.customBranches || []);
-          editState = {version:1, added:addedAll, edits:data.edits,
-                       removed:(data.removed || []).filter(
-                         function(r){ return !r.restored; }),
-                       customBranches:branchesAll,
-                       marriages:data.marriages || [],
-                       removalNotices:[],
-                       hiddenPhotos:sanitizeHiddenPhotos(
-                         data.hiddenPhotos || []),
-                       senderName:editState.senderName || "",
-                       sentBaseline:null, photoMeta:{}};
-          syncPhotoMeta(data.photos || []);
-          editState.sentBaseline = snapshotOf(editState,
-                                              data.photos || []);
-        } else {
-          var byUid = {};
-          editState.added.forEach(function(r){ byUid[r.uid] = r; });
-          /* context first, only where missing; the delta records
-             themselves add or update in place, so an edited
-             person sent before lands with their new details */
-          (data.context ? data.context.added : []).forEach(function(r){
-            if(!byUid[r.uid]){
-              editState.added.push(r); byUid[r.uid] = r;
-            }
-          });
-          data.added.forEach(function(r){
-            if(byUid[r.uid]){
-              byUid[r.uid].fields = r.fields;
-              byUid[r.uid].attach = r.attach;
-              byUid[r.uid].branchId = r.branchId;
-            } else {
-              editState.added.push(r); byUid[r.uid] = r;
-            }
-          });
-          (data.deletedAdded || []).forEach(function(r){
-            var gone = {};
-            gone[r.uid] = true;
-            addedDependents(r.uid).forEach(function(uid){
-              gone[uid] = true;
-            });
-            editState.added = editState.added.filter(function(rec){
-              return !gone[rec.uid];
-            });
-          });
-          Object.keys(data.edits).forEach(function(k){
-            if((data.revertedEdits || []).indexOf(k) > -1)
-              delete editState.edits[k];
-            else editState.edits[k] = data.edits[k];
-          });
-          editState.removed = editState.removed || [];
-          (data.removed || []).forEach(function(r){
-            editState.removed = editState.removed.filter(
-              function(x){ return x.key !== r.key; });
-            if(!r.restored) editState.removed.push(r);
-          });
-          editState.customBranches = editState.customBranches || [];
-          var byBranchId = {};
-          editState.customBranches.forEach(function(r){
-            byBranchId[r.id] = r;
-          });
-          (data.context ? data.context.customBranches : [])
-            .forEach(function(r){
-              if(!byBranchId[r.id]){
-                editState.customBranches.push(r);
-                byBranchId[r.id] = r;
-              }
-            });
-          (data.customBranches || []).forEach(function(r){
-            if(byBranchId[r.id]){
-              byBranchId[r.id].name = r.name;
-              byBranchId[r.id].rootKey = r.rootKey;
-              byBranchId[r.id].color = r.color;
-              byBranchId[r.id].removed = !!r.removed;
-            } else {
-              editState.customBranches.push(r);
-              byBranchId[r.id] = r;
-            }
-          });
-          /* marriage entries merge by pair; the incoming
-             backup's date is the correction and wins */
-          editState.marriages = sanitizeMarriages(
-            (editState.marriages || []).concat(data.marriages || []));
-          editState.hiddenPhotos = sanitizeHiddenPhotos(
-            (editState.hiddenPhotos || [])
-              .concat(data.hiddenPhotos || []));
-          markImportedAsSent(data);
-        }
-        /* the merge landed: chunk sets that completed into
-           it leave the pending store, so a later unrelated
-           import never resurrects their photos */
-        clearCompletedChunks(data._completedChunkKeys);
-        saveState(); window.__twReloadWithoutSplash();
-        });
-      }).catch(function(){
-        var err = $("transferErr");
-        err.textContent = "Those photos could not be saved on this device. " +
-                          "Nothing was updated.";
-        err.classList.add("show");
-      });
-    });
-}
-$("importMergeBtn").addEventListener("click", function(){ doImport(false); });
-$("importReplaceBtn").addEventListener("click", function(){ doImport(true); });
-
 /* tap outside a dialog (or Escape) closes it; the confirm sits on top */
 [["editorOverlay", closeEditor],
  ["branchOverlay", closeBranchDialog],
