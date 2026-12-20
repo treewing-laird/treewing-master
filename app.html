@@ -254,7 +254,7 @@
      quick reopen or a fresh install minutes after the last
      use skipped the loading screen entirely. Both are gone,
      and the heartbeat key is cleared below. */
-  window.__twBuild = "2026-12-19-smoothness-pass";
+  window.__twBuild = "2026-12-19-sharon-photo";
   /* Monotonic build sequence for the automatic update
      system (see the twMasterData block and the auto-update
      section near the end of the main script). Bump this by
@@ -264,7 +264,7 @@
      slug can sort earlier), so this number is what an
      installed copy compares against the published master to
      decide whether a newer master exists. */
-  window.__twSeq = 66;
+  window.__twSeq = 67;
   window.__twCodeUpdater = 2;
   /* The ONLY reloads that skip the load page are the ones
      TreeWing itself asks for to rebuild the tree in place
@@ -4128,6 +4128,7 @@
   .a2hs-dialog .sub2{margin-bottom:0}
   .a2hs-steps{list-style:none;counter-reset:a2hs-step;
     margin:16px 0 0;padding:0}
+  .a2hs-steps:empty{display:none}
   .a2hs-steps li{counter-increment:a2hs-step;display:flex;
     gap:12px;align-items:flex-start;margin:13px 0;
     font-size:clamp(15px,4.2vw,17px);line-height:1.5}
@@ -7667,7 +7668,7 @@
           the web link is always current.
      =========================================================== -->
 <script type="application/json" id="twMasterData">
-{"twMaster":1,"build":"2026-12-19-smoothness-pass","seq":66,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
+{"twMaster":1,"build":"2026-12-19-sharon-photo","seq":67,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[{"id":"phmxv76t61aysovudf","personKey":"b:Sharon Laird Steck#0","personName":"Sharon Laird Steck","caption":"","dataUrl":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAJYARkDASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAQIAAwQFBgf/xABKEAACAgEDAQUFBAcGBQIDCQABAgADEQQSITEFEyJBUWFxgZGhFDKxwQYVI0JS0eEzU2JykvAkQ1SCk2PxFiU0RFVkc4OUoqTS/8QAGQEAAwEBAQAAAAAAAAAAAAAAAAECAwQF/8QAJREAAgICAgIDAQEBAQEAAAAAAAECERIhAzFBURMiYTIEUkJx/9oADAMBAAIRAxEAPwDWscRBHE6mYpjiGARhIouysiKRLGEUykQysiTEaDEokGII2JMQAWHEOJMQAGJMQ4kxAVAxJiHEMBi4gxHkxAQmIMR8SYgAmJMR8SYjATEkfEmIAJiQiNiTEAFxJiNiTEQCYkxHxBiACYkxHxJiACYgxHxIRABCIMR8SYgA8YQCMIDQwjCKIwkspMJ5iER4CIIGV4kxGIkxKFQuJMRsSYgIXEmI2JMQGLiTEbEmIBQuJMRsSYgIXEmI2JMQAWTEOJMQELiTEaTEAFxJiNBiAAxJDDAACDEaSACwR8QYgAuJMRsQQAWSNJiACYkxGxJiADASQwwGiCMIojCJjGgxDJEMXEmIcQwAXEmI0GIACTEOIcQAGJMQyQAXEmI2JICFxBiPBAGLiCNJiMQsmI2JMQAXEmI2JMRCFxJiNJiAC4kxGxJiACQw4kxAAQYjSQASSNJABSIMRpMQAMkOJMRjJCIIRAaGhghEQyYgxGMGIADEmI0mIALiHEMkQAxJiGTEABiTEaSAC4gjQRiBJDJABcQw4kgAJJJMQEDEOIcQQAkEaSACyQyQAWTEOJMQAWTEOIcQAXEmIZIACGSGOx0CNJJEAYZAIYDJJCIRFYC4khzJAYJIZIACSGSAUCTEMmIBQJMQkSQELiTEMkABiSGSAgSYhhgAvMkOJMRgLJiNiDEQAxJiGSACyRsQQCgSGGSACwYjYkxAAQwCNiMAYjCQQxDJJDiSAEhgEaIYIZIPOAwwScyQAmJMQyRWAMQySQABkxDJAQJMQyRhQuJI0GIxAk4hAhxABZIcSQAEEbEGIgBiSGSAAkxJJGAMSYhkgACIuI0kAABiGCMBAACESRhFYwQw4kxFYwQyQxATEkkkBkkkkgMkkMmIWAJMQyYgIUiSMRBiAgSQ4kjsAYkhkhYgSQwQESSGCFgCSGSFgCSGSFgCDEaCFgDEEaSFgLBiNJABRDJDCx0QQiCGKx0GSSSKx0HEkkMVjokkkkVjokkMkLCgSQyQsKBJDJCwBJDJHYqBJDBCxUSSSSFhQJMQyR2KgSQyYhYAkhgxCxUSSGCFhQMSQwYjsKJBDiCFgSCEwYhYAkgEMmygwwQiKx0GSSGKx0SGDEbEVjoEMgEaFjFxDDJFYUCSGSFhQJIZIWFCyRsCTEdhQskbEkLFQskJkxCxUCSHEEdhRIIZIWKgSQwQsKJBDJHYUCTEMELCiQQwYhYUCSHEmBCworhgEOJNjoIhEAEYQsdExGAkhisdEEOJBDFY0gYhkhisqiSSYhxFY6BJDJFYUCSGSFioEkMkdhQJDJJHZNAxJiGSOxUDEmIZIWFC4kxGkhYqFgj4kxHYUJiTEbEhELChMSRoIWFCyQkSQsAQQwQsKFAhAkEIk2OiCGSSFjoMMEMTZSQZBII0lspImIZJJLZVEhkkk5FUTEkMkMgoEmIZIZBiCCNJHkLEWSGSNSIaBJDBHkKiSSYklWKgYhkkhYqJJJJHYUCSGSFioGIIZIWFCmDEbEkLChIMR4MQsVCSQQxWXQZJIZNjokYCQCGS5FJEEIkAhElstImIZJJDkVQZIcSASch0CSPtk2xZBQkkfbBtgpBQskJEmJSkFAkhxJKUhULJDIY0yKBJJJKsVEkkkjsVEkkkjsVAkhkhkKgYgxGxJHYULBGkhYqFIgxGkhYUUiGQQybLokIkAjASWykiCTEMMhyLSJJJCJDkOgwgQgRwJk5lUALGAhAzLFWTkOivbDtMvCCHYI7AzbfWQiaCglbJCwopxFIlpWKRDIKKiJBHIgxLUiaBBiNCBmaZCoULJtnH/SLt5ezK+40219Uwzz0Qe32+yeUb9Ju2Cc/az1zwo/lNFbDE+hEQYnD/AEd/SIdpEaXWbV1P7rDgP/Wd4jETdE4iyYhhhkLEXEmIYYZBiLiTEMmIZCoEGI2JMR5CoWTj0hxJDIKKBJDIJGRaiHEYQCGS5FqIZIJJDkVQY4EUR1Ezcx0Mo4jiKJYomWRVDoJaqiIsuQSrJk6Cq56R9hx0mimodTL9gmvHwzmrRzy5aZzSuOsQr7JvtrEyuMSGnF0y4TsyssrIl7SphJbNkVGAiP5xTBSBoXEq1mpTRaOzUWdEHA9T5CXzzP6YazHdaNTgAb3/ACH4zWDt0TWzyesufUah7rDlnOSZmImgrmVsoE7EyqJQz1WLZUxV0OQR5GfSeydenaXZ6XgjvOjr6NPmmSDidTsTtWzs3WKwP7FyBYPZ6yZq0TR9BIkjHDDI5B5EEwyFQJJJMQyFRJJJIZBQJIZIZCoEmIYIZBRRJJDIcjTEmYcwSSXIdBhi8xhM3IdDCWLKxLFmUpFJDCWLKxHBkqQ6L1MuRuZmBlitNEzOUTpVOJdmc6uzHnLu+4nTxf6Xxqjklx2y61hiY7DzGe3MoZ5lOeTtmkIUBiJU0LGITIbOlIBgkzzDM8h0AYByeg5M+d9v2m7tnUsTnx4Hw4ne/SztLUU2Lo6j3aMoYsDy3PSeUbLEliST1Jnd/n4//TJTEzxK7DLDxKnOZ1IltisfEPaIVI4zAfuqfQweR56cxkNnoP0a7fuq166LW6gfZ+QpfyPlzPcHnmfIGOdRuE9x+iPa5vqOg1FhNiDNZPmvp8JhzQr7IqG0emkkknLZpiCSGCOwxJJJBzHYsSSSQZhYYlOZMwZkzM2y6DmHMXMmZDY6GzGGYgMYSGwoYSxYglgxM3Y9BEYRCyjqwHxk72sfvr84kpegtFwjAyj7RSOriMt9bfdJb/KMzVRl6IbRoDe2NuMpQlz4Vb4jE2LoL2UHcgz7ZpHinJ0kZylGPbKCTFMsv09lGMkMT5CZy1mcCpj78iPCSdNDUk1aGMUxSdR5VD/VE/4k9UQfEwfHIpSRZA9iVVPZYcIgJJleNQfNB/2/1nP/AEguansiwM/isIQADr/sAyVwSbGpJ6PI9p6ptbrbdQ3G48D0HlMREtaVt1nqRVKiZlLSsjPSWtKzKM070Lj9mc+sqtOOB1MudgigHrMrkscmNEyAg5mnR6mzSalNRScPWciZVOGjgwas043o+o6bX0ajS13qeHUNgA8R/tdf8Nmf8pnnv0N127R26Swg90dyZ8gfL5/jPRG9R5E+4Tn+CPoiXJJOhftR8qbPfx/OQ6l/KljJZqdlbOqM20E7R1MC6negYIwz5MOR8JS4Y+iPmfsnf3n7tB+JxAbNURxUqn2nMJub+E/KUtrFFwp3qLGGQmRkyviXol8r9lhOsP8AdL7QDF26z+9r/wBEhtsPSDvLfWP416RPyP2Qd7nqp+H9ZNtp/eUfCUfaR6MflINUB0U/OT8X4X8n6aVW3HNg/wBIjCp8n9qw90zDVf4DD9qf+7Pzh8f4P5P00iok83Offj+UfuEx95/9Z/nMovsPTGfbCLLf40HwMT4xrkNYprAwVz7TmQVV54+XWZhY+f7UD3CMHbPNr/KS+N+ylM091Xn7ny4lgSr+AfGYwc/vufpHwDkZfMh8f6OzavdjyAli2Jn7v4TBtX0PzjpsXkrnPtkvjryM6IsX2Tp6N9+nB+E4aPgABT8p2uzyPsowCOT1m3+Zfcx50sSnXttuGPMTG1nvmvtVioULn5zkvY/PhA98jlj92Vxfyi17P83ylZs9cn6Sklj5/SEEjyP0guNF2WBuPPHvnmv0o1QsvTTL0qG4+8j+X4z0AJ8lPynje1rO97Svb1fA+HH5S4wSZfHtmBpU3WXqAzqD0JAl3blA0/adlaDaoAwPZgTVD5Gc5ukq8wJYxlfUxmK7K7+cGUN1mqz7szN0jQ+RbKzGHIisIVjYuN7Ox+jGpajtisZ8NoKN+I+oE917p867Lz+s9Njr3q/jPo5qJPIESZPOtoXPvgLARjSMHpCtOByI7RjTKu89cRQV3fd59007MDpAUPXEMkKmUEt5KflBl/T6zQF9RDt90Mgo5QRueDHFeeY/djq1hxCK6x/zG59sdhQqoc4wPiBHCn2k+YzHFdWejH35jipc8VMfgJLZSRVtOeAPecmMoA5JrB9i8y5UAOO7xj1IjBU3Y2p8XibKSKgUxw3yWMufLdx7MflNCIpH3QR8TG2ALkqg9+RIci1FmcOByVf5iEMCMlPm+My/IXoa8fOEOCThxt8zgSHL8KSK1LHnbtHnkGOrMR0B9w/rLEdTz3mB7F4ly2YbG9z/ANn9Jm5fhYte7GAjezidns53anDVhQOmD1nNVjuxsf3n/wB51NBjuCB5H2TT/O3mY838lPaVdzqCgTaPXrOW9bgZZ0Ht6fnOv2k22kAOq5PmROM1unPPffJzHzL76Dif1F7ljyMN7cfniEUtnqR8JDlhlGUj27jn5yAkDxEA+xZncjUr1bjTaS25jnYpI56ny+s8FaxZyxPJOZ679IbdnZuwHlnA6Y9T+U8e014+tmvGtGrsfS/a+1qKScLnceM8AZ/LEu/Stqj2oVqYMVUB8evpOh+imlz32rZiv/LQ+3qfynmNSSb7CxJO45J85S7I5HsoYxB1jNEHBlmUewMTKWGCZc3WU2dIkaT2ipoyciIZYg8IlMjj7N3Yybu1tKBz+1H4z6Rn0X54E8L+idKW9sBrP+VWXX35A/Oe3ZkA8TqPf/WJKxcz2NuPmB88yFuOolIurPS1PgBCCjDHeOPccQxMLH3fwsD64gJJ8rDFUKP+ax95hbaeeT7zChWKSf7s/FpNz/3a/wCuH93wqM+eW4h8X8Kf6owsyCxT0UfX+UcWOeRtHz/pFDH+NfgsfeRnxn3YgxpkDXMP3fkf5xhUxOCGP/aIgtYn/me/BEYWW5HDezJkj0WLQwOCSR7CB+AlwrIXHPT+OUftyfv4+H9YALy39svHpxJafspUXmnPLKD6ZZjJ9nQDOFB9VXP4xAH69+vxOZBWX5axz7sgfjFT9lX+DhShyWUH2VfyhZ387jj1FZEUacEHFrHHkTnEYV1oB1z5FlAHzk0VsdayfEdUUHrkAxu7pwC2psLY4Bsi93WQWagEdCd+fxjpWmMd0q56DIyfcZDf6UWfZ9Njlife5nT7O09BrbC8DjqZz0pXcPCq/wCbgj6Ts6Pu1TahGerc5l8SuezPklUaRXrhUlY3BQT/AIcmcx7quMeHPQZAzOvrEqdM2Ntx7ZybX0yNk21k+XQH8Y+ZfYXE/qUtdVk8gnoR1kFqMpAGPhG+0acsQHTPrkcRDqKiMM4IHQqwMyUfw0s8/wDpNYcaeoFseJsEY9B/OedKszBUBZmOAB5zsfpDqEu1wC58Chfj1/OL+junW3Xte2CKACFJxkmbrUTdOo2eg7O032XR1Ud2hZV5Oec+c8Z25pW0vat6lcB2Lr7jzPeG1txIUg/4QSJw/wBJtIL9ImqIPeV+E+HHB+MVs5m9njWHEqPEvsGDiUP1lrZNiMSYhEPnGxxKSBuyh1BjVjwxiuTCGThFPOesGXB0z0f6H0B9TqLGJACAceeT/SetFNQwAh+RnM/RuhdJ2UhKtuuO9m2k+wD5CdUuGXhhz6kfnFsz5GpSsOxV/dxAeOoHsyZWb2LYQPx1/ZE/nD3zE+EA/wCZcH8YUyNDMqk4yB/2mKEA4CsPoDCbLcZZEH/f0+Yim5iOEZh5lBu/COmJ0QouMudo98Xu6/4oveeHOGHPnT/WN3w9V/8AEf5x0xaEDAjIGPbiMCOODn3dfhK9yYytmR6Q5qPGS3sI4k0WXfd6KPbxiTIx6fKUg1DIJ8P8OOkcOn/vxJxZVosGSuVYn2f7EdMjz3H4Zla3Lt6g8/xSDUAE4AHrz1ixfoaa9lqKxJ3KM+QMJrI5YKcdMFhKhrEAx4QffA+v04I/bKD6CS4y9FJx9mgFwgKp09+B8Y6M2zOFY54IPEyHW0HrZ8ARG/WGnHRufUmS4z9FJx9l+9i5U7gR67QPpkwlXK8Nu9AG/nKv1jpx/wA1Vx16mWDtDTEf24YZyPPH0ktT9D0X10WFcM7evLcgzo6GvezE2F8cE9PhMWl1Wks571C+ejDGfnOnp9RQR4CgGM8Yl8S39jPkbqkh79LQ+Gtz4eBOY+mrRmOwHHTjrOlZqaicCwcjpic227ThijXLlRn2fhL5av6kQy8lLpp1ry67T7+c/GY7NT3OlucAk1qSAwGT9Y1mp0hIKFVA81U5/CZO1e0FPZdyIzuzjb0PTzPIkRU/JsqtHk7mLOxPnyZ6T9FtN3eie5w9bWN16AjyxPMOScz2Wm1Yq0lVR01uFQDgZ8ppJN9Gk5pI3Opbrgjy9fwlOorS+lqLU3K4wef5iBbt68achfIHj6QtawHhQA+YPMWL9HO5I+fdp6f7Pq7a1yQjbcnrMLdJ6n9I9IvdLrEU5tbLccDjieYs6Sop+RJlAEOeIQOIDNAFMpKlWzjz4m3R6carV10tYlSsfE7tgAec90LuwlrrVn0rCsBRlVJwPhE9CLdGGXRadRXu21qMHg9JZuvY7VR1X8PiTAe1+zlGTraj7jEbtvswHDatfgCfyjyfohxHcXqnDuB6bQT9cxBXc4H7axPeq/lmL+vOysZ+1j/xt/KL+u+yz/8Aa8//AKbD8o8n6Fj+l22xD97f/mMUJY4yjKNvXaMZ+kT9d9mEjGqOf8jfyg/XHZu4/wDEnd/lP8o7foVDhLCdpFnyH5GDun/uW+f9ZS3bPZ7DrY+3/Cfzk/XGi/ht/wBI/nC5ehUvZ5s/pBqMZO3j0XiC7t65m/Z524H3l+fnMg0CM2MsAehIli9nIys9YJGcY5yPnMvkXs6fifoB7Z1jN/acZ6LLf1taS+6pnHRfEfwiJolIyFsI6eHkj4dIyaMEHIJIOMEYPyEHyIPiYR2pb+9Wc+R3/wC8ywdpHZg0KSTwd3EX7Ayk95hGGOTjB+cQafadu4Lnpg/7MHyB8RqPaA7wq1RKAg53gcf79sZO0q2IBrZOfJ/Lz5P+/dMSaa51O1gxHAVDJbS6Dae8Hkdy+fpn/fSL5P0Pj/DeuqBUDunBB5IcfQRjbUfCljgZ6Cuc9dMWBZLFbHXBz7Pz85Eodn8A3H94Z6R5v2UoL0dJrKkwDc+cZI7sfzMsFoyQAc8deMD5TDXpbcZXGMZB68fCXVUswz3g45OD093r9JOf6axivRtRizZVWLeWGzwPhNlGouFZ2hsdDz0nLFVqsUZio9SDGWqwDO3zxyf9iJpMuzrNrmOeuOeN4/36Sl9a+T+zbGeoOZgDMMjxD2E8wWhlwMnnoD5/WNKhPZqGvuC4C7hnlgcgfLpM+p11lv7M12FSMEE/n7pS7MBhuCTyTwJQ1uH2pYMkeZ4+HWO2ZtIos3oN5RtueuOPnNp7RvKBmfWbdvBVyB/LEqtNmwLcadjDnOM/hMmnsFVxpcAhvuMfKCZMtmn7XdaPE97k843R69S/X9oOOhfPPykc7XwdoJ68Zxjy6YjoqWt97A8yVwB9JLkYTiUtczKyOH2MpBJ6Djjy9RORceczrakg1WbCNwB85yLDmVB2C0IOgghz4RFzNEMtpYIxYqzcHgGXG2sDxV2e0dPylGn2gks20es192HIKrnJyFwMmEnQ0rKmtpzgLYPU7c/nxF71D0U48+P6y77PvyAw9MDn8JW1G1+7ypxk55/l7IlJDxYraitAWAzgdMdTJ9rUsOPlWDAdMXwWsGADzkytdKxGVGB5E5jUv0lx/Cz7aqt/Y1n2lOfxj/rbaoC6en37TzKW0zVeEgbuvmMe3HzkNTlSzAeQJABxLz/ROH4af1zVvI+yI3pwOfmJZ+tqv/u76j//ABMNlDpgvt58imIMJ/6X+g/zh8jFgvR3vtTMD3d9KOeNrbgD7efwkS/VKoa7YzjyYZLDy6Z/CVh9NfYakbNg5ypXH8h8CZVZp1rY/trA3+Dp8xxObCJ05s2HVEL4wFsxkhcDPwIPljriLVd+zNd/dsF8w4UY93+/dKdmxGr1HetvHJZS2D8/THpNlGlVKgDXjC8bkYFfiYnGKQ1KTZSt9VYDr3gU5OAnOSeu7H5S5dRx4G3ZO5so59nsGYHo7v8AtcuGJAZUNhHwHxkC6YNhqtp/dD1is/zzFUR3IA1N9lrj7Pu64ZyVUD0z0z7ZUlpOurLbkQgK6qGYHPu9svJ0y7j3unI5PFgB93t+srq01dliWisOhIUEMcD3+nl1gkhNs2C+trGNlTe/dkH2EZyI2o1Jr05uFbqc/vOG+mcyrU0qadm5vHj7o5IGPbK6qqntak1NkAEm1cKPh0k4orJ2aNNqq7alLVOTu2kl/wAMmXv3ewNZvCr035z8On0lGzSbmNZQFcZAPhz7MAgc+kcaZ62NhpqZ/JguRn168mKleh5MCurLvVNwXHisA4+RzIzpbai2ksRxuHVfZjk+kpQ2WsBXeyN0VKvDk+mAc4llw1Bde9N690Ch3WADnHBY/wApeKFkaiyAFVS31LdMe3nzmd3pq8TI7kcbcZ+PSM37GgM1alc/d73w/hALUaoLZYm49FassuPTJ4MSQ2zLXrkprwy7RzlVKgY93l8Y51uh2L3i1KMcgtu+ggPZ2k1Bc1LknqQ23bz12yh+zez62y72EqcMm4Dyz+EdRJbZcdZ2RW+6q2tMHPhQjGPhmcvtS/s+yr/h3DWAgqUUge3OQJqOl7K71htqPPhPe5+eJrXszs1EAfSh2ZdwKOTx7usF9SX9tGXsrVfaVWrad643YYAHHQgdZ1DoxuFjA5I2+MHgczznaGju7N1K6jTiyuljlGzyvsnQ0OpGvUqGddRtwdthGR5+fMJxvaIyXTNj6Ojfgqcl89Rnp7TPPdq0Lpta9aLhTyvp8J6x9KldOFNqjIJGNpPxnG/SCun7LS1dbVms7ceWDn2D0hxS32Elro4CHw484r8GBXIJGZGJx6zqMTf2JULdaNxwFUnOfZO83ZldhbZYN/Ug559/qOk4nYIRtS5Nmx1XKnGeZ2W1lz5otupBA+9Yp8IzjIJwc8ic/KpOWjo46Udi2dlBc2OysAeOQT6+ZPnFfsx7AzgA7jnhwMZPHnBbqtZp6B3NitUoCs4cvg+/y69JTd2g9t62sbht+6FsxgH/ABAYPt90hRn7Lyia9P2XfWAwCA58XiGfnuit2b4cu1R5xt7ssB8pmu7W1JVU0z6hQDy7kHPsxBq7r99KW3Ktw8SOLAAPkQB/SChO+wzjReOyiq+JlPOQQvOPTykXswujPUoGOAWGOR7zmV13atbzbRh+RvasrtI9OM48+YlVXaSak3s1q54BJ6/DzEeMvYZR9Fp7Mt24QhcDggjg/H4x/wBU6r+/P+/jM3f9oi1zZXa1RJK7jlc+0kYEr71/+j0//k/pBqfsLh6MlNTscGmoDPUMTn5Zlndql+a1QH94Lzt+ZEpWyws5FQIbgtax+pyJdVTS9e6xOnGagQD8wZ0NHOmXtpmGLXrtBbo1fJMRLr62x3pDE8lm3EfCJsRc4q7yvHqox9M/KSy59wNYvAPUWMNo93HEmh2X2am1HG65MDywRzj2fzj2DWd2LLSQnONpI59uZUt7UOWR3xxytwyPcccQpaWs3uAHJyWCkt78gdfbmKh2BNRXsZSwODkZ8WPiBGqqa3JrYlV80ViPd938Y1utJ3APdtY9Tz7zgxa782hgSxA5+7WT9YNAmXMjbSaq6UIABQow/EdfOGo3IPC9a7TjYdoP1H48ypjncy2s1jHGxhuO30zx5yo76wynTWIeDjBx8jCh3s6J0vek3F13qPFivgezPIgXWjeVqRFPQEAZEp0zF9rPbXWQc53KrQ23apwoud7KlPBU9R8T+EmvZVmuvWqMCws2STnuwAcfhIdWtiE5tVGOwk1jb8xMPepkF13jyDAsR7DLNNXVdb46gqtxvRduPnmLFBkzYtlTo+Hsy56LXnGPLOZke++hjiypmxwLXIKfSTUaTC5+0Pb5hRUx+p4hqurrHdLVcFwcEsOD7hx8I0kDbLR2kBWgVqu8f72OSPnkRCWWrvNZYDU5wCNoz7jtlbPbg7LLFJOdqJwSPPEiM7Em3Va2vJ+8z7R+cKQWzLctX9mFsHAPiOMfH+k316LCAvaqVMuQveAsR65IH4zG9aIO8Z0RWyRmvJb28yLfU9m9iLGyAd4OT8cYx8DG02tGadG2zS0VqispZHHLB3Zfwx+M5l2lOkvF2nYivOVYHlZuW2sDfqLRpsDKmp94J9w6f0lFut0a5He3Wk+ZwB8omvATVo1UdsmyvubRlvXAyfnMvaV41XZ1toVwFYBd3OOR6e+crUtULN+nZh54PlNmn7VWzSWabVhrGdSod2JAz589DCMK6JjJ9NnHY85k3RrwBqLNowu84HoM8So8NN0QdPsoWix2q2eEZbeccZ906b2JcHRiAoz4lsyffOb2a+wuRqRTkYzgknr6TW16WcXXGzHQ7D/L8pnJbNYOkV6hKgTstZwT5uBkewnrFprYpvpNzqvUBweTxwBNi26WtLu6ZRY2MGwNn4YGBKVossVnV1cAc7+Sfr+MBuh66bdSWFl2orcDIUqTmKgpqb9oO8f7qq64zxFUW0WAitrHA8ug+UanUalgVAL1MfEmAsN+A15N2nupFfNn2dlPiAQjJi6vXaUoFXUmxwRzWMYPvJ/3mKKltXfYlSscZ32jk/An8pl1ZqrTLbFsI4Ujd8QQcj4yMU2aZNI0DvdQVNSsLCR4jYSF58x/sS7u9T/D/wD1h/Kchbgx3W929K8AOzYHuycx/tGh/wCnp/0/0lYslTRRqq8XOuXwp5DHOMfP8Zfo9HbcN602NV0ZlbYPmc5lqpdqu8OnNLPjJI6n3DB/KYCLUsOQwsHB8Uvsy6ZsejNjiqqxlXod46fL85Qbn292wfb6ZHH0ipq9UBtO6w/wltwPzircxbNi4PmrBSPkY1+if4WV6m0MFQ2OT5biZpI1FZD6nSanvDyCcrx8pWnfoosSqthnhmcFR8M4lpOvD7HTIHOwkEfKIasTbqrFyNNbZ55ZGMqawfdZaRjj+zyfrLbLiCoetkK8lSwGD8uJQ+ozuJRLGb95jlh+X0j7Do2aZ67FdW78Lxlg5Cge3riWF6qXbu7bCrDGVxn45E5gse9wMMR+6ucx9ti+AKFxwcDn5xUVlo1ihbGC1uzH/HVtx8QTI1TUpuY1t7VsDAfEGV1PZtKGgXHyJ3ZHyMsqbUU7h9lfxDkOp6SXY0GjV2jKVKMtwSucx7KilaM9Cpu6ZDZI9YatUm1j3dieX7JmYfU/nKsPv3utoXy3UgD8YBRcuospAKCqvA+8CSfhGfV26kAHFpHkVU4+JBx7oov3sFW5Q3UZ01YB+XP0ldxVibHraxicA11tjd6ckARaHsW3vbADZkheOXBxKDWg/wCcG9wPyl1OsoQFTpzvJwSTwPb6gxd9YbNZsGDkeMdZSIYK1TaCaNRYMkZBC+7yMurrFYPedn6wg9dzFVx7TtgS9SGbU2WFscbX5PxlY7sHf9nPr4nOPpgxMFQLraWYAVmtAcgAl/xxLB9lKK42FyMFe6Cj8DICzvvRKwRgYIZ8/MH/AGJo+02MCo77J6qumXA9xyDF0IyjR6a+wbilKt5hlAHw4mTW9mPWd+n321HoxTbn4TpKt+4OjOpPTvEzn8YpTTKQ2qtttf8AhTwj5k5+kLBLR57kHkZgJHQrxO/2zZo7tFW1WlFNivjK8+HHmfXM4e5PUSoybRMo09GrshEs1i1uf2ZBzlsTpGihLxuwK92Nyknp1nHpvfT2CysISPJlDD5GX/rO5ickJkY8ACj6R7YJpI3XjRCwBNPYE9WfBb4eUCojPvqUJWMFvGzY9+PwmT7Ta4/tXb/ul3f22Jt70gegbEKLTRutp0z1Fm1B8IyQRtHwHnM+nvFQBXUqAOnifj8pSq4ULYSuRwSMcSxNPp8AvreTyFQZOfbnAiqlseVs02dqU2VhbNMWXH8QAJ9fumYb7a7HZ66UrQ/unk/MAQ30gnNYvODy7MBx8JUrftzWguAUA43DJ46+kEkuhtt9iKecKFHP8Msw38FX+oS821WKof7QqgYGyhT/APyzz8Ydui//ABn/AO2rlZIjEy17UIy20jnKg5WXd/m3da63LjqRhvicGUrS1rHuqiQOecgfMyz7MWI8dCZ8jcv843Qlfgbv6HJBqsQHyVhgfMSsV6djgWlf8y4+oz+EsFNW/YF0px5m8fzxLzpbfE1GnoBVc7V8RI9RnOfhJuh1Zm06o6OBTl1OAxuXp7jgn4SNRZZYXa45H72Dx6DmaHRrsDUaxmfHCp4wPZ1AEztpUTxFiw9lg/kYBRrs0jVaWtyVsZhw7Y2genPGevWZCni/a2UqPPBUkfL8o1T2BGFLjGOa2PB+B4MTuQMNaaayf3SefiB0gtBdmkWL4dmrscE877do+K9YprR/F3unHsBJ/EyoW11EiprCPMp+zB/n8Zab9O4OdG5f+Lvfx45iKQ1dFhx3T1ZJxgOoP1MbGqq/Zo5XbztV8DP4QUUWWnC6FVBGQz5H1JlzV2LWK01ulqVeiraFz7eDzFdFVZRbqbrCF1ByB5rYCfnkwUqilmV2IxyoUc++dTS6N1rDanVG5G5BQG0E+/kD5TNqe6qv/b6zUgoMGtUAPz4H0iUk9IHFrbMr6i8vkKlYPG1QAP6/GNZqNaylHst2nrwQIBqW3n7LvLtwARlvp1MFa6+reamZD91v2oX4Hn6RiKmqZXAe6ok/4t31HE1pS3dgJZpbFPJ8RHP0JmevU6mogHUV8dAxD4/GDUX2282arJ6AYP8AsQdk6Ljom2mzdp1Ucna+fqZjK1Bj42PuHX5y6m+wL3ZtpZfIWLux7sjiKMWWitRSzZ4CrgGCsToctQEUV1kt5u/5CDIZNpUZHIIlrPVUAiUgWjO7JJx8xM1tuEZCCN3Xkw7Jktnc7MbTX6FqHVGtGQy5Bz7cicnW06bTPsS7OPLaT/Sc4VgHKuVlxqssQsWQrnBJYL9JMeLFt2TCMY3Xkr19yDTKiZZnOdxGMATnhh0I485s1GkJYftqm4xhSTj8pT9lZTztPxmiQ5DV07slSSITUR5GXUqyjaMAe+PuakhhY3wMdAjE6mo5yVI8jwY1N5DlmAb0yOJZrbKryWClWwPPO4+pmQZBEQ+no7OmqOucM9i7eNzc5HH1iXVUV2FdzuB5g459xE59VrVNuAGPSdCt9PqEIZ9j9QGEOirspVEdsCxUHq39MxjSaxvNgA8iFPP0E0CmlTw5LY4XBX6kSKalLvfRZ08IwTk+1vSO/IV7KLntvUYu2k+bA8/GUfZrf46v9U0NqbHuNjKhzxtIyo9mIPtLf3VP+mMToh1ARgQQuP4QAPmck/GGy4OdwJLHzGB+UI0tjAsulzWP3mJ/HIkTRbx+zKnH7qnp84qQrZWtoB62Z9jf0m2rtBe57oaWrAXG50JOfXI6Sk6GxMlwFxzgtnPyBmvTa6nRI1RrqYWLy1Ltn47s/hJlXgtX50Z0N9tndjae88ILOcH5mGzTaiixhqKyjDouAc/lNwVtUn/CJYpfq5JBA9eoA+Ala9is5cd+u4DJJBIOfxiU0uxuLZkAzT3aqaRjcx3jxD3flKkeuq1TUAfUOoMW+gU2si2B8HkqDj5mKosZ8VIoOf3mAHzPEtUQ7LW72xmNJ2qOoDYVcw1qoLd7rGX/APLUtu+ogOnJdUtsJ54CjjPxwJur0WnVEKXUNcxI2W2AAfFT1+MltIuKdGR7dOKioOofzy5A593MVUcIH7twh6FlOPnNOoS2mxUsNFDcFSitg+0HB/GJXrU07MWey4t5b8Kffkcxp+ga3sqVyoKrYUJ9DL69JbgbnRm8q93jPw/rKU7QtrsL1V01knjCZK+4nmIbrXyWVXLHJyOcmGxaXY1vaFpH2eusUgeEgABj7zLKGvrQo71d23VbDkfTn5RRVqtQ27uSPac4+shYULs27yPI8Ln3dYqXgbbJ3VDOSLsEYAGw7T8ev0hfROtfeHxr/EpyIh1SnaTpaMjrktz9ZZT2m1YK1aapSV2kgEk+/Jjbfgmk+xBormpNuwrWD95zgRQaKnUDUOCOWZK8jPs5E1/rVLNi6ns+t9uQApIx7hK7k0L/AHtLfSfIK/8AMfhiSm32gpeGQ9pruKbN9WMeIBSfkJW1+mcECh1Plh8j8IlvZ5SvvQzYHk6FT74ioK+TzKST6E21pl9ejvtq7yqhmQHGRKGpUMRZaqY+P4S23Xai4Khf9moGEHQfCD7dqFbK2FMD9zw/hEsg+oldGmdSTq+7wf8AmVnn5Zl9mlpFAsp1PeDOCTWy8+zj85R3j3WBgisw9Ezn5S67TaxgGZVwBkBXXAHz4j2HjRkdXOfT3QIG+Htjul1Z5BGPTkfSJ+0Y85HtxKINFT922UwTjByoxBdXXauSCPU4BlTOE9uOsanUNW++rapHszBlIzW6XaQKWFueoUHI98qKsjYdSCJ1F1d7jafM5Jyc/wC+Y4ZXdEajvHfAJC7cH65kW0aUmc+vVWKm0uSg/dPMvrvrfq7Ljp5gS3tDR6dtS1ehDuQfEcgg+uMATnvQ1R5B4hGWhOLTOsb61yKqaruOGZVH0x+MXvbv+hq/8Y/lOT3g8xiHvR/FCkxWzYuv1dmQ1BuUDkbThR+UWy1WAH3Bj7qEkTedVqdXpwltaYxgWHKnH4ETnvpmNjL9pprx1bd+EcXXYST8D06rVqV7m512/dBsxj5niaDrtcxLtbUCDtJ2rnPwHMNCdm0FWbUVXP1JdHIHwHX4y3VdpUCtlps70HoFqFar8uTJu3pFJa2xB2nqT/aXXW+RCt3YHyHP0mS65N3gpAJPJLFiZW16WDLvZnzHUfPMJt0ldCsvePqN3KsvgA/P6Sqj6JcpezTpdXcP2dWmN4PJqIZ1Pt2y0aftDGatCKdxxnG0j2Dccj4TMNbqr3PdqUT+Gldqj5fnNSabtTbW9bOa7cYIfOM9M46SXoqLTOfbXalhWytw4PII5kFbeeB7zO9br6qj3eoKucY8NPA+O7P0mXV1aRrcacKzNzhbsAfMdYKfhoeHpmevU21UlNyMv8LIGH14lI1O2xmNGnO49DWCPrLD2fqCCyaZ2UeasG/COn2fTVkX6amx2GU2uxKn2849Y7XgKfkn29FpCfYtGR5N3IB+cA1VI2ldHWmOpDt/7j4TPbrGc7VCVqOiooGPj1PzifbNQnhDbg3XgGGIsjr26q20f8NZUuV5RUJ2+zpMNy2MzNYqqRy21QoHvHlK112qCkraQD1wMSfbtST/APUMxHIDHP4wSa6BtPsXT0/aHC1ZfnnynRNp0O2vRKiuDza3LMfd5D3znpbZ95aE65LDI/A4jp+1J77Uir+EKCw90GrEtHTZdXcgNmqUOengCsePLODM1ujuZmCHew/eGDk+8tMditQ+K7ywHPAxLD2nqhXsFrDPVgeT7MxYy8BlHpkt0OrqDPqMIM/v2DOfnAL9VQQV1LNgYAyWA+fErVqrP7W60FvJVz8es3jSaLQqt9973lhlatuwn3+yNyrsSjfRnr1WusBAU2D0NQYfLEV2tpv26ihC45K9ymfw4iX6ip3LKlwz62Z/ASoWVsD4dpJzwxMaJdLyX29oapnyjPSB0FZKgfCZrLLbjusZ3PqxzDusz4Wb4GWJq9VV92+wA+2OgyszhWA4EBL9MmXs9mqfK1Hd57Rj48cR17PvZd/hxjOA4zHaXYqbM6tsHWAlCQQuPj1jOgHkfnCmxR4gPdAENVeqDa28KepXGfrNFeo0SOGW3XLjzBAM59jqMha+fXJlmnek9URj0w5PHyiasqMqOoe0RbQaqnuT0ZmBJ9/H5zGNVqqGJS+wbjz4jzLS1dasp0dQbPDCwnHwyZUNp3llrrx6McE+nnIikkaOTZW3ealtrJWzMfvbFBz78Zmv/wCHr/Wv/wAglSjThQ51Cg5+7gk/SaPtGj/iH/ktkyT8FRrycy7uhg9/3hbrgHg+3MpO3OATNzdjXKRu2EEnBXmItaVqcJlh5nnE1Uk+jBxa7ETT1qoe824PQIBmLZZ3VwNNbV/w8dPjGdnIBJJ+MTbv5Y4MdCyOjoGO0m/SLfXnkkAEH3xtT2Qb6zdpDSB1Kbh4fZ1InN2HpliPTM29m/bjd/wrirAOSSAvx/rM5Ra+yNIyT+rMKV2o7B2HpgS2u26knurXQn+E4m1btM+oYa7uVXkbqDzn19I1+r7OqAbR1d6/HNi/d+vJ+EeS6oFHzZz1R3BIDN7QMwips4ZHBHXiXt2lq7F2tqHC+apx+E1abtIUVhO/vZCOVZBjPvJjba8AkvZRVo3NYat+WGdquuce0ZmVyFyCjZ9D1mmvWrp//pzeoJywWwKD78DmS3tRrWzdRW495H4RXJMpqLRi3nHQARqzlgAyqPUrmaa7Oy7HHe6O6vjqlu76ETZqNL2YK1bTaisYXJyxJJ9MDjMHNdMSh5RmKaprGai+y5ehcEqPdzK2eys+LV4Y9Qjk/UcfWXMmjxsW9CD1YqysPxERdBTYu5NWnQnHBwB8c/SFhRSoodwXsvbjnGMxw2jxjubwceVgOT8v98xDZRWdioGTzZhyT8Okcaq2pGFKCoMeqEg/PrHTJtFjW/cRTYEA+7amR9PKaT2RuKbmCtYMjLcfIgH85jp1+rrzsvcg9VzkfKU/abtvdhnK5+6M9fdFUvAXHzs2vs7PtUBK2bjLZDHg+XkIut19Wtt320gHzYHB9nsmBt2OQBiQKFGT0jwV2xZOqNui7Oq11jLXdYqjliVBCj35ks0XZ9Vvcr2g1hzgkVcfPMynW29waKyK6mOSq/ve8+coz4hxkycW3djyilSR0Dp6VYqLmHoWXg/KZilrvtTJPTjnMs0o1PeL3GQ4OQOs3NqLkrDXUdzaCcHuSpxj1x0lW1oSipbM9nZ9laotuoBZvu1ICzfLyiNpvs5HeWvU2OFx4voePjLh2nrFZ2Ww7nJLNjJ598yWMbSXZiWPU+sEpPsblFdEZ6lQ7GYv6kDHtz6yp+6swxGGA6wFSOAJK0LN904lURdkFII4cRQhRs93nHQxmyrYOQPSVM75wjERiLx4jyMA9Y9i0H+zdlz1BOZStlhXbkn1jnvC33d4/wASxDsSyk/eWxeOg5lex/4BNIUuSe7xj0j9y/8AAYBVnRHaGj1VVatv0pXkkZIPuxzn3yizTdnknZrU5+7lWyff6TD3QVcE2bv4Sp4irQ2M4fB6cTNQS6Zo5t9ovbRjGBqaQMdd/X6RBoX7rvTfUE9uc/LEi6W8pvWp9vTdiLvvGQX2+oGB0l7J15RYNASpZdZpsDzLMPyi3aYqgxqabCf3UY/mBKLlNr7rbMsfPOYKBVTYLBYwZeQRycxUxWrJ3DBtxODj0llVL2OEqBdj5Ca21zatiD3ttpAAYIvT5Ta92oSoDV65a8Y/Z2NvIx04Uce6JyaLUE/JzrOztRSgZxWB6CwZlY07CvvG2YzjG7n5Tp6rtmqxErJuOOGdcAsMHyOfUeczro9K9PfJrqzg/wBnZ4W/GTGbr7FSgr+pWulvNO5aWKgAnAzwenSZSgLdDx5TXqL9TUQAO5H/AKXAYeo9ffEr1lmMPtsAGPGM/jLTZDSK00lrgulbbc4zjj5yw6VK0BOp04x1XcSfoPzl4W7WVAVttqXC7QePrKj2bYrMbHrRR+8bB/7wsdAC6Ec2alnI8qq8/UkR1u7NqOV+1ZxjJKr7+mZlauhVJW3e2eAAQPrGpr01hWuw2K5Iy2RtHwP84mgTouOp0Q5XS2dOM2Dg/KI9+nfJWplPor8fWGzS0KwUW2Fj0ATr9YncUk479gc9WTH4RoTELafP3LAPUMP5TSttVKn7NrKwrrz3lGWHs6GZO7Az4h8JBWCQPU469Y3ElSNq9oilmbCapiuPFUqqPgBMj6uyxslaxjoBWv8AKX26SmjAsvDN+8tYzt+J4+UQX6Ov+z0zWH/1X4+QxJpDbYgtQndZpKm+BX8CJZVdWCcaajnjnccfWVHVlmJFdQHoE4nS7MfTakd1doUZugavK/PyjbpXQ4rJ1YtJo3KF1fduynxBDge+Z7LbUsKprFc+qsQD84+tr0K2WLW94ZTgZAIgq0/Z7DJ1NnHUFMfLrJvyOq0B++1BVndCcEcFV9sg0LY3Gylffav85bc6rWF0mmHdjG5mBJb/AH7JjSmxydtNmPYvEpPXoTpGtqdDX/aast7KkJ+pxKzqNKlTCmp2Yn77nGB7hMxrsBwUf/SYp09qHxBVJ8iwBhX6F+kN3qk8qB9YGFbH7v0imrby1i56bQc4/KOjonON3v4lWQ0Ps2425Ue7rCyBk3KxwPZKrNQvUoB7jCt+cZHwjEMKwf8Amop/xAg/TMndn/qE+Tfyldli5BKj4cQd6n8L/OIaN2ru0rVKo1GtZAOFJyPh/wC0r09l7KtOkpsbPUbmOfriXaTSNqWsXS3MACA+9cH6TZb2SjW/t9Y6g8Aum3I+JmTlGOjZRlLZzqdB2hYSERaiQSAXClh88mV6mjVUMTqqWBPnt/OdI/o5a2Gp1a9MqeoMz26LtagGolyOh2vwYo8ib0wlxtLaOXwWxtbJ8gOZb3KUbWatXs67XJ6e0CX2aPUqD9p1FdRX913O75CZ/s6B1VLHuJP7in85plZni0WDWXIxNNddRPmic/M8yojIJcgHzzLmahLTjT2FOnNg4+kJ0H2hN9VVoyOFyOf5wtIdN6M4rLECvBJl50ndOy6m9anX91RuOfT0+sRrrqNq0p3G3rjO4/GG3VvcB34VyON2MH6dYbYKktm5H0hrVLtdbaoA8Jo6ewcxrKeye6yllobHVkPHwnNQKTxxn1m830DTYGmDbSMsth+oPlIcfRcZ32VazVabBTToxfCgWfdBAHp5TAC9r7QCzeY6ma21elOo72vRrwc7XbK/IQv2hbtK0pXQGPPcoFPz6xrXglu+2WfYWoTdqXSptuQjdT8BM+EXa3DZ5wDKzYv72WPqTCCrKNowBLV+SW14NFur72lamqXC8Kf4RMzEsAcdOmIwI9BIx445jSRLdmnT9n330taNqqBkbjgt7h5zOxoqYq+928vID2+p/rLU1ervsro0pfI6KhOTx5maL0t1SqNTZQtynb98cj24mdu9mmKauJWus0ltDUXaetP4GqXlT+YlC6SlnVW1YCkEsQmcfMjMpFD94E7xPTJPE6un7JWhVv1+orSsc7VYFiI21HyEU5+BtN+jveqHfUFQRlcoOfrGtXU6Ct00Co4LbXdDvbPp7D7pk1GurrsavTgtXt2h3HiPxMzUaxqLRYpzzkqehkKMntstygtIyu9jWkPnAPOfWMDg9enlN9ur0ttBe2nTJaTjw5Dn246fOUfZ9NZkae20O3RbFHPsyDNFIxcf0zi6wYIc8dOek1V9p6uraw1FmF6AnMp+x3nOVAwOfEJYmis2gPZSmeRlx+UHXkFmuh31P23cbWKOB4WA4PvlT6W3pXZUxHpYJdboraVznk9COQZmLEeGxcx16Bt+Rxo9Rs3lVAPTLqPzlb02AjO0n/CwP4SbVPG4jPsmltG1dItN1ZU+QPPyh/8AQq1oxbLHPhGQOssWhxgkL85c2nsUcowz68ZhrZ6Lctt2jzz0lIllVtL43EY9o5mfZZ/szp2aotW4zuBHHM5/eX/4o2kSH7Rb3XdixhXnO0HAz/vEryxOOSJst7M1dDftqyFHORyPnAleQqlQFJx4hIST2i/sZN5XkEj3S2jXaio5rvsA9AxlzadAob7RSATjz4+krFFP72oT3gH+UKTH9kXXa1L8M1A77OS5bOfhKhqjuO0Kgx+6OsZqdKOF1Cnn+EwCmph4XVj6DrEkvA22BtS7MGOCf8olz9r64KB9odQOMLgfhM1leOAMSrJBwTmGKFk/BsXXXuOb3Ye05ltOi1OpTfTSWA4ycAfMzHSH71e7QMxPTGczovQ+o1bDVXFb8fdC7unlx0g3XRUd9lKaRN5S7V1Vtn7oy31HH1mhauzaGxZrLLsjDGlRgfPrMp0d9jbUosOf8Jj6XsrV2MwSggH+I46cSWv0afpAZOzd5Iv1GPQ1D+ctWzsav7y6q3PTJAA+Uqu7K1iPt7i0n1CZB+MNfZGubwtUKx1y3X5dYtexrL/k0r+rdSUWrSW7s5JL9BA/Z+lVC9F7HHUBlbz+EFun1GkrZECop8JsYjJ+HlMSaS+wFwu1OMu3A+cEvTG37Rurt7MowX091zDrvIUfIRdRqtPdW7U1aelV+6jDLN8YP1fYFBGppfJwQCcj6Suq6/SKSgRlJ64BGfjHintCba0zN37itlRQoPB2qASPaYgLdBOmmue9GOp7ojIwGQAH15HTpMbogsKkEHPAHIxLiRLqw6YaZc2amxQR91Rzk+3EGout1TkId5Y8ACX6Tsm3WP02Vg4LGdit9N2RWWSpcjHjLAs0ynyJPW2aQg2t6R5gqx4dCpHGCMStmIbbjpPUDtnQuzd7QRnq+AT85jv0+i1DF9PQz8fdS0Zz5RrkvtEvi/5Zw8jcMiW6clbA6Mdw5HsmzU6GnTKtyrZanVlYYx8R7pn+1oaytdSDnkrmWpJkOLRpr1TI571EtB6qRxLratLeweuo1eEFlS5QPeMic7u9RZgrTYAfRZU/eJxYGGPIwaV6GpNKmdZEWrun+zW92jHcTZnPtx5QXars9gQumDNn72T0nKDkYIJEdnyA2efaIsBvk8I7GnTs51awUqpUZIssbExay0M6vXeqsp3JsU8H05mUWnGCIzAFevugob7G+TVFVhva0W2Wva2OrHMU2qeD1EsO88YHvMHcoQN5B9s0Ri9lRXB3KwHx6Qd9Z/eR20oxxZgfOJ9kT/qDHYj0RW9NjpZqGZScfs+AD14PtmO7S6qvTu/c5qI8RYK316iZP1nrnz/xVuCMY3SDV60LsTUW7SMbckzFRkjeUosoPi8JPnjiKylRyMztaXVaK2tKtXX3No437QQffHdNHU/7W7SWoeW9R8jH8laaD4/KZ57Jbwk490vqRuig59k6Xf8AZleR9mWw56oGGR8TKdRr6mZDp9JXWq/eHm3v9keV+CcF5Y6aTfpi7X1ZAztDZMxMjryOnridHQ9o1F2QdnrlwVJqJGAevUmX39m01Mu/WdxQwBZH8TZx7P8AfMnOnTKfHauJzK9QunqPdMDa3BOPuyg2Wo/eZYN68ib9Rfo9OR+rqvEDzbYMt8B5TP8AbtWyANe/ryekad7oGktWV99qj917T/3GAWams70d1ceeTLTqrWBUhDkcnaMyoWnkN0MdLyiHJrpgbU6tmBsvdv8AuMDW2EcOwz1wZDwSACfdECsfugn2R4oMmyyq167AwbxDnMZ7bbjutsZ/8xzGTTXEZFb59ikyLVaByuMeyGgthqLL4uQR6SMWsbI5JMNdppsBdd46MvrL2Oiclk76keQK7odAtmR6nX7wOD5QqAOoHxEvF+nDhbLLHXPJ2f1nZ01Wisod6KSSAcd4CN30kSnj4LjxOT7E09QXs8ftwmF6qeB5nnrnE5Gvtrus2oPBWSEJPJHrNep0+o1J2VWUivPCq3Ex3dmaupwrJnjII5zJgldtl8jdUloyvyDk490RWZCArHPrLbNPYowVMp7spgtxngTbs57ovp1mrrGFvdQp4G7iaPtmrKYW04zu4AHMyooHJ5HXHSdNNbTRUUrRGd05YrkqfQZkSVeC4tvtmca/WshT7RbtHXkxDqLCwFhD49RmFtRZ9nFIc7FzhczNnjhsmNJCbfs303aAtu1NHB4IrOOfdDZoKrctpLBYmMnd4Sg9s5Tgk5GeId7EbeR7Mwx3aHkmqaNydn3d0NoVl68MMkSq/R6mj79TL7SOkz7jng4mjTdoarTEnT3FSfPrHsX1KhW+MuwHtmujs5tRgKrE4z6StdXqftFdtlpZk8j0PPnLtV2rfqbNj2kHrtAwIvtehpQ8ma6quq1q3Ykj+EiVeD+B/nDxuO8+uMRcN7ZVMi0dOvQ9mrUXftGs+g2HPymmvsmm8EUaxGwMnjHHrMFi6bSajDMupCnopKqZ0dJ2n2U3F+g7s8Yes5x85jLNK0bwUG6aRWOwLs/2leRMZ7MsFzVlXZx5jpOnZp9GbBfVr3aoHcyHJaU2do6NrQV+1cfwvxEpyG+OBzX0VlSl2DKm7bkjz98J01das2oY7l6IAfF/SdC/tWtq/wBlQVtByrMcmcu66y60vYxZm8zLjcuzOSjHpmpO03pU/ZtNp6yT1CZMW7tO+9Nt6VMfI7Bke4zEFcnOPrHFTs3iPsjUFdi+SVVYjZYDwgDPrAc+ktwiAjJJ9Iq2KMYX4GWQSpLrLRXUrMx8lnQ0z6PTo/24G2zpsX9325mJrbnBVXKIeqrwD8pWKivH4CS02WpKJ0Bf2Y5b/hrE/hO7I+IjN2j3CbNHVUn/AKoXn5EZ+s5yoQORnPrIy7eo59kWC8jzfg0v2jrnGTrL/hYR+EznVag8m+wkcfeMG0lc5i7DjJMrFLojJsevV21EOrDcPUAzXX21q1rAJrKjplBMy6S6xNwqYqP3jwJZRTpawWvdnY/drq/MmS0mVHJHX7JN/aFy2GmlUTkt3Q5M6WqqsDDu9f3bHgDIwT7p5q/tK80rRXimlOcJxn3mYu+bdu3E46ZMy+Jt30arlUVR19Zd2vp7Vrd2IDblKDg/LrK7O0e0bE22O2DkHKAcfKYl7R1YAUXvtAxjPAjWay27+0ckAAYHsmih7RDn6ZuGsNu4WoM8Etjp7hMOqennuc+0ngH4Rv1haUWqrNahcHB+97TMzjP3ifeZUVREpWNXeBd+0oRk9NxhssDu3d1rWh5CiIigdQOnUyyup7bFSpSznoAOsrXZN3orUluixu6GPCMe+bxp6dG6/bzuYjPd1tyPf6Q/rSlHCVaOpKvPPLH4mRl6Lw9s52wL5dZDVke6bXt0b2Oyo4XGQDjr8JWtmlVd1q2N/hUgfWVeiMd1ZhdG6jEsprO3J/CbatZoFtXOi8IznNhJMSzU6bvgDSyj/CxME78DcV7KO7KdWHJh7usuGPhM30WaBwEfvhk/eOOI2q7OTbv0+prZMZ2sdpizV0V8batGJtPU6bm1dSnyGDn8IPsWl/6/6GJbp3rTLIwU9G/rKO5H8Qj34YrS7RfY7WsTYi8/wjA+UUKqsGQ8j2SoWgYm3RWqjkMKdtgwTYpO33Yg9IS2yrxAFSeDF7ts5HOJvd+zKlIzZa2OCBt/nKl1taOSmlUIVx4juOfWLK/A3Cu2ZMqPOMpUZIIOJpGo0j1ubNOveEcMAeT8+JXXqaUBK6Sot/E+SPlC36DFex6KLNScUozn/DLLKRUa3CGx88h1Kge8nGY57W1SYFDop9K0AE591l99pa52Y+rHp8JP2bLuETo63T9lGxXr1uzjxKqlsn2SqpOyFQ1ub2tI/ts4AP8AlnOYL0Uknzli3Go5QKOf4QYYP2LNN9F6WaVCfDc4zxyBmWfa9IrYbRNj0Npz+Ex9+4cONuQcg485fZrW1ChdT4seYAzKoSZqp1XZDHF2kuXn7yvmaWp79SvYi0HK+LvB4h7t04hVCcr4eeh8pr0b6fTsL21D7l6KqkZ+MhxraZUZ3por1NOq0eBqqyuenp84lD2tappUlgeMLmdzT9oJqae7t2WAtyj2Dp8es0ppVvRl0+naisk5KlQD7jE+Vr+kWuFN2mcvUG4Ukapkd+hBsBYfATksVrO/ke6dl7tDoS1baZNRb0PiyPjMV+sttRqk09FSN17usCVFv0RNK+yrRVfbbu6bNYI4O0sTOinYV7jctlYGSBv4JnIa2xGGwsDjqDiKHcgEs3vzG1LwxRcfKO8P0bsbObqxjjwjMw67s23RkHufBtxuBJDe32e6YO9sxxY3zM2dn63WglaHZlHBDeID5yUprbZTcGqSMY24JYFVx1A841T7hjaTO42o7NCompqrJAyxQ8Z9wM5eos0Csx04uK58IJAxKjO/BMuOvJUQq8YJnW0VLNou801n2exl29OpGScecz6fSaJq0ts1JJb/AJZGPrH1K9oWqqafTZqT7hqB/GTJ3ouEcds5lldq3Mln3geSYvdgn7wz06zXZo9dYSTp3L+eBKBSyn0I9ZqmjGSfkRVbG3p7xI6kJyDjHWWOn7UGxiynrgS+zWV1r3WloHd4AJcZLQbElZzNnlyT6yxEKrgkZmzuVsy5Cru5wPL4Qr2e/eLbX4l3jw5G4wbSBRsyK20qB4ufKabEtZH1WoIrrJwMjr7AJsuPZ9b47m2m0c4J4/37Zn7Q1FTIiI2QRknyHsGZnlk1SNccU7ZVT2vZQgqrIerzUjjmXfrOr/o0+U5gVdxJPhhzT6tLxRGbNet7M+zW7q70u07fcdfP2EeUz7mAxniaqtdUqhLtKrVqOm8gk+uf5S2xuy7kLVm+tzjg8iLJrTG4p7Rz97HkAcQGxjyVHwE6R7PptA7nXUBQOQxKkfSJZotPpsd7qC5HlWuePf0hmhfHIwgMRjHwjHOOT7MTaNToqiBXo2c/+pZ+QEZtVo7FCvpO74wWRyfoYZfgY15MDEoMiLkleeCeZqsp0grXGo7zcfuhSCvz4mkUaF6z/wASqYHGVP8AvMdpAos5ROCAYQV58z5zeo7IUEWHVWN5OMKPlKe70RsO2y0VnnJUZHwiUx4fplB8WABz7ZsopJXcQAoPWW0p2cThSwsI4Np4z8Jnve+s907ZC9AGBA+Ud2Kq7LL0rBwvOPPpM5RTxkwqxPU8RvDtjJZX3RJ8J5lo71CFFrZHkD0jKQGQsTtHUDqZrJ0+qKqtyU2s2FqFbZPtLYxJk67RUU30zG1dhwSDk8++aD2V2gE3jS2YxnkjPynodPpm09AKtWqqOSy5J95mDtXV6Y2oy6phcBhigyPxmS5cnSNnwqKtnAIs3lGUqw6qRjEg3KMuBgeU36rutQd9WrV28+8BUzK2muUZ6j/CcgTZSRg4so5OTt4mV7cHbk8+WZveuytAAGzjyEzikuSSjbsdcR2hUylVscA7fnNvZ1VB1J+32bKwOOvWZbK7UOzcwOM4lta4T9ocmJq1Q4unZ2X7PLpv0FyXJ12HhvlOdbZqKsKHdBjIAPEv7P1Wk01qudO/eJ0K2TS2o7OtJ+0d65Yli3QjjoMTJOUXT2a1GStOjlLq9QKyotdQevPWFA745Jm3VUdmqFZU1WLPu4wc++dbTVaTszSraabH3LuLOufKOXIktLYR4nJ96OJsdQClVrL5krxmK6gpuHGegm7Xds6h7hZXdsr6KE8o6vV2mqszrXZWMbsdf6x5SVNonCLtRZxbMgjk48oq2urAqxzLtVS9FpRhz5EHiZhwcYmnZn1o6VGqGqXu9VYq4HDMuZVqq7SP2LV3VJ1Krgj85iCkdTx5CWUu9ROx2XIweeohRWV9lbc+RzBt906Wn1el+zinUUK2DxYBgj+ct/8Al397Z/p/rJyflBj6ZgWlFKm65SvXwDJmtX7KrcEU6i73sFE5gGT5ky0qR7RG1YKSR0x2/XQvd06NalznwkfXI5i6Ptq+ivYDWyEk/tFzyeZxrUy2RHFeV6HEn4olfLI9C3a2l1tgr1mjrC/3lZ5HwjP2T2fb+00/aKKMZ2sRxOAi44Blp+71+Rk/HX8uh/Kn/Ss6r9i0veop1y2VkEk1qX2+ziG79HbDpVt01+9h95WTbx7JyBfYoASxlx6HE1abtjXaZsrqHby2sciS48nhlqXH5QlfZGsuJamhxX5M+Fld+h1mmOLKXHtAyJ1X7dq1aCrWacAE8sjEY+ErfT6XAt03aZQEkBWOCPfGpyX9CfHF/wAnH3FTzkMOgxL9MrahtqtWoHVrGCqPiZ0U7OpsI39oUurNhzu5HzmnW6LsfSaYZpa1ieCjmOXKukKPE+30cqg6cWbL9OzDOAyPg/DjmabtPo66S6rqz6thSB78GbV0PZT6RS+7TBx4CzHJ9sWnsjTUN/wXadodjjpkfGQ+RGi4nVHKW/Q1nBrvtJ5yWCAezzkOtCvv09KVsDwT4iPdNmr7M1tdmxqKrx1zWuDOW9QrJ3bkbP3WE0i1IykpRDbqr7mLXWu5PPiOZW4Axk5PtMsP3fh5xLFONwHEtRroycm+yGzOMDaBHXUugUZ4U5Ue2UcfKRU3jO4jHT2x0NSro6p7e12eNnPqvA+EcdtawhiWXp5KOZylU5CnoJZ7Bj3ycI+ivkl7GtseyxrGVRnnIXEz98QSvE0BWc7VI3eUzvTaXACiUkRfljKRn2xkV25PvjBFrHj6+krNjEkA4EBGjvu7UAKN/wDEckzV+u9cpXNisMY2lROUWYkAsT742CSOQJLgn2WpNdHdejSdr1eBVp1A/h4GfXE5Vml1Oh1Gx1yUOfYZbpNVZojvrYAkYxgTZX2rrGJuIS3jBVhwJKUoul0aNxkk32ZLbb7aq21DIgYlVXbg8efuhfQOBw1Z97YlOoLay82WA7/T0EpsJZjuyT6+stJ0ZvGxn01o5Iz7jmMEbBPdnA9kzM9ic15BjpqtRjJc59CJRISQc4GDF2/4hNA1FVgHfUAerIcH5RtnZ/8AeXfSKx16Luz+yb9SQ5BVPU8Zi6zTPprSjr0PsxO1X2tpioVLtjAYGRgCR+1ECObK6XXpkNkn4TnXLO+jofDx12edCIT0y0cpuGW4E6R7V0O4mzTK4IP3VA2+zMqXtegHKdn0D2k7ppm34MvjXsxBV6ZAldi7OOvtE6g7W0VjYt0FRGMHbgGI1XZ2s3DTs2mf90Ochv5R5vygfH6ZyOB84STnAAA9ZdqNFdQ5zhgD+6czOQ33TmWQ9DLyeoXHnASNxKjkessVOBxA9ePLiArFDc5x8IveYGBkSwJgY4EHcjMKCxHutsINrM+AACT5ekeu+2keCxlGcjBxzIauYvcH1z+EMUNSfg6dPb+vQAF1cDjxLky3UdsfaFIfRad8nksMn5zkhCpxg/CX1JllUhsewSPjit0WuWfViXVFgWWvaDyAOki024AXj3zuV6Nr1DlSu3gKRjCj2S+rsil3Di0lG5xjkRfLBdsfwzfRwqdH32oSrI3ueT0xO5X2f2F2cm7VXm+0dQDx9JNX2Klxzpbe7KjknkTnnsPUnj7Tp1JzwzczKXIp9PRpHjcO1Y501Xaltj6OunSonALPgH+vumnQ9ieIm4o2OoVvzlGn7J0ehsXUarXqzo2VUfdB8vrKx2prBc7G/eCMYHSFyeoPQ6hHc1s62u0mh7k16nYlYHhIwMe71nK1Go7LqVKtObmGOTjP49Ji1Vttr7riWJ558pnZEPM0hxtdsznyp9Idq62dnrY+5uZQyYPLc+mJd3fi8B92ZLEGQHGTjnE2MClRkcqcyyuhiSdwwBk89YwAxj7oPnLE2IuQA2OMHpEA+np04uD6l3ZBzgfhLLu0cuK9LWtVHnWP3vfMtjsfQegHQSlgAFzxkxVu2WpUqOmndaq3bSxqZhjxHiYdRp7aCVdGUjjkfnJuCjP4zVT2nejBTtdRyFYcQdroFT70cs7hgEQHIIwZ2ftumvLd9oqhuHABwR8ZuXS6HuEv0ejWzBwzWN0kPkrtFLiT6Zw9PpHsGTkDz4mj7HT/ABH6S1+17EL1mmk1k4IQYlX2jTf9EP8AyGVbFUfZz8ENnPHpCT59ZJJdEXQo3E/d8MY4XjGJJIAQeEZUcQGw+XEkkAsdbmGMHoMdZdU62N41yD556SSSehvZqXsvUuoeoHYehzLv1fXWoGp1NauTjYDk/wApJJk+SV0bR441Zaul7KRQb9S/PpgSyzQ6G/TY0N6g7sF7PIenvkkila3ZaSroDdlUP4NNq6zacLsJPX1lN2m7Q0zLUlVLLnb+zUMGPtzzmSSZLkldF/HGrRsrrrqoOr7V0dVYx4VQcn3jM5es7QQMv6vrOlZerK2SR6SSS+H7W2Z8rx0jTX+kNiVqo0yPtXBYk5MW39Ir3HhopTzBxnEkk1+GHoz+afs5l+u1NuWtuc5564+koWxmYNuJJ8yZJJpikiLbfZYhZsg/WMpKj2iSSBN7Oho9Ke0Q/wC2JtAyNxlF+nsoYpamCOmZJJEZPNo0lFYJlRBIDbVLD6TXp7v2RXvaq8dXYZkklS6Ig9m09mjWpX3ZAqA++VIL+2UazsYaerdXcGA8jJJOWPLLNI7JcMMHI5TAp7fdEZgcg8H2ySTrZxDeELkGKWBOCcA+eZJIxDKFL43ceXM2UtYM6ZWwLSP3uB75JImNHQ1HZGiq2IdUWfOGYAYEr/Vei/6+uSSYpuuzoaV9H//Z","width":281,"height":600,"createdAt":1797731953705}],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
 </script>
 
 <script>
@@ -16063,6 +16064,10 @@ var RECORD_IMAGES = {
     title:"Sharon Laird Steck",
     caption:"Sharon Laird Steck with a black dog on the beach at sunset.",
     source:"Photo added in TreeWing, 15 Dec 2026 · Family photo"},
+  sharonPhoto2:{thumb:"assets/sharon-laird-steck-photo-2-thumb.jpg", full:"assets/sharon-laird-steck-photo-2.jpg",
+    title:"Sharon Laird Steck",
+    caption:"",
+    source:"Photo added in TreeWing, 19 Dec 2026 · Family photo"},
   sharonCookbook:{thumb:"assets/sharon-cookbook-cover-thumb.jpg", full:"assets/sharon-cookbook-cover.jpg",
     title:"Cookbook — My Favorite Recipes by Sharon E Steck",
     caption:"Sharon has published cookbooks; the recipe cards in Sharon's Recipes come from this one.",
@@ -16209,7 +16214,7 @@ var RECORDS_BY_NAME = {
   "Thomas D. Marsh":["tdMarshObit"],
   "Alice A. Russell Marsh":["tdMarshObit"],
   "Louis Horger":["horgerChart"],
-  "Sharon Laird Steck":["sharonPhoto","sharonCookbook"],
+  "Sharon Laird Steck":["sharonPhoto","sharonPhoto2","sharonCookbook"],
   "Michael Laird":["michaelPhoto"],
   "Nathan Laird":["nathanPhoto","nathanTentPhoto"],
   "Darlene Laird":["darleneRecipe"]
@@ -16324,7 +16329,10 @@ var BUILT_IN_PHOTO_COPIES = [
    fingerprint:"44671:9297121a:9ef01598"},
   {id:"phmxs8xfjzjg67nobx",
    personKey:"b:Nathan Laird#0", personName:"Nathan Laird",
-   fingerprint:"29743:37c26d21:304dc3e3"}
+   fingerprint:"29743:37c26d21:304dc3e3"},
+  {id:"phmxv76t61aysovudf",
+   personKey:"b:Sharon Laird Steck#0", personName:"Sharon Laird Steck",
+   fingerprint:"29275:2f947f50:b9b47d50"}
 ];
 function photoFingerprint(dataUrl){
   var h1 = 0x811c9dc5, h2 = 5381;
@@ -28000,25 +28008,24 @@ function twA2hsPlatform(){
   return "desktop";
 }
 function twA2hsCopy(platform){
+  /* seq 66: automatic install only. Nathan asked for the
+     manual shortcut step lists from seq 64/65 to go: where
+     the browser offers beforeinstallprompt, the button below
+     does the whole job in one tap. Where it cannot (iPhone,
+     inside another app, the Windows app), one honest line
+     says so instead of a walkthrough. */
   var note = "You only do this once. If you skip it now, " +
-    "the same steps are waiting in the \u2630 menu.";
+    "it is waiting in the \u2630 menu.";
   switch(platform){
     case "windows-app":
       return {
         title: "Pin TreeWing to your taskbar",
         sub: "Keep the Party Tree one click away, just " +
           "like any other Windows app.",
-        steps: [
-          "Right-click the <b>TreeWing icon on your " +
-            "taskbar</b>, at the bottom of the screen.",
-          "Choose <b>\u201CPin to taskbar\u201D</b>.",
-          "Want it on the desktop too? Right-click " +
-            "<b>TreeWing in its folder</b> \u2192 <b>Send " +
-            "to</b> \u2192 <b>Desktop (create shortcut)</b>" +
-            " \u2014 on Windows 11, <b>\u201CShow more " +
-            "options\u201D</b> comes first."
-        ],
-        note: note,
+        steps: [],
+        note: "Windows will not let TreeWing pin itself " +
+          "\u2014 right-click its taskbar icon and choose " +
+          "\u201CPin to taskbar\u201D. " + note,
         installLabel: "Pin TreeWing",
         menuLabel: "Pin TreeWing to taskbar"
       };
@@ -28028,114 +28035,51 @@ function twA2hsCopy(platform){
         sub: "Put the Party Tree on your Home Screen and " +
           "TreeWing opens like an app \u2014 no hunting " +
           "for the link.",
-        steps: [
-          "Tap the <b>Share button</b> \u2014 the square " +
-            "with an arrow pointing up.",
-          "Scroll down and tap <b>\u201CAdd to Home " +
-            "Screen\u201D</b>.",
-          "Tap <b>\u201CAdd\u201D</b> \u2014 the Party " +
-            "Tree lands on your Home Screen as TreeWing."
-        ],
-        note: note,
+        steps: [],
+        note: "iPhones will not let TreeWing add itself " +
+          "\u2014 use Safari\u2019s Share button, then " +
+          "\u201CAdd to Home Screen\u201D. " + note,
         installLabel: "Add to Home Screen",
         menuLabel: "Add to Home Screen"
       };
     case "ios-inapp":
       return {
         title: "Add TreeWing to your Home Screen",
-        sub: "You\u2019re viewing TreeWing inside another " +
-          "app, so the shortcut has to be made from Safari. " +
-          "One quick hop, then the Party Tree opens " +
-          "TreeWing like an app.",
-        steps: [
-          "Tap the <b>\u2022\u2022\u2022 or Share menu</b> " +
-            "around this page \u2014 outside TreeWing \u2014 " +
-            "and choose <b>\u201COpen in Safari\u201D</b> " +
-            "or <b>\u201COpen in browser\u201D</b>. No such " +
-            "option? Choose <b>\u201CCopy link\u201D</b>, " +
-            "open <b>Safari</b>, and paste it in the " +
-            "address bar.",
-          "In Safari, tap the <b>Share button</b> \u2014 " +
-            "the square with an arrow pointing up.",
-          "Tap <b>\u201CAdd to Home Screen\u201D</b>, " +
-            "then <b>\u201CAdd\u201D</b> \u2014 the Party " +
-            "Tree lands on your Home Screen as TreeWing."
-        ],
-        note: note,
-        installLabel: "Add to Home Screen",
-        menuLabel: "Add to Home Screen"
-      };
-    case "android":
-      return {
-        title: "Add TreeWing to your Home Screen",
         sub: "Put the Party Tree on your Home Screen and " +
           "TreeWing opens like an app \u2014 no hunting " +
           "for the link.",
-        steps: [
-          "Tap the browser\u2019s <b>menu</b> \u2014 " +
-            "<b>\u22EE</b> or <b>\u2630</b>, usually in a " +
-            "corner.",
-          "Tap <b>\u201CAdd to Home screen\u201D</b> " +
-            "\u2014 in some browsers it is under " +
-            "<b>\u201CAdd page to\u201D</b>, or called " +
-            "<b>\u201CInstall app\u201D</b>.",
-          "Tap <b>\u201CAdd\u201D</b> or " +
-            "<b>\u201CInstall\u201D</b> \u2014 the Party " +
-            "Tree lands on your Home Screen as TreeWing."
-        ],
-        note: note,
+        steps: [],
+        note: "You\u2019re viewing TreeWing inside another " +
+          "app, so open it in Safari first, then use the " +
+          "Share button \u2192 \u201CAdd to Home " +
+          "Screen\u201D. " + note,
         installLabel: "Add to Home Screen",
         menuLabel: "Add to Home Screen"
       };
     case "android-inapp":
       return {
         title: "Add TreeWing to your Home Screen",
-        sub: "You\u2019re viewing TreeWing inside another " +
-          "app, so the shortcut has to be made from your " +
-          "browser. One quick hop, then the Party Tree " +
-          "opens TreeWing like an app.",
-        steps: [
-          "Tap the <b>\u22EE or \u2022\u2022\u2022 menu</b> " +
-            "around this page \u2014 outside TreeWing \u2014 " +
-            "and choose <b>\u201COpen in browser\u201D</b> " +
-            "or <b>\u201COpen in Chrome\u201D</b>. No such " +
-            "option? Choose <b>\u201CCopy link\u201D</b>, " +
-            "open <b>Chrome</b>, and paste it in the " +
-            "address bar.",
-          "In the browser, tap its <b>\u22EE menu</b>.",
-          "Tap <b>\u201CAdd to Home screen\u201D</b> " +
-            "or <b>\u201CInstall app\u201D</b>, then " +
-            "<b>\u201CAdd\u201D</b> \u2014 the Party Tree " +
-            "lands on your Home Screen as TreeWing."
-        ],
-        note: note,
+        sub: "Put the Party Tree on your Home Screen and " +
+          "TreeWing opens like an app \u2014 no hunting " +
+          "for the link.",
+        steps: [],
+        note: "You\u2019re viewing TreeWing inside another " +
+          "app, so open it in your browser first \u2014 " +
+          "the one-tap button appears there. " + note,
         installLabel: "Add to Home Screen",
         menuLabel: "Add to Home Screen"
       };
     case "desktop-inapp":
       return {
         title: "Keep TreeWing on your desktop",
-        sub: "You\u2019re viewing TreeWing inside another " +
-          "app or preview, so the shortcut has to be made " +
-          "from your browser. One quick hop, then the " +
-          "Party Tree opens TreeWing like an app.",
-        steps: [
-          "Open TreeWing in your <b>browser itself</b>: " +
-            "use the <b>\u22EE or \u2022\u2022\u2022 menu</b> " +
-            "around this page and choose <b>\u201COpen in " +
-            "browser\u201D</b>, if it offers one \u2014 or " +
-            "copy the TreeWing link into a new browser tab.",
-          "In the browser, click the <b>install icon</b> " +
-            "at the right end of the address bar, if one " +
-            "shows. No icon? Open the <b>\u22EE or \u2026 " +
-            "menu</b> \u2192 <b>\u201CSave and share\u201D</b> " +
-            "\u2192 <b>\u201CInstall TreeWing\u201D</b> or " +
-            "<b>\u201CCreate shortcut\u201D</b>.",
-          "Confirm <b>\u201CInstall\u201D</b> or " +
-            "<b>\u201CCreate\u201D</b> \u2014 the Party " +
-            "Tree lands on your desktop as TreeWing."
-        ],
-        note: note,
+        sub: "Put the Party Tree on your desktop or " +
+          "taskbar and TreeWing opens like an app " +
+          "\u2014 no hunting for the link.",
+        steps: [],
+        note: "You\u2019re viewing TreeWing inside another " +
+          "app or preview, so open it in your browser " +
+          "itself first \u2014 the one-tap button appears " +
+          "there. " + note,
         installLabel: "Install TreeWing",
         menuLabel: "Add TreeWing to desktop"
       };
@@ -28145,42 +28089,33 @@ function twA2hsCopy(platform){
         sub: "Keep the Party Tree in your Dock and " +
           "TreeWing opens like an app \u2014 no hunting " +
           "for the link.",
-        steps: [
-          "Click the <b>Share button</b> in Safari\u2019s " +
-            "toolbar \u2014 the square with an arrow " +
-            "pointing up.",
-          "Choose <b>\u201CAdd to Dock\u201D</b>.",
-          "Click <b>\u201CAdd\u201D</b> \u2014 the Party " +
-            "Tree lands in your Dock as TreeWing."
-        ],
-        note: note,
+        steps: [],
+        note: "Safari will not let TreeWing add itself " +
+          "\u2014 use the Share button, then \u201CAdd " +
+          "to Dock\u201D. " + note,
         installLabel: "Add to Dock",
         menuLabel: "Add TreeWing to Dock"
       };
     default:
       return {
-        title: "Keep TreeWing on your desktop",
-        sub: "Put the Party Tree on your desktop or " +
-          "taskbar and TreeWing opens like an app " +
-          "\u2014 no hunting for the link.",
-        steps: [
-          "Click the <b>install icon</b> at the right " +
-            "end of the address bar, if your browser " +
-            "shows one.",
-          "No icon? Open the browser\u2019s <b>\u22EE " +
-            "or \u2026 menu</b> \u2192 <b>\u201CSave and " +
-            "share\u201D</b> \u2192 <b>\u201CInstall " +
-            "TreeWing\u201D</b> or <b>\u201CCreate " +
-            "shortcut\u201D</b>.",
-          "Confirm <b>\u201CInstall\u201D</b> or " +
-            "<b>\u201CCreate\u201D</b> \u2014 the Party " +
-            "Tree lands on your desktop as TreeWing."
-        ],
-        note: "No install option in your browser? " +
-          "Bookmark this page instead and TreeWing is " +
-          "still one click away. " + note,
-        installLabel: "Install TreeWing",
-        menuLabel: "Add TreeWing to desktop"
+        title: platform === "android"
+          ? "Add TreeWing to your Home Screen"
+          : "Keep TreeWing on your desktop",
+        sub: "Put the Party Tree " +
+          (platform === "android"
+            ? "on your Home Screen"
+            : "on your desktop or taskbar") +
+          " and TreeWing opens like an app \u2014 no " +
+          "hunting for the link.",
+        steps: [],
+        note: "Tap the button below and your browser " +
+          "does the rest. No button? Your browser is not " +
+          "offering an install right now \u2014 bookmark " +
+          "this page instead. " + note,
+        installLabel: platform === "android"
+          ? "Add to Home Screen" : "Install TreeWing",
+        menuLabel: platform === "android"
+          ? "Add to Home Screen" : "Add TreeWing to desktop"
       };
   }
 }
