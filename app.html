@@ -254,7 +254,7 @@
      quick reopen or a fresh install minutes after the last
      use skipped the loading screen entirely. Both are gone,
      and the heartbeat key is cleared below. */
-  window.__twBuild = "2026-12-19-shortcut-prompt-fix";
+  window.__twBuild = "2026-12-19-smoothness-pass";
   /* Monotonic build sequence for the automatic update
      system (see the twMasterData block and the auto-update
      section near the end of the main script). Bump this by
@@ -264,7 +264,7 @@
      slug can sort earlier), so this number is what an
      installed copy compares against the published master to
      decide whether a newer master exists. */
-  window.__twSeq = 65;
+  window.__twSeq = 66;
   window.__twCodeUpdater = 2;
   /* The ONLY reloads that skip the load page are the ones
      TreeWing itself asks for to rebuild the tree in place
@@ -5751,6 +5751,72 @@
   .otd-ticker-viewport{contain:paint}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet.open .inner,.sheet.open .frame{animation:none}
     .title-inst,header .header-note{animation:none}}
+
+  /* ---------- seq 66 smoothness pass ----------
+     treewing.app phone test: very glitchy. Profile (412px,
+     4x CPU throttle): idle home 59fps, idle at Veterans
+     bubble 12fps, ~80ms long task every flag frame.
+     Causes: flag canvas 140 slices at 30fps under three
+     drop-shadow filters; stars animating filter +
+     background-position; bulbs animating opacity over
+     double glow shadows; seq58-60 running every
+     decoration through page scroll. Fixes keep the look
+     at rest: decorations still only while actively
+     scrolling/gesturing (resume in phase), flag cheaper,
+     stars transform/opacity only, static shadows. */
+  html.tw-page-scrolling .otd-ticker-track,
+  html.tw-gesture .otd-ticker-track,
+  html.tw-page-scrolling .veterans-bubble-title .vet-star,
+  html.tw-gesture .veterans-bubble-title .vet-star,
+  html.tw-page-scrolling .veterans-bubble-title .vet-star::before,
+  html.tw-page-scrolling .veterans-bubble-title .vet-star::after,
+  html.tw-gesture .veterans-bubble-title .vet-star::before,
+  html.tw-gesture .veterans-bubble-title .vet-star::after,
+  html.tw-page-scrolling .veterans-bubble-tap::after,
+  html.tw-gesture .veterans-bubble-tap::after,
+  html.tw-page-scrolling .img-menu-btn::after,
+  html.tw-gesture .img-menu-btn::after,
+  html.tw-page-scrolling .fs-overlay-btn::after,
+  html.tw-gesture .fs-overlay-btn::after,
+  html.tw-page-scrolling .tree-pinch-hint::after,
+  html.tw-gesture .tree-pinch-hint::after,
+  html.tw-page-scrolling .xmas-lights i,
+  html.tw-gesture .xmas-lights i,
+  html.tw-overlay-open .xmas-lights i{
+    animation-play-state:paused}
+  /* flag: no filter over the repainting canvas; static
+     soft shadow behind it instead of three drop-shadows
+     recomputed per frame */
+  .veterans-flag-wrap.live{filter:none}
+  .veterans-flag-wrap.live::before{content:"";position:absolute;
+    left:6%;right:2%;top:16%;bottom:-4%;z-index:-1;
+    background:radial-gradient(ellipse at 50% 45%,
+      rgba(10,4,2,.55),rgba(10,4,2,0) 70%);
+    transform:translate(10px,14px)}
+  .veterans-flag-canvas{contain:strict}
+  /* stars: twinkle by transform/opacity only (compositor),
+     silver gradient + glow stay static */
+  @keyframes vet-star-twinkle{
+    0%,100%{transform:scale(1);opacity:.92}
+    16%{transform:scale(1.05);opacity:1}
+    30%{transform:scale(1.01);opacity:.94}
+    46%{transform:scale(1.16);opacity:1}
+    58%{transform:scale(1.04);opacity:.96}
+    72%{transform:scale(1.1);opacity:1}
+    86%{transform:scale(1.02);opacity:.93}}
+  .veterans-bubble-title .vet-star{background-position:50% 0;
+    will-change:transform,opacity}
+  /* bulbs: one smaller glow, paint contained per string */
+  .xmas-lights{contain:layout paint style}
+  .xmas-lights i{box-shadow:0 0 8px 2px var(--bulb)}
+  /* plaques/menus/bubbles: layout+style containment so a
+     repaint stays local; scroll boxes compositor-hinted */
+  .person,.plate{contain:layout style}
+  #settingsMenu,.search-results{contain:layout paint style}
+  .sheet{contain:layout style}
+  .overlay .dialog{overscroll-behavior:contain}
+  .scene-tile{content-visibility:auto}
+  img{image-rendering:auto}
 </style>
 </head>
 <body data-view="tree">
@@ -6543,7 +6609,7 @@
     </div>
     <button type="button" class="xclose" id="rvClose" aria-label="Close photo">✕</button>
   </div>
-  <div class="rv-stage" id="rvStage"><img id="rvImg" alt="" draggable="false"><span class="xmas-lights rv-lights" id="rvLights" aria-hidden="true" hidden></span><span class="rv-hint">Pinch or double-tap to zoom</span></div>
+  <div class="rv-stage" id="rvStage"><img id="rvImg" alt="" draggable="false" decoding="async"><span class="xmas-lights rv-lights" id="rvLights" aria-hidden="true" hidden></span><span class="rv-hint">Pinch or double-tap to zoom</span></div>
   <div class="rv-cap">
     <h4 id="rvTitle"></h4>
     <p id="rvCaption"></p>
@@ -6561,13 +6627,13 @@
     <button type="button" class="xclose" id="pvClose" aria-label="Close place">✕</button>
   </div>
   <div class="pv-mapwrap" id="pvMapWrap">
-    <img class="pv-map" id="pvMap" alt="" draggable="false">
+    <img class="pv-map" id="pvMap" alt="" draggable="false" decoding="async">
     <span class="pv-hint">Pinch to zoom</span>
   </div>
   <a class="pv-attr" href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">&copy; OpenStreetMap contributors, Map Data Legal Notices</a>
   <div class="pv-body">
     <div class="pv-photo-col" id="pvPhotoCol">
-      <button type="button" class="pv-photo" id="pvPhotoBtn"><img id="pvPhoto" alt=""></button>
+      <button type="button" class="pv-photo" id="pvPhotoBtn"><img id="pvPhoto" alt="" decoding="async"></button>
       <button type="button" class="pv-delete" id="pvDelete">Delete photo</button>
     </div>
     <div class="pv-text">
@@ -7601,7 +7667,7 @@
           the web link is always current.
      =========================================================== -->
 <script type="application/json" id="twMasterData">
-{"twMaster":1,"build":"2026-12-19-shortcut-prompt-fix","seq":65,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
+{"twMaster":1,"build":"2026-12-19-smoothness-pass","seq":66,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
 </script>
 
 <script>
@@ -16622,7 +16688,7 @@ function drawPhotoJpeg(src, maxDim, quality){
   var h = Math.max(1, Math.round(src.height * scale));
   var canvas = document.createElement("canvas");
   canvas.width = w; canvas.height = h;
-  var ctx = canvas.getContext("2d");
+  var ctx = canvas.getContext("2d", {desynchronized:true});
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, w, h);
   ctx.drawImage(src.source, 0, 0, w, h);
@@ -21047,6 +21113,7 @@ document.addEventListener("keydown", function(e){
   }
 });
 window.addEventListener("scroll", function(){
+  if(settingsMenu.hidden) return;
   /* a flick's momentum, or the page settling under a Back
      that just reopened the menu, must not fold it straight
      back up and spend its history entry */
@@ -29140,7 +29207,7 @@ function searchMatches(query){
     window.visualViewport.addEventListener("scroll", positionPanel);
   }
   window.addEventListener("resize", positionPanel);
-  window.addEventListener("scroll", positionPanel, {passive:true});
+  window.addEventListener("scroll", function(){ if(panel && !panel.hidden) positionPanel(); }, {passive:true});
   input.addEventListener("keydown", function(e){
     if(e.key === "ArrowDown" || e.key === "ArrowUp"){
       if(panel.hidden) render();
@@ -29417,6 +29484,22 @@ window.addEventListener("pagehide", function(){
       }
     }).observe(document.body, {childList:true, subtree:true});
   }
+  /* seq 66: still decorations while a finger/mouse is
+     actively gesturing anywhere (tree pinch/pan, bubble
+     scroll, viewer zoom) — they resume in phase on lift */
+  var gesturePointers = 0;
+  function gestureSync(){
+    root.classList.toggle("tw-gesture", gesturePointers > 0);
+  }
+  document.addEventListener("pointerdown", function(){
+    gesturePointers++; gestureSync();
+  }, {passive:true, capture:true});
+  ["pointerup","pointercancel"].forEach(function(ev){
+    document.addEventListener(ev, function(){
+      gesturePointers = Math.max(0, gesturePointers - 1);
+      gestureSync();
+    }, {passive:true, capture:true});
+  });
   syncOverlay();
 })();
 
@@ -29727,7 +29810,7 @@ refreshPlaquePhotos();
 
   var VW = 280, VH = 205;      /* viewBox units */
   var HOIST = 24, FLY = 252;   /* cloth edges in units */
-  var TEX = 3;                 /* texture scale */
+  var TEX = 2;                 /* texture scale (seq 66: was 3) */
   var texture = null;
   var raf = 0, running = false, visible = true, live = false;
   var t0 = 0, pausedAt = 0, lastDraw = 0;
@@ -29761,7 +29844,7 @@ refreshPlaquePhotos();
   function sizeCanvas(){
     var w = wrap.clientWidth;
     if(!w) return false;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var cw = Math.round(w * dpr);
     var ch = Math.round(w * (VH / VW) * dpr);
     if(canvas.width !== cw || canvas.height !== ch){
@@ -29778,7 +29861,7 @@ refreshPlaquePhotos();
        keeps its speed; halving the 140-slice redraws
        frees the main thread the On This Day ticker
        composites on, which was dropping frames to it. */
-    if(now - lastDraw < 33){
+    if(now - lastDraw < 42){
       raf = requestAnimationFrame(frame);
       return;
     }
@@ -29791,7 +29874,7 @@ refreshPlaquePhotos();
         Math.sin(t * 0.5 + 1.7 * Math.sin(t * 0.23));
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      var step = 2, x, wA, wB, wC;
+      var step = 4, x, wA, wB, wC;
       var tiles = [];
       /* cloth slices, each tilted to the local slope */
       for(x = 0; x < VW; x += step){
@@ -29867,7 +29950,9 @@ refreshPlaquePhotos();
        flips, but start() is a no-op while running, so
        the wave phase runs on uninterrupted. */
     var root = document.documentElement.classList;
-    var covered = root.contains("tw-overlay-open");
+    var covered = root.contains("tw-overlay-open") ||
+      root.contains("tw-page-scrolling") ||
+      root.contains("tw-gesture");
     if(visible && !document.hidden && !covered) start();
     else stop();
   }
