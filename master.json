@@ -8,30 +8,33 @@
   "delta": {
     "added": [],
     "edits": {},
+    "revertedEdits": [],
     "removed": [],
     "customBranches": [],
     "marriages": [],
     "photos": [],
     "deletedAdded": [],
-    "deletedPhotos": [],
+    "deletedPhotos": [
+      "master-nathan-laird-tent-sunrise-photo",
+      "master-nathan-laird-tent-sunrise-photo"
+    ],
     "hiddenPhotos": [
       {
         "id": "master-nathan-laird-tent-sunrise-photo",
+        "title": "",
+        "caption": "",
         "personKey": "b:Nathan Laird#0",
-        "personName": "Nathan Laird"
+        "personName": "Nathan Laird",
+        "bakedIn": true,
+        "context": "master"
       }
     ],
-    "visiblePhotos": [],
     "photoCaptions": {},
-    "personPhotos": {
-      "b:Nathan Laird#0": "master-nathan-laird-tent-sunrise-photo"
-    },
     "spousePhotos": {},
     "photoOrder": {},
     "sourcePhotos": [],
     "deletedSourcePhotos": [],
     "hiddenSourcePhotos": [],
-    "visibleSourcePhotos": [],
     "sourcePhotoCaptions": {},
     "sourcePhotoOrder": {},
     "deletedFamilies": [],
