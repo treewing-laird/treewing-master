@@ -13,7 +13,10 @@
      manifest and square icons are web-only extras: an installed
      copy that pulls this code before its next package simply
      never fetches them, and the prompt itself wears the already
-     bundled party-tree-moon.jpg, so no new install is needed. -->
+     bundled party-tree-moon.jpg, so no new install is needed.
+     Seq 65: the prompt actually reaches the web link — it shows
+     inside an in-app browser / framed shell too, with
+     open-in-browser steps first (see the a2hs section). -->
 <link rel="apple-touch-icon" href="assets/treewing-icon-192.png">
 <link rel="manifest" href="assets/treewing.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -251,7 +254,7 @@
      quick reopen or a fresh install minutes after the last
      use skipped the loading screen entirely. Both are gone,
      and the heartbeat key is cleared below. */
-  window.__twBuild = "2026-12-19-add-to-home-screen";
+  window.__twBuild = "2026-12-19-shortcut-prompt-fix";
   /* Monotonic build sequence for the automatic update
      system (see the twMasterData block and the auto-update
      section near the end of the main script). Bump this by
@@ -261,7 +264,7 @@
      slug can sort earlier), so this number is what an
      installed copy compares against the published master to
      decide whether a newer master exists. */
-  window.__twSeq = 64;
+  window.__twSeq = 65;
   window.__twCodeUpdater = 2;
   /* The ONLY reloads that skip the load page are the ones
      TreeWing itself asks for to rebuild the tree in place
@@ -7471,13 +7474,16 @@
   </div>
 </div>
 
-<!-- add-to-home-screen prompt (seq 64): shown once, on the first
-     launch of the web and Windows versions (never in the Android
-     app, never once TreeWing is already installed / on the home
-     screen, never inside an embedded frame where the steps could
-     not be followed), after the load page lifts. The Party Tree
-     thumbnail is the tile; the words are filled per platform by
-     openA2hs. The same prompt lives in the menu afterwards. -->
+<!-- add-to-home-screen prompt (seq 64, fixed seq 65): shown once,
+     on the first launch of the web and Windows versions — the
+     web link included, even when it opens inside another app's
+     browser or a framed shell, where the steps start with
+     opening TreeWing in the real browser. Never in the Android
+     app and never once TreeWing is already installed / on the
+     home screen. It waits for the load page to lift. The Party
+     Tree thumbnail is the tile; the words are filled per
+     platform by openA2hs. The same prompt lives in the menu
+     afterwards. -->
 <div class="overlay" id="a2hsOverlay" role="dialog" aria-modal="true" aria-labelledby="a2hsTitle">
   <div class="dialog a2hs-dialog">
     <button type="button" class="xclose" id="a2hsCloseX" aria-label="Close add to home screen">✕</button>
@@ -7595,7 +7601,7 @@
           the web link is always current.
      =========================================================== -->
 <script type="application/json" id="twMasterData">
-{"twMaster":1,"build":"2026-12-19-add-to-home-screen","seq":64,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
+{"twMaster":1,"build":"2026-12-19-shortcut-prompt-fix","seq":65,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
 </script>
 
 <script>
@@ -27808,7 +27814,7 @@ window.__twWhatsNew = {
   appliedData: twWhatsNewAppliedData,
   goToPerson: twWhatsNewGoToPerson
 };
-/* ---------- add to home screen (seq 64) ----------
+/* ---------- add to home screen (seq 64, fixed seq 65) ----------
    Nathan: "For web version and windows version. Upon initial
    launch can you make an add to home screen prompt or
    something like that and use our thumbnail icon?"
@@ -27818,28 +27824,56 @@ window.__twWhatsNew = {
    browser menu, desktop install, the Windows app's taskbar
    pin), and a real install button where the browser offers
    beforeinstallprompt. Never in the Android app (already on
-   the home screen), never when already running installed /
-   standalone, and never auto-shown inside an embedded frame
-   (the Space preview), where the steps could not be followed
-   and the seen flag would be spent unseen. Dismissing it —
-   Got it, ✕, outside tap, Escape, Back — marks it seen for
-   good; the menu keeps the same prompt for anyone who wants
-   it later. A mid-place restore is not an initial launch, so
-   the prompt waits for the next fresh one instead of landing
-   on a restored bubble. */
-var TW_A2HS_SEEN_KEY = "tw-a2hs-seen";
+   the home screen) and never when already running installed /
+   standalone. Dismissing it — Got it, ✕, outside tap, Escape,
+   Back — marks it seen for good; the menu keeps the same
+   prompt for anyone who wants it later.
+
+   Seq 64 never reached the web link (Nathan, 19 Dec 2026:
+   "No shortcut prompt"). Three gates each killed it on that
+   path, and all three are fixed here:
+   (1) an embedded frame suppressed the auto-show outright —
+       but the web link opens framed inside the shell / an
+       in-app browser, so that WAS the first web launch. The
+       prompt now shows there too, with open-in-browser steps
+       first, since a shortcut can only be made from the real
+       browser. (Dismissing it in-app spends the flag only in
+       that app's storage; opening TreeWing in the browser
+       afterwards is a different store and prompts there with
+       the direct steps.)
+   (2) any Android WebView user agent ("; wv)") counted as
+       the TreeWing Android app — but that token is every
+       in-app browser on Android. Only TreeWing's own shell
+       methods on AndroidBridge name the installed app now,
+       the same test the splash gate uses.
+   (3) a fresh restore stamp (reopening within 90 seconds of
+       the last view, or mid-place within two hours) skipped
+       the prompt for that launch, and a page loaded hidden
+       behind a share/card preview burned its whole waiting
+       budget unseen. The prompt now simply waits — through
+       the load page, a hidden preload, and a restored bubble
+       or dialog — and shows once the home tree is in front
+       of the reader. */
+var TW_A2HS_SEEN_KEY = "tw-a2hs-seen-v2";
 var twA2hsInstallEvent = null;
+var twA2hsDismissedThisLoad = false;
 function twA2hsInAndroidApp(){
+  /* TreeWing's own shell methods only: a host app exposing
+     some other bridge, and every Android in-app browser
+     (whose user agent also carries "; wv)"), must never be
+     mistaken for the installed app */
   try{
     var b = window.AndroidBridge;
-    if(b && (typeof b.sendRelay === "function" ||
+    return !!(b && (typeof b.sendRelay === "function" ||
              typeof b.copyText === "function" ||
              typeof b.saveText === "function" ||
              typeof b.printPage === "function" ||
-             typeof b.fetchText === "function")) return true;
-  }catch(e){}
-  var ua = navigator.userAgent || "";
-  return /Android/i.test(ua) && /;\s*wv\)/i.test(ua);
+             typeof b.fetchText === "function"));
+  }catch(e){ return false; }
+}
+function twA2hsInFrame(){
+  try{ return window.self !== window.top; }
+  catch(e){ return true; }
 }
 function twA2hsStandalone(){
   try{
@@ -27854,15 +27888,25 @@ function twA2hsEligible(){
   return !twA2hsInAndroidApp() && !twA2hsStandalone();
 }
 function twA2hsSeen(){
+  /* the v2 key re-arms the prompt once: seq 64's flag could be
+     spent in a preview or the menu while the prompt itself
+     never reached a web-link launch, so it must not suppress
+     the fixed prompt. Where storage is blocked outright (an
+     opaque sandboxed frame), the in-memory flag still keeps
+     a dismissal from re-popping inside the same load. */
+  if(twA2hsDismissedThisLoad) return true;
   try{
     return !!(window.localStorage &&
       localStorage.getItem(TW_A2HS_SEEN_KEY));
   }catch(e){ return false; }
 }
 function twA2hsMarkSeen(){
+  twA2hsDismissedThisLoad = true;
   try{
-    if(window.localStorage)
+    if(window.localStorage){
       localStorage.setItem(TW_A2HS_SEEN_KEY, window.__twBuild || "1");
+      localStorage.removeItem("tw-a2hs-seen");
+    }
   }catch(e){}
 }
 function twA2hsPlatform(){
@@ -27870,12 +27914,20 @@ function twA2hsPlatform(){
   if(/\bElectron\//.test(ua)) return "windows-app";
   var ios = /iPhone|iPad|iPod/.test(ua) ||
     (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var inApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|Pinterest/i
+  /* inside another app, or framed inside a shell/preview:
+     either way the shortcut cannot be made from here, so the
+     steps start with opening TreeWing in the real browser.
+     An Android WebView ("; wv)") is an in-app browser, not
+     the TreeWing app (that is AndroidBridge, above). */
+  var inApp = twA2hsInFrame() ||
+    /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|MicroMessenger|Snapchat|Pinterest|Twitter|TikTok|musical_ly/i
       .test(ua) ||
+    (/Android/i.test(ua) && /;\s*wv\)/i.test(ua)) ||
     (ios && !/Safari\//.test(ua) &&
-     !/CriOS|FxiOS|EdgiOS/.test(ua));
+     !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua));
   if(ios) return inApp ? "ios-inapp" : "ios";
   if(/Android/i.test(ua)) return inApp ? "android-inapp" : "android";
+  if(inApp) return "desktop-inapp";
   if(/Macintosh/.test(ua) && /Safari\//.test(ua) &&
      !/Chrome|Chromium|Edg\//.test(ua)) return "mac-safari";
   return "desktop";
@@ -27924,17 +27976,23 @@ function twA2hsCopy(platform){
     case "ios-inapp":
       return {
         title: "Add TreeWing to your Home Screen",
-        sub: "Put the Party Tree on your Home Screen and " +
-          "TreeWing opens like an app \u2014 no hunting " +
-          "for the link.",
+        sub: "You\u2019re viewing TreeWing inside another " +
+          "app, so the shortcut has to be made from Safari. " +
+          "One quick hop, then the Party Tree opens " +
+          "TreeWing like an app.",
         steps: [
-          "Tap this app\u2019s <b>\u2022\u2022\u2022 or " +
-            "Share menu</b> and choose <b>\u201COpen in " +
-            "Safari\u201D</b>.",
+          "Tap the <b>\u2022\u2022\u2022 or Share menu</b> " +
+            "around this page \u2014 outside TreeWing \u2014 " +
+            "and choose <b>\u201COpen in Safari\u201D</b> " +
+            "or <b>\u201COpen in browser\u201D</b>. No such " +
+            "option? Choose <b>\u201CCopy link\u201D</b>, " +
+            "open <b>Safari</b>, and paste it in the " +
+            "address bar.",
           "In Safari, tap the <b>Share button</b> \u2014 " +
             "the square with an arrow pointing up.",
           "Tap <b>\u201CAdd to Home Screen\u201D</b>, " +
-            "then <b>\u201CAdd\u201D</b>."
+            "then <b>\u201CAdd\u201D</b> \u2014 the Party " +
+            "Tree lands on your Home Screen as TreeWing."
         ],
         note: note,
         installLabel: "Add to Home Screen",
@@ -27965,21 +28023,54 @@ function twA2hsCopy(platform){
     case "android-inapp":
       return {
         title: "Add TreeWing to your Home Screen",
-        sub: "Put the Party Tree on your Home Screen and " +
-          "TreeWing opens like an app \u2014 no hunting " +
-          "for the link.",
+        sub: "You\u2019re viewing TreeWing inside another " +
+          "app, so the shortcut has to be made from your " +
+          "browser. One quick hop, then the Party Tree " +
+          "opens TreeWing like an app.",
         steps: [
-          "Tap this app\u2019s <b>\u22EE menu</b> and " +
-            "choose <b>\u201COpen in Chrome\u201D</b> " +
-            "(or your browser).",
+          "Tap the <b>\u22EE or \u2022\u2022\u2022 menu</b> " +
+            "around this page \u2014 outside TreeWing \u2014 " +
+            "and choose <b>\u201COpen in browser\u201D</b> " +
+            "or <b>\u201COpen in Chrome\u201D</b>. No such " +
+            "option? Choose <b>\u201CCopy link\u201D</b>, " +
+            "open <b>Chrome</b>, and paste it in the " +
+            "address bar.",
           "In the browser, tap its <b>\u22EE menu</b>.",
           "Tap <b>\u201CAdd to Home screen\u201D</b> " +
             "or <b>\u201CInstall app\u201D</b>, then " +
-            "<b>\u201CAdd\u201D</b>."
+            "<b>\u201CAdd\u201D</b> \u2014 the Party Tree " +
+            "lands on your Home Screen as TreeWing."
         ],
         note: note,
         installLabel: "Add to Home Screen",
         menuLabel: "Add to Home Screen"
+      };
+    case "desktop-inapp":
+      return {
+        title: "Keep TreeWing on your desktop",
+        sub: "You\u2019re viewing TreeWing inside another " +
+          "app or preview, so the shortcut has to be made " +
+          "from your browser. One quick hop, then the " +
+          "Party Tree opens TreeWing like an app.",
+        steps: [
+          "Open TreeWing in your <b>browser itself</b>: " +
+            "use the <b>\u22EE or \u2022\u2022\u2022 menu</b> " +
+            "around this page and choose <b>\u201COpen in " +
+            "browser\u201D</b>, if it offers one \u2014 or " +
+            "copy the TreeWing link into a new browser tab.",
+          "In the browser, click the <b>install icon</b> " +
+            "at the right end of the address bar, if one " +
+            "shows. No icon? Open the <b>\u22EE or \u2026 " +
+            "menu</b> \u2192 <b>\u201CSave and share\u201D</b> " +
+            "\u2192 <b>\u201CInstall TreeWing\u201D</b> or " +
+            "<b>\u201CCreate shortcut\u201D</b>.",
+          "Confirm <b>\u201CInstall\u201D</b> or " +
+            "<b>\u201CCreate\u201D</b> \u2014 the Party " +
+            "Tree lands on your desktop as TreeWing."
+        ],
+        note: note,
+        installLabel: "Install TreeWing",
+        menuLabel: "Add TreeWing to desktop"
       };
     case "mac-safari":
       return {
@@ -28079,6 +28170,8 @@ window.closeA2hs = closeA2hs;
 window.__twA2hs = {
   eligible: twA2hsEligible,
   platform: twA2hsPlatform,
+  inFrame: twA2hsInFrame,
+  inAndroidApp: twA2hsInAndroidApp,
   seen: twA2hsSeen,
   open: openA2hs,
   close: closeA2hs
@@ -28123,33 +28216,48 @@ window.__twA2hs = {
     if(menuBtn) menuBtn.hidden = true;
     closeA2hs();
   });
-  /* first launch only: unseen, eligible, top-level (the web
-     link or the Windows app, never an embedded preview), and
-     not a mid-place restore. Waits for the load page to lift
-     and for any other dialog to be out of the way. */
-  var inFrame = false;
-  try{ inFrame = window.self !== window.top; }
-  catch(e){ inFrame = true; }
-  if(inFrame || window.__twRestore ||
-     !twA2hsEligible() || twA2hsSeen()) return;
-  var tries = 0;
+  /* first launch only: unseen and eligible — the web link
+     included, framed or in-app included (seq 65; the steps
+     then start with opening the real browser). It waits for
+     the load page to lift and for the home tree to be in
+     front of the reader: a hidden preload and the splash do
+     not burn the waiting budget, and a restored bubble or
+     dialog only delays it until that closes, instead of
+     cancelling it for the launch. */
+  if(!twA2hsEligible() || twA2hsSeen()) return;
+  var busyTries = 0;
+  function a2hsSplashUp(){
+    var splash = document.getElementById("splash");
+    return !!(splash && !window.__splashDismissed &&
+      !window.__splashSkipped);
+  }
+  function a2hsBusy(){
+    var menu = document.getElementById("settingsMenu");
+    return !!(document.querySelector(".overlay.open") ||
+      document.querySelector(".sheet.open") ||
+      (menu && !menu.hidden));
+  }
   (function waitLaunch(){
     if(twA2hsSeen() || !twA2hsEligible()) return;
-    var splash = document.getElementById("splash");
-    var splashUp = splash && !window.__splashDismissed &&
-      !window.__splashSkipped;
-    var busy = document.hidden ||
-      document.querySelector(".overlay.open") ||
-      document.querySelector(".sheet.open");
-    if(!splashUp && !busy){
+    if(document.hidden || a2hsSplashUp()){
+      /* not really launched yet — a share/card preload, or
+         the load page still playing: keep waiting without
+         spending the budget below */
+      setTimeout(waitLaunch, 500);
+      return;
+    }
+    if(!a2hsBusy()){
       setTimeout(function(){
-        if(!twA2hsSeen() && twA2hsEligible() &&
-           !document.querySelector(".overlay.open"))
-          openA2hs();
+        if(twA2hsSeen() || !twA2hsEligible()) return;
+        if(document.hidden || a2hsSplashUp() || a2hsBusy()){
+          waitLaunch(); /* something opened meanwhile: wait */
+          return;
+        }
+        openA2hs();
       }, 800);
       return;
     }
-    if(++tries > 240) return; /* ~2 minutes: next launch */
+    if(++busyTries > 600) return; /* ~5 busy minutes: next launch */
     setTimeout(waitLaunch, 500);
   })();
 })();
