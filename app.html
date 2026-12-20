@@ -6,6 +6,20 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#050b1a">
 <link rel="icon" href="assets/party-tree-moon.jpg">
+<!-- seq 64: add-to-home-screen. The Party Tree thumbnail is the
+     home-screen / desktop icon on the web version (apple-touch
+     icon + web app manifest, square crops of the same painting)
+     and the face of the first-launch prompt in the body. The
+     manifest and square icons are web-only extras: an installed
+     copy that pulls this code before its next package simply
+     never fetches them, and the prompt itself wears the already
+     bundled party-tree-moon.jpg, so no new install is needed. -->
+<link rel="apple-touch-icon" href="assets/treewing-icon-192.png">
+<link rel="manifest" href="assets/treewing.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TreeWing">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>TreeWing — Laird Ancestry</title>
 <meta name="description" content="TreeWing — Laird Ancestry: an interactive family tree tracing the Laird, Pocock, Horger, Esper, Meisel, Garrard, Robak, and Marsh lines.">
 <meta name="application-name" content="TreeWing">
@@ -237,7 +251,7 @@
      quick reopen or a fresh install minutes after the last
      use skipped the loading screen entirely. Both are gone,
      and the heartbeat key is cleared below. */
-  window.__twBuild = "2026-12-19-stars-scroll-continuous";
+  window.__twBuild = "2026-12-19-add-to-home-screen";
   /* Monotonic build sequence for the automatic update
      system (see the twMasterData block and the auto-update
      section near the end of the main script). Bump this by
@@ -247,7 +261,7 @@
      slug can sort earlier), so this number is what an
      installed copy compares against the published master to
      decide whether a newer master exists. */
-  window.__twSeq = 59;
+  window.__twSeq = 64;
   window.__twCodeUpdater = 2;
   /* The ONLY reloads that skip the load page are the ones
      TreeWing itself asks for to rebuild the tree in place
@@ -2131,11 +2145,12 @@
   /* view and full-screen labels are fixed strings and never
      truncate; a long branch name ellipsizes instead */
   #viewMenuWrap{flex:none}
-  .fs-overlay-btn:hover,.fs-overlay-btn:focus-visible,
-  .img-menu-btn:hover,.img-menu-btn:focus-visible,
-  .img-menu-btn[aria-expanded="true"]{
-    border-color:var(--brass);outline:2px solid #ffd98a;outline-offset:2px}
-  .fs-overlay-btn:active,.img-menu-btn:active{transform:translateY(1px)}
+  /* no hover / focus / expanded / active state on the top
+     plates (seq 64): a tapped plate keeps touch-hover and
+     focus, and any outline, lift, or brightening there made
+     that one plate look engaged and raised out of the row.
+     The plates sit flush in every state; keyboard focus
+     alone keeps a ring drawn inside the plate (below). */
   .view-stage{position:relative}
   /* the row is centred on the tree itself, over every branch:
      placeStageChrome() sets its min-width to the framed image's
@@ -2340,7 +2355,13 @@
     /* pan/zoom is one GPU transform on the chart, map-style; the fixed
        height means zooming never resizes the box or jumps the page, and
        touch-action:none keeps the browser from claiming the gesture
-       for scrolling, pull-to-refresh, or page zoom */
+       for pull-to-refresh or page zoom. Page scrolling through the
+       tree is handed back by the gesture code itself (seq 61): a
+       one-finger vertical swipe at the fitted view scrolls the page,
+       and a zoomed drag that reaches the tree's top or bottom edge
+       chains the rest of the swipe into the page, so the tree never
+       traps a scroll and a second finger can still land mid-swipe
+       and turn it into a pinch. */
     touch-action:none;user-select:none;-webkit-user-select:none;
     -webkit-touch-callout:none;cursor:grab}
   .viewport.dragging{cursor:grabbing}
@@ -2611,11 +2632,11 @@
       inset 0 0 11px 4px rgba(26,12,4,.94),
       inset 0 0 29px 10px rgba(96,50,18,.58),
       inset 0 0 56px 17px rgba(168,104,44,.22)}
-  /* full screen keeps the same burnt frame as the home tree:
-     the crinkled charred clip-path edge and scorch band ride
-     along, and there the box is the whole screen (see the
-     full screen section below), so the burnt edge hugs the
-     screen's own edges */
+  /* full screen keeps the same frame as the home tree
+     (seq 62): the gnarled root rails and the scorch band
+     inside them ride along, and there the box is the
+     whole screen (see the full screen section below), so
+     the frame hugs the screen's own edges */
   .tree-viewport.dragging{cursor:grabbing}
   .tree-viewport .chart{cursor:inherit}
   .tree-svg{position:absolute;top:0;left:0;overflow:visible}
@@ -4084,6 +4105,45 @@
   .whatsnew-dialog .wn-photo-go{display:block;margin-top:3px;
     font-family:"Public Sans",system-ui,sans-serif;font-size:.78rem;
     font-weight:700;letter-spacing:.04em;color:var(--brass)}
+  /* add-to-home-screen prompt (seq 64): the Party Tree thumbnail
+     as a home-screen tile beside the title, numbered brass-disc
+     steps under it, on the same burnt dialog as everything else */
+  .a2hs-dialog{width:min(480px,100%)}
+  .a2hs-dialog [hidden]{display:none!important}
+  #settingsMenu .menu-item[hidden]{display:none}
+  #settingsMenu .a2hs-menu-icon{object-position:50% 28%}
+  .a2hs-head{display:flex;gap:16px;align-items:center;
+    padding-right:34px;margin-bottom:10px}
+  .a2hs-tile{flex:none;width:76px;text-align:center}
+  .a2hs-tile img{display:block;width:76px;height:76px;
+    object-fit:cover;object-position:50% 30%;border-radius:18px;
+    outline:1px solid rgba(246,179,82,.65);outline-offset:1px;
+    box-shadow:0 6px 18px rgba(0,0,0,.6)}
+  .a2hs-tile span{display:block;margin-top:6px;font-weight:700;
+    font-size:.8rem;color:var(--ink);white-space:nowrap}
+  .a2hs-dialog h3{padding-right:0}
+  .a2hs-dialog .sub2{margin-bottom:0}
+  .a2hs-steps{list-style:none;counter-reset:a2hs-step;
+    margin:16px 0 0;padding:0}
+  .a2hs-steps li{counter-increment:a2hs-step;display:flex;
+    gap:12px;align-items:flex-start;margin:13px 0;
+    font-size:clamp(15px,4.2vw,17px);line-height:1.5}
+  .a2hs-steps li::before{content:counter(a2hs-step);flex:none;
+    width:28px;height:28px;margin-top:1px;border-radius:50%;
+    background:var(--brass);color:#2b1608;font-weight:800;
+    font-size:.95rem;line-height:28px;text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .a2hs-steps b{color:#ffd98a}
+  .a2hs-note{color:var(--muted);font-size:.92rem;line-height:1.5;
+    margin:16px 0 0}
+  .a2hs-dialog .rowbtns{position:sticky;bottom:0;margin-top:18px;
+    padding:12px 0 2px;
+    background:linear-gradient(180deg,rgba(43,26,13,0),#2b1a0d 34%)}
+  @media (max-width:380px){
+    .a2hs-tile{width:72px}
+    .a2hs-tile img{width:72px;height:72px;border-radius:16px}
+    .a2hs-head{gap:13px}}
+  @media print{#a2hsOverlay{display:none!important}}
   .btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--ink)}
   .btn-danger{border:1px solid #e8875a;background:transparent;color:#ffb08a}
   /* every overlay panel sits dead centre in the viewport, equal
@@ -4232,7 +4292,8 @@
      search, or legend — and the scene is scaled up to cover it
      (see fullViewScale), so the tree itself grows to fill the
      phone instead of sitting at its home size with the page
-     hidden around it. The burnt frame hugs the screen edges.
+     hidden around it. The tree's root frame hugs the
+     screen edges (seq 62).
      The three pills stay across the top — view, branch, and
      Exit full screen — and the pedigree and timeline keep their
      small floating zoom / exit tray. This CSS layout is the
@@ -4267,8 +4328,9 @@
   body.fs .viewport[hidden]{display:none}
   /* the tree viewport is the screen itself: full width, full
      height, no margin, no aspect-ratio box — the scene covers it
-     (fullViewScale) and the charred clip-path edge and scorch
-     shading hug the screen's own edges */
+     (fullViewScale) inside the same gnarled root frame it
+     wears at home (seq 62; the frame rule near the end of
+     this stylesheet), rails hugging the screen's own edges */
   body.fs .tree-viewport{margin:0;min-height:0;max-height:none;
     width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
   /* only the zoom tray floats over the pedigree/timeline; the
@@ -4321,11 +4383,11 @@
     border-color:var(--brass);outline:2px solid #ffd98a;outline-offset:2px}
   .fs-fit-btn:active{transform:translateY(1px)}
   /* the pinch nameplate rides into full screen with the
-     tree: there is no frame rail there, so — like the
-     three plates hugging the top edge — it hugs the
-     bottom edge, centred, lifted clear of the phone's
-     system navigation and clear of the fit button in
-     the bottom-right corner */
+     tree, centred in the frame's bottom rail there just
+     as at home (seq 62; the exact offset is set with the
+     frame rule near the end of this stylesheet), lifted
+     clear of the phone's system navigation and clear of
+     the fit button in the bottom-right corner */
   body.fs .tree-pinch-hint{position:fixed;z-index:60;
     left:50%;top:auto;transform:translateX(-50%);
     bottom:calc(max(env(safe-area-inset-bottom,0px),
@@ -5129,25 +5191,30 @@
       inset 0 0 12px 5px rgba(24,11,4,.90),
       inset 0 0 32px 11px rgba(84,44,16,.55),
       inset 0 0 61px 19px rgba(156,98,42,.24)}
+  /* seq 63: the scorch band inside the frame is measured
+     in px, the same depth in from every side — in % the
+     tall full-screen tree got a top/bottom band more than
+     twice as deep as the sides, so the frame read thicker
+     top and bottom even where the rails matched */
   .tree-viewport::after{
     background:
-      radial-gradient(ellipse 20% 11% at 0% 0%, rgba(8,3,1,.97), rgba(42,21,8,.62) 44%, rgba(116,70,28,.26) 68%, transparent 86%),
-      radial-gradient(ellipse 21% 12% at 100% 0%, rgba(8,3,1,.97), rgba(42,21,8,.62) 44%, rgba(116,70,28,.26) 68%, transparent 86%),
-      radial-gradient(ellipse 21% 11% at 0% 100%, rgba(8,3,1,.98), rgba(46,23,9,.66) 44%, rgba(116,70,28,.28) 68%, transparent 86%),
-      radial-gradient(ellipse 22% 12% at 100% 100%, rgba(8,3,1,.98), rgba(46,23,9,.66) 44%, rgba(116,70,28,.28) 68%, transparent 86%),
-      radial-gradient(ellipse 16% 5.3% at 30% 0%, rgba(16,7,2,.88), rgba(58,30,11,.44) 58%, transparent 82%),
-      radial-gradient(ellipse 12% 4.3% at 68% 0%, rgba(16,7,2,.82), rgba(58,30,11,.38) 58%, transparent 82%),
-      radial-gradient(ellipse 5.3% 15% at 0% 38%, rgba(16,7,2,.86), rgba(58,30,11,.42) 58%, transparent 82%),
-      radial-gradient(ellipse 5.3% 15% at 100% 58%, rgba(16,7,2,.86), rgba(58,30,11,.42) 58%, transparent 82%),
-      radial-gradient(ellipse 17% 5.3% at 58% 100%, rgba(16,7,2,.90), rgba(58,30,11,.46) 58%, transparent 82%),
-      radial-gradient(ellipse 11% 4.7% at 14% 100%, rgba(16,7,2,.82), rgba(58,30,11,.38) 58%, transparent 82%),
+      radial-gradient(ellipse 76px 76px at 0% 0%, rgba(8,3,1,.97), rgba(42,21,8,.62) 44%, rgba(116,70,28,.26) 68%, transparent 86%),
+      radial-gradient(ellipse 76px 76px at 100% 0%, rgba(8,3,1,.97), rgba(42,21,8,.62) 44%, rgba(116,70,28,.26) 68%, transparent 86%),
+      radial-gradient(ellipse 76px 76px at 0% 100%, rgba(8,3,1,.98), rgba(46,23,9,.66) 44%, rgba(116,70,28,.28) 68%, transparent 86%),
+      radial-gradient(ellipse 76px 76px at 100% 100%, rgba(8,3,1,.98), rgba(46,23,9,.66) 44%, rgba(116,70,28,.28) 68%, transparent 86%),
+      radial-gradient(ellipse 61px 24px at 30% 0%, rgba(16,7,2,.88), rgba(58,30,11,.44) 58%, transparent 82%),
+      radial-gradient(ellipse 46px 24px at 68% 0%, rgba(16,7,2,.82), rgba(58,30,11,.38) 58%, transparent 82%),
+      radial-gradient(ellipse 24px 61px at 0% 38%, rgba(16,7,2,.86), rgba(58,30,11,.42) 58%, transparent 82%),
+      radial-gradient(ellipse 24px 61px at 100% 58%, rgba(16,7,2,.86), rgba(58,30,11,.42) 58%, transparent 82%),
+      radial-gradient(ellipse 61px 24px at 58% 100%, rgba(16,7,2,.90), rgba(58,30,11,.46) 58%, transparent 82%),
+      radial-gradient(ellipse 46px 24px at 14% 100%, rgba(16,7,2,.82), rgba(58,30,11,.38) 58%, transparent 82%),
       radial-gradient(ellipse 35px 23px at 6% 14%, rgba(122,78,34,.20), transparent 72%),
       radial-gradient(ellipse 31px 20px at 93% 66%, rgba(122,78,34,.18), transparent 72%),
       radial-gradient(ellipse 27px 19px at 84% 5%, rgba(110,68,28,.17), transparent 72%),
-      linear-gradient(180deg, rgba(10,4,1,.90), rgba(44,22,9,.54) 2.1%, rgba(110,64,26,.26) 4.7%, transparent 7.7%),
-      linear-gradient(0deg, rgba(10,4,1,.92), rgba(44,22,9,.56) 2.3%, rgba(110,64,26,.27) 5%, transparent 8%),
-      linear-gradient(90deg, rgba(10,4,1,.90), rgba(44,22,9,.54) 2%, rgba(110,64,26,.26) 4.3%, transparent 7%),
-      linear-gradient(270deg, rgba(10,4,1,.90), rgba(44,22,9,.54) 2%, rgba(110,64,26,.26) 4.3%, transparent 7%);
+      linear-gradient(180deg, rgba(10,4,1,.90), rgba(44,22,9,.54) 8px, rgba(110,64,26,.26) 17px, transparent 28px),
+      linear-gradient(0deg, rgba(10,4,1,.92), rgba(44,22,9,.56) 8px, rgba(110,64,26,.27) 17px, transparent 28px),
+      linear-gradient(90deg, rgba(10,4,1,.90), rgba(44,22,9,.54) 8px, rgba(110,64,26,.26) 17px, transparent 28px),
+      linear-gradient(270deg, rgba(10,4,1,.90), rgba(44,22,9,.54) 8px, rgba(110,64,26,.26) 17px, transparent 28px);
     box-shadow:inset 0 0 0 3px rgba(6,2,1,.97),
       inset 0 0 11px 4px rgba(26,12,4,.94),
       inset 0 0 29px 10px rgba(96,50,18,.58),
@@ -5356,9 +5423,31 @@
      end, engraved dark 9px lettering, the soft polished
      glow, and the same band of light sweeping across
      every few seconds. Only the words and the chevron
-     differ. In full screen there is no rail, so there
-     the little plates hug the very top edge instead. */
-  .img-menus{top:6px;gap:6px;align-items:flex-start}
+     differ. In full screen the frame rails hug the
+     screen edges (seq 62), so there the little plates
+     centre in the top rail just as they do at home. */
+  /* seq 63: the row is a 1fr/auto/1fr grid, so the middle
+     plate sits dead centre of the frame and the end plates
+     take the two ends, instead of space-between leaving the
+     middle plate off-centre whenever the end plates differ
+     in width (Illustrated tree vs Exit full screen). Every
+     plate is the same fixed height and the row centres them
+     on one line, so no plate rides higher or lower than
+     another; the focus ring is drawn inside the plate, so
+     tapping Full screen no longer throws a gold outline
+     outside it and makes that one plate look raised and
+     bigger than its neighbours. */
+  .img-menus{top:6px;gap:6px;display:grid;
+    grid-template-columns:1fr auto 1fr;align-items:center}
+  #viewMenuWrap{grid-column:1;justify-self:start}
+  #branchMenuWrap{grid-column:2;justify-self:center}
+  #treeFullscreenBtn{grid-column:3;justify-self:end}
+  .fs-overlay-btn,.img-menu-btn,.tree-pinch-hint{height:16px;
+    display:inline-flex;align-items:center;justify-content:center}
+  .fs-overlay-btn:focus-visible,.img-menu-btn:focus-visible{
+    outline:2px solid #3a2408;outline-offset:-3px}
+  .fs-overlay-btn:active,.img-menu-btn:active{
+    transform:none;filter:none}
   /* seq 48: Nathan's phone screenshot — "Almost.. one's a
      little off": the Full screen plate rode higher than
      Illustrated tree / Full tree. The two dropdown plates
@@ -5411,40 +5500,114 @@
       rgba(255,255,255,.45) 64%,transparent);
     transform:translateX(-170%) skewX(-18deg);
     animation:vet-plate-shine 4.6s ease-in-out infinite}
+  /* seq 64: hover, an open dropdown, the pressed full-screen
+     plate, and plain focus all wear the resting plate — same
+     border, same shadow, no outline outside it, no lift, no
+     brightening — so Illustrated tree / Full tree / Exit full
+     screen stay flush and level however they were last tapped.
+     Only :focus-visible (keyboard) draws its ring, inside. */
   .fs-overlay-btn:hover,.img-menu-btn:hover,
-  .img-menu-btn[aria-expanded="true"]{
-    border-color:#5e400a;filter:brightness(1.07)}
+  .fs-overlay-btn:active,.img-menu-btn:active,
+  .fs-overlay-btn:focus,.img-menu-btn:focus,
+  .img-menu-btn[aria-expanded="true"],
+  .fs-overlay-btn[aria-pressed="true"]{
+    border-color:#5e400a;outline:none;transform:none;filter:none;
+    box-shadow:0 1px 3px rgba(0,0,0,.65),
+      0 0 7px rgba(255,214,110,.38),
+      inset 0 1px 0 rgba(255,252,235,.95),
+      inset 0 -1px 0 rgba(74,48,6,.55),
+      inset 0 0 6px rgba(255,240,190,.55),
+      inset 0 0 0 1px rgba(74,48,6,.28)}
+  .fs-overlay-btn:focus-visible,.img-menu-btn:focus-visible{
+    outline:2px solid #3a2408;outline-offset:-3px}
   .img-menu-btn{gap:3px}
   .img-menu-chev{color:#3a2408}
   @media (prefers-reduced-motion:reduce){
     .fs-overlay-btn::after,.img-menu-btn::after{
       animation:none;opacity:0}
   }
-  /* the home tree wears the plaques' own frame: the same
+  /* the tree wears the plaques' own frame: the same
      gnarled root-and-branch border image sliced the same
      way, scaled up from a name plaque to the whole scene,
      roots overhanging the box into the page margin. The
-     torn burnt clip gives way to the frame on the home
-     page — the scorch band stays inside it, over the
-     scene's rim, the way a plaque's face chars inside its
-     roots. Full screen keeps the edge-to-edge burnt rim:
-     there the screen itself is the frame. The border is
-     inside the box (border-box), so the scene fits within
-     the rails and pinch and drag never fight the frame;
-     the nameplate row sits in the top rail (seq 47). */
-  body:not(.fs) .tree-viewport{
+     torn burnt clip gives way to the frame — the scorch
+     band stays inside it, over the scene's rim, the way a
+     plaque's face chars inside its roots. Seq 62, at
+     Nathan's ask ("Add the frame to full screen
+     version"), full screen wears it too. Seq 63, from his
+     full-screen screenshot ("Make sure the frame is equal
+     width on all sides top to bottom left to right. Fix
+     name plate alignment"): every rail is now the same
+     thickness — 20px on phones, 24px on wider screens,
+     top, bottom, left and right alike (was 16/18/12 and
+     20/22/15, so the bottom rail read twice the sides).
+     At home the border image overhangs the box by the
+     same outset on every side, so the painted frame is
+     equal all round there too; in full screen there is
+     no outset at all, so nothing is cropped by one screen
+     edge and shown at another and the rails hug the glass
+     at exactly the same width on all four sides. The
+     nameplate row and pinch plate centre in the top and
+     bottom rails there exactly as they do at home
+     (below). The border is
+     inside the box (border-box) and the fit math reads
+     clientWidth/clientHeight, so the scene fits within
+     the rails in both modes and pinch and drag never
+     fight the frame; the nameplate row sits in the top
+     rail (seq 47). The body.fs selector is spelled out
+     because body.fs .viewport's border:none would
+     otherwise outrank a bare .tree-viewport. */
+  body:not(.fs) .tree-viewport,body.fs .tree-viewport{
     clip-path:none;border-radius:0;
-    border:solid transparent;border-width:16px 12px 18px;
-    border-image:url("assets/plaque-frame-small.webp") 89 104 89 104 / 22px 18px 24px / 6px 6px 6px stretch;
+    border:solid transparent;border-width:20px;
+    border-image:url("assets/plaque-frame-small.webp") 89 104 89 104 / 26px / 6px stretch;
     box-shadow:0 18px 48px rgba(0,0,0,.5),
       inset 0 0 0 3px rgba(10,4,1,.96),
       inset 0 0 12px 5px rgba(24,11,4,.90),
       inset 0 0 32px 11px rgba(84,44,16,.55),
       inset 0 0 61px 19px rgba(156,98,42,.24)}
+  body.fs .tree-viewport{
+    border-image:url("assets/plaque-frame-small.webp") 89 104 89 104 / 20px / 0 stretch;
+    box-shadow:inset 0 0 0 3px rgba(10,4,1,.96),
+      inset 0 0 12px 5px rgba(24,11,4,.90),
+      inset 0 0 32px 11px rgba(84,44,16,.55),
+      inset 0 0 61px 19px rgba(156,98,42,.24)}
+  /* full-screen chrome centred in the frame rails, the
+     way placeStageChrome() centres it at home: every rail
+     is 20px on phones (24px wider), every plate 16px
+     tall, so each plate sits with the same frame showing
+     above and below it — 2px on phones, 4px wider — the
+     nameplate row in the top rail and the pinch plate in
+     the bottom rail, both clear of the phone's safe areas
+     when those reach further in than the rail. The row's
+     ends inset the same 10px from each side rail, at home
+     and in full screen alike (placeStageChrome). */
+  body.fs .img-menus{display:grid;left:10px;right:10px}
+  body.fs[data-view="tree"] .img-menus{
+    top:max(2px,env(safe-area-inset-top,0px))}
+  body.fs .tree-pinch-hint{
+    bottom:calc(max(env(safe-area-inset-bottom,0px),
+      var(--bottom-padding,0px)) + 2px)}
+  body.fs[data-view="tree"] .fs-fit-btn{right:22px;
+    bottom:calc(max(env(safe-area-inset-bottom,0px),
+      var(--bottom-padding,0px)) + 22px)}
   @media (min-width:700px){
-    body:not(.fs) .tree-viewport{
-      border-width:20px 15px 22px;
-      border-image:url("assets/plaque-frame-small.webp") 89 104 89 104 / 27px 22px 30px / 7px 7px 7px stretch}}
+    body:not(.fs) .tree-viewport,body.fs .tree-viewport{
+      border-width:24px;
+      border-image:url("assets/plaque-frame-small.webp") 89 104 89 104 / 31px / 7px stretch}
+    body.fs .tree-viewport{
+      border-image:url("assets/plaque-frame-small.webp") 89 104 89 104 / 24px / 0 stretch}
+    /* wider rails, still equal on all four sides (24px):
+       the plates re-centre in them and the fit button
+       clears the bottom-right corner of the frame */
+    body.fs[data-view="tree"] .img-menus{
+      top:max(4px,env(safe-area-inset-top,0px))}
+    body.fs .tree-pinch-hint{
+      bottom:calc(max(env(safe-area-inset-bottom,0px),
+        var(--bottom-padding,0px)) + 4px)}
+    body.fs[data-view="tree"] .fs-fit-btn{right:26px;
+      bottom:calc(max(env(safe-area-inset-bottom,0px),
+        var(--bottom-padding,0px)) + 26px)}}
   /* print keeps the words, drops the ageing and torn rims */
   @media print{
     .dialog,#settingsMenu,.sheet .frame,.place-viewer .pv-card,
@@ -5548,7 +5711,14 @@
      when that is unavailable, this fallback ripple) —
      only a dialog covering it stills it. Seq 59, same
      ask: the silver veteran stars (and their sparkle
-     glints) twinkle through page scroll too. The smoothing
+     glints) twinkle through page scroll too. Seq 60,
+     same ask: the Christmas bulbs, the brass nameplate
+     shine sweeps, and the On This Day ticker also keep
+     moving through page scroll — a dialog covering the
+     home page still stills the ticker and brass shine,
+     and leaving the screen still stills the ticker and
+     bulbs. Only the header band
+     still pauses for page scroll. The smoothing
      script flips tw-page-scrolling once per scroll
      gesture (320ms after the last scroll event, so
      momentum cannot stop-start it the way the old 140ms
@@ -5558,7 +5728,6 @@
      scroll and the motions compositing together were
      the sporadic On This Day lag on Nathan's phone. */
   html.tw-overlay-open .otd-ticker-track,
-  html.tw-page-scrolling .otd-ticker-track,
   .otd-ticker.tw-anim-paused .otd-ticker-track,
   html.tw-overlay-open .title-inst,
   html.tw-page-scrolling .title-inst,
@@ -5567,18 +5736,13 @@
   html.tw-page-scrolling header .header-note,
   header.tw-anim-paused .header-note,
   html.tw-overlay-open .veterans-bubble-tap::after,
-  html.tw-page-scrolling .veterans-bubble-tap::after,
   html.tw-overlay-open .img-menu-btn::after,
-  html.tw-page-scrolling .img-menu-btn::after,
   html.tw-overlay-open .fs-overlay-btn::after,
-  html.tw-page-scrolling .fs-overlay-btn::after,
   html.tw-overlay-open .tree-pinch-hint::after,
-  html.tw-page-scrolling .tree-pinch-hint::after,
   html.tw-overlay-open .veterans-bubble-title .vet-star,
   html.tw-overlay-open .veterans-bubble-title .vet-star::before,
   html.tw-overlay-open .veterans-bubble-title .vet-star::after,
   html.tw-overlay-open .veterans-flag .vf-ripple,
-  html.tw-page-scrolling .xmas-lights i,
   .xmas-lights.tw-anim-paused i{
     animation-play-state:paused}
   .otd-ticker-viewport{contain:paint}
@@ -6129,6 +6293,7 @@
   <button class="menu-item" id="notesBtn" type="button" role="menuitem">Notes &amp; open questions</button>
   <button class="menu-item" id="sourcesBtn" type="button" role="menuitem">Sources &amp; research notes</button>
   <hr class="menu-sep">
+  <button class="menu-item" id="a2hsBtn" type="button" role="menuitem" hidden><img class="menu-item-icon a2hs-menu-icon" src="assets/party-tree-moon.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><span id="a2hsMenuLabel">Add to Home Screen</span></button>
   <button class="menu-item" id="aboutBtn" type="button" role="menuitem">About TreeWing</button>
 </nav>
 
@@ -6171,7 +6336,7 @@
   </div>
 
   <div class="view-stage" id="viewStage">
-    <div class="viewport tree-viewport" id="treeViewport" tabindex="0" aria-label="Illustrated family tree. Pinch to zoom, drag to move around, hover or tap a name for their details and their children.">
+    <div class="viewport tree-viewport" id="treeViewport" tabindex="0" aria-label="Illustrated family tree. Pinch to zoom, drag to move around when zoomed in, swipe up or down to scroll the page, hover or tap a name for their details and their children.">
       <div class="sizer" id="treeSizer"><div class="scene-photo" id="treePhoto" aria-hidden="true"><img class="scene-tile" src="assets/scene-tiles/tile-0.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:0%;top:0%"><img class="scene-tile" src="assets/scene-tiles/tile-1.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:25%;top:0%"><img class="scene-tile" src="assets/scene-tiles/tile-2.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:50%;top:0%"><img class="scene-tile" src="assets/scene-tiles/tile-3.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:75%;top:0%;width:25%"><img class="scene-tile" src="assets/scene-tiles/tile-4.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:0%;top:25%"><img class="scene-tile" src="assets/scene-tiles/tile-5.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:25%;top:25%"><img class="scene-tile" src="assets/scene-tiles/tile-6.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:50%;top:25%"><img class="scene-tile" src="assets/scene-tiles/tile-7.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:75%;top:25%;width:25%"><img class="scene-tile" src="assets/scene-tiles/tile-8.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:0%;top:50%"><img class="scene-tile" src="assets/scene-tiles/tile-9.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:25%;top:50%"><img class="scene-tile" src="assets/scene-tiles/tile-10.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:50%;top:50%"><img class="scene-tile" src="assets/scene-tiles/tile-11.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:75%;top:50%;width:25%"><img class="scene-tile" src="assets/scene-tiles/tile-12.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:0%;top:75%;height:25%"><img class="scene-tile" src="assets/scene-tiles/tile-13.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:25%;top:75%;height:25%"><img class="scene-tile" src="assets/scene-tiles/tile-14.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:50%;top:75%;height:25%"><img class="scene-tile" src="assets/scene-tiles/tile-15.jpg" alt="" aria-hidden="true" draggable="false" decoding="async" style="left:75%;top:75%;width:25%;height:25%"></div><div class="chart" id="treeChart"></div><canvas class="snap-canvas" id="treeSnapWhole" aria-hidden="true"></canvas><canvas class="snap-canvas" id="treeSnapRegion" aria-hidden="true"></canvas><canvas class="snap-canvas" id="treeSnapRegionB" aria-hidden="true"></canvas></div>
     </div>
 
@@ -7306,6 +7471,33 @@
   </div>
 </div>
 
+<!-- add-to-home-screen prompt (seq 64): shown once, on the first
+     launch of the web and Windows versions (never in the Android
+     app, never once TreeWing is already installed / on the home
+     screen, never inside an embedded frame where the steps could
+     not be followed), after the load page lifts. The Party Tree
+     thumbnail is the tile; the words are filled per platform by
+     openA2hs. The same prompt lives in the menu afterwards. -->
+<div class="overlay" id="a2hsOverlay" role="dialog" aria-modal="true" aria-labelledby="a2hsTitle">
+  <div class="dialog a2hs-dialog">
+    <button type="button" class="xclose" id="a2hsCloseX" aria-label="Close add to home screen">✕</button>
+    <div class="a2hs-head">
+      <div class="a2hs-tile">
+        <img src="assets/party-tree-moon.jpg" alt="TreeWing Party Tree icon">
+        <span>TreeWing</span>
+      </div>
+      <h3 id="a2hsTitle">Add TreeWing to your Home Screen</h3>
+    </div>
+    <p class="sub2" id="a2hsSub">Put the Party Tree on your Home Screen and TreeWing opens like an app &mdash; no hunting for the link.</p>
+    <ol class="a2hs-steps" id="a2hsSteps"></ol>
+    <p class="a2hs-note" id="a2hsNote"></p>
+    <div class="rowbtns">
+      <button type="button" class="btn-primary" id="a2hsInstallBtn" hidden>Add to Home Screen</button>
+      <button type="button" class="btn-primary" id="a2hsDoneBtn">Got it</button>
+    </div>
+  </div>
+</div>
+
 <!-- print-only recipe card pages, filled by printRecipeCards;
      one card per page, never shown on screen -->
 <div id="recipePrintArea" aria-hidden="true"></div>
@@ -7403,7 +7595,7 @@
           the web link is always current.
      =========================================================== -->
 <script type="application/json" id="twMasterData">
-{"twMaster":1,"build":"2026-12-19-stars-scroll-continuous","seq":59,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
+{"twMaster":1,"build":"2026-12-19-add-to-home-screen","seq":64,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
 </script>
 
 <script>
@@ -9598,6 +9790,7 @@ function navUndo(entry){
       else if(entry.id === "bookOverlay") closeBook();
       else if(entry.id === "transferOverlay") closeTransfer();
       else if(entry.id === "whatsNewOverlay") closeWhatsNew();
+      else if(entry.id === "a2hsOverlay") closeA2hs();
       else if(entry.id === "confirmOverlay") cancelConfirm();
       break;
   }
@@ -9655,7 +9848,9 @@ function navRedo(entry){
          absent: it opens only from Update in the menu, never
          on its own — not on launch, not on a forward step.
          editor/branch/confirm need their opening context; a
-         forward into one leaves it closed, Back steps past it */
+         forward into one leaves it closed, Back steps past it.
+         a2hsOverlay likewise: a dismissed first-launch prompt
+         never reopens on a forward step */
       break;
   }
 }
@@ -14197,11 +14392,73 @@ document.addEventListener("keydown", function(e){
    over to a pan with no jump. Double-tap the sky to zoom in on that
    spot (again at full zoom to come back out). A plain tap on a name
    still opens its bubble: the click is only swallowed when the
-   gesture actually moved or pinched. */
+   gesture actually moved or pinched.
+   Scrolling through the tree (seq 61, Nathan: scrolling down the
+   page, the tree grabbed the swipe and he had to find a new spot
+   to keep scrolling): touch-action:none meant every one-finger
+   swipe that started on the tree panned the tree instead of the
+   page. Now a one-finger vertical swipe on the fitted tree
+   scrolls the page (the tree itself stays put), a zoomed-in drag
+   pans the tree until it reaches its top or bottom edge and then
+   chains the rest of the swipe into the page, and a flick that
+   ends chained to the page keeps scrolling the page with
+   momentum. A second finger landing mid-swipe still turns it
+   into a pinch, and full screen — where there is no page to
+   scroll — keeps the old drag-everywhere behaviour. Mouse drags
+   are unchanged; the wheel chains to the page the same way. */
 var gesture = null, suppressClickUntil = 0, lastTap = null, lastPointerDownAt = 0;
 
 function suppressNextClick(at){ suppressClickUntil = (at||performance.now()) + 450; }
 function gesturePoints(){ return Array.from(gesture.pointers.values()).slice(0,2); }
+/* page scrolling handed back by a tree swipe (see above): the
+   page has scroll-behavior:smooth for anchor glides, so every
+   finger-tracked step must land instantly or the page would
+   rubber-band behind the finger */
+var pageScrollRaf = null, instantScrollOk = null;
+function stopPageScrollMomentum(){
+  if(pageScrollRaf) cancelAnimationFrame(pageScrollRaf);
+  pageScrollRaf = null;
+}
+function scrollPageBy(dy){
+  if(!dy) return;
+  if(instantScrollOk !== false){
+    try{
+      window.scrollBy({top:dy, left:0, behavior:"instant"});
+      instantScrollOk = true;
+      return;
+    }catch(e){ instantScrollOk = false; }
+  }
+  window.scrollBy(0, dy);
+}
+/* flick momentum for a page scroll that started on the tree,
+   same decay as the tree's own inertia; vy is the finger's
+   velocity in px/ms, so the page travels the opposite way */
+function startPageScrollMomentum(vy){
+  stopPageScrollMomentum();
+  if(reducedMotion.matches || Math.abs(vy) < 0.03) return;
+  if(Math.abs(vy) > 3.5) vy = 3.5*Math.sign(vy);
+  var last = performance.now();
+  function frame(now){
+    var dt = Math.min(50, Math.max(1, now-last)); last = now;
+    vy *= Math.exp(-dt/325);
+    scrollPageBy(-vy*dt);
+    if(Math.abs(vy) > 0.015)
+      pageScrollRaf = requestAnimationFrame(frame);
+    else pageScrollRaf = null;
+  }
+  pageScrollRaf = requestAnimationFrame(frame);
+}
+/* finger velocity over the last ~110ms of a swipe, 0 if the
+   finger had already stopped before lifting */
+function fingerVelocityY(samples, now){
+  if(!samples || samples.length < 2) return 0;
+  var lastSample = samples[samples.length-1];
+  if(now - lastSample.t > 80) return 0;
+  var recent = samples.filter(function(sm){ return sm.t >= now-110; });
+  var old = recent[0] || samples[0];
+  var dt = now - old.t;
+  return dt > 16 ? (lastSample.y - old.y)/dt : 0;
+}
 /* client coords -> viewport coords, using the rect cached when the
    gesture began (the page cannot scroll mid-gesture: touch-action) */
 function vpOffset(clientX, clientY){
@@ -14210,6 +14467,12 @@ function vpOffset(clientX, clientY){
           y: clientY - gesture.rect.top  - (a.borderT || 0)};
 }
 function initPinch(){
+  stopPageScrollMomentum();
+  /* the first finger may have scrolled the page before the
+     second landed, so the rect cached at gesture start can be
+     stale — re-read it or the pinch would anchor off by however
+     far the page travelled */
+  gesture.rect = gesture.a.vp.getBoundingClientRect();
   var a = gesture.a, pts = gesturePoints();
   var o = vpOffset((pts[0].x+pts[1].x)/2, (pts[0].y+pts[1].y)/2);
   gesture.mode = "pinch";
@@ -14232,9 +14495,12 @@ function resetPan(p, at){
   var a = gesture.a;
   gesture.pan = {x:p.x, y:p.y, tx:a.tx, ty:a.ty};
   gesture.samples = [{t:at||performance.now(), tx:a.tx, ty:a.ty}];
+  gesture.chainExcess = 0;
+  gesture.scrollSamples = [{t:at||performance.now(), y:p.y}];
 }
 function onGestureDown(e){
   openingFit = false;
+  stopPageScrollMomentum();
   var vp = e.currentTarget;
   if(e.pointerType==="mouse" && e.button!==0) return;
   if(gesture && gesture.a.vp!==vp) return;
@@ -14245,7 +14511,9 @@ function onGestureDown(e){
     measureView(a);
     gesture = {a:a, pointers:new Map(), mode:"tap", moved:false,
                startTime:e.timeStamp, startTarget:e.target,
+               pointerType:e.pointerType,
                pan:null, pinch:null, samples:[],
+               chainExcess:0, scrollSamples:[], lastScrollY:0,
                rect:vp.getBoundingClientRect()};
   }
   gesture.pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
@@ -14276,6 +14544,16 @@ window.addEventListener("pointermove", function(e){
     a.ty = o.y - gesture.pinch.cy*a.s;
     softClampView(a);
     scheduleRender(a);
+  } else if(gesture.pointers.size===1 && gesture.mode==="pagescroll"){
+    /* the fitted tree handed this swipe to the page: follow the
+       finger exactly, tree untouched. A second finger landing
+       turns it into a pinch (initPinch re-reads the rect). */
+    scrollPageBy(-(ev.clientY - gesture.lastScrollY));
+    gesture.lastScrollY = ev.clientY;
+    gesture.scrollSamples.push({t:ev.timeStamp, y:ev.clientY});
+    while(gesture.scrollSamples.length>2 &&
+          gesture.scrollSamples[0].t < ev.timeStamp-140)
+      gesture.scrollSamples.shift();
   } else if(gesture.pointers.size===1 && gesture.pan){
     var dx = ev.clientX - gesture.pan.x, dy = ev.clientY - gesture.pan.y;
     if(!gesture.moved){
@@ -14284,6 +14562,21 @@ window.addEventListener("pointermove", function(e){
       cancelPendingBubbleOpen(); /* a drag takes over the flight */
       lastTap = null;   /* a drag is never half of a double-tap */
       suppressNextClick();
+      /* direction lock, decided once as the drag starts: a
+         vertical swipe on the fitted tree is a page scroll, not
+         a tree pan — at the fit there is nowhere for the tree to
+         go, it only rubber-banded and trapped the scroll.
+         Zoomed in, the drag pans the tree and chains at the
+         edge (below); full screen and mouse drags never hand
+         the swipe to the page. */
+      if(gesture.pointerType!=="mouse" && !fsActive &&
+         a===views.tree && Math.abs(dy) >= Math.abs(dx) &&
+         a.s <= fullViewScale(a)*1.02){
+        gesture.mode = "pagescroll";
+        gesture.lastScrollY = ev.clientY;
+        gesture.scrollSamples = [{t:ev.timeStamp, y:ev.clientY}];
+        return;
+      }
       a.vp.classList.add("dragging");
       motionPaintOn(a);
       /* re-anchor here so crossing the tap threshold does not jump */
@@ -14291,12 +14584,33 @@ window.addEventListener("pointermove", function(e){
       return;
     }
     a.tx = gesture.pan.tx + dx;
-    a.ty = gesture.pan.ty + dy;
+    var wantTy = gesture.pan.ty + dy;
+    a.ty = wantTy;
     softClampView(a);
+    /* scroll chaining: once a zoomed drag pushes the tree past
+       its top or bottom edge, the overshoot scrolls the page
+       instead of rubber-banding, and reversing the finger
+       scrolls the page back before the tree moves again — the
+       same hand-off a nested scroller makes. chainExcess is
+       cumulative from the pan anchor, so only its change is
+       scrolled each move. */
+    if(gesture.pointerType!=="mouse" && !fsActive){
+      var hardTy = clampAxis(wantTy, a.vpH, a.h*a.s, 0);
+      var excess = wantTy - hardTy;
+      if(excess !== gesture.chainExcess){
+        scrollPageBy(-(excess - gesture.chainExcess));
+        gesture.chainExcess = excess;
+      }
+      if(excess) a.ty = hardTy;  /* page moves, tree stays pinned */
+    }
     var now = ev.timeStamp;
     gesture.samples.push({t:now, tx:a.tx, ty:a.ty});
     while(gesture.samples.length>2 && gesture.samples[0].t < now-140)
       gesture.samples.shift();
+    gesture.scrollSamples.push({t:now, y:ev.clientY});
+    while(gesture.scrollSamples.length>2 &&
+          gesture.scrollSamples[0].t < now-140)
+      gesture.scrollSamples.shift();
     scheduleRender(a);
   }
 }, {passive:true});
@@ -14325,6 +14639,13 @@ function onGestureUp(e){
   /* a long drag/pinch outlives the suppression set when it began */
   if(g.moved) suppressNextClick(e.timeStamp);
   if(e.type==="pointercancel"){ snapBack(a); return; }
+  /* a page scroll that started on the fitted tree keeps its
+     flick momentum, like any other page scroll */
+  if(g.mode==="pagescroll"){
+    startPageScrollMomentum(
+      fingerVelocityY(g.scrollSamples, e.timeStamp));
+    return;
+  }
   /* released while rubber-banded past either zoom limit: settle
      back to it now, rather than flicking or drifting out there */
   if(a.s < fullViewScale(a) - 0.000001 || a.s > MAX_SCALE + 0.000001){
@@ -14389,6 +14710,16 @@ function onGestureUp(e){
           snapBack(a); return;
         }
       }
+      /* a flick that ends chained past the tree's edge throws
+         the page, not the tree — the tree is already pinned at
+         its edge and the finger was scrolling the page */
+      var fingerVy = fingerVelocityY(g.scrollSamples, now);
+      if(g.chainExcess && Math.sign(fingerVy)===Math.sign(g.chainExcess)
+         && Math.abs(fingerVy) >= Math.abs(vx)){
+        snapBack(a);
+        startPageScrollMomentum(fingerVy);
+        return;
+      }
       startInertia(a, vx, vy);
     }
     else snapBack(a);
@@ -14398,11 +14729,13 @@ function onGestureUp(e){
 }
 window.addEventListener("pointerup", onGestureUp, {passive:true});
 window.addEventListener("pointercancel", onGestureUp, {passive:true});
+window.addEventListener("wheel", stopPageScrollMomentum, {passive:true});
 /* touching the page mid-flight (to scroll, or to read the bubble)
    takes over from the animation at once; touches on the tree are
    handled by the gesture code, and touches on controls let their
    click start the next flight from wherever this one had reached */
 document.addEventListener("pointerdown", function(e){
+  stopPageScrollMomentum();
   if(!motionTarget) return;
   if(e.target.closest && e.target.closest(
        ".viewport,button,input,a,summary")) return;
@@ -14423,24 +14756,36 @@ document.addEventListener("pointerdown", function(e){
      pinch, which reports as ctrl-wheel) zooms at the cursor */
   vp.addEventListener("wheel", function(e){
     if(gesture) return;
-    e.preventDefault();
     var a = viewFor(vp);
     /* no measureView here: wheel/trackpad events arrive faster than
        frames, and reading clientWidth after the zoom label changed
        forced a synchronous layout of the whole page per event.
        vpW/vpH are kept current by the resize handler. */
     if(!a.vpW || !a.vpH || a.pageL === undefined) measureView(a);
+    var unit = e.deltaMode===1 ? 33 : e.deltaMode===2 ? 400 : 1;
+    var dx = e.deltaX*unit, dy = e.deltaY*unit;
+    if(e.shiftKey && !dx){ dx = dy; dy = 0; }
+    /* the wheel chains to the page like a finger swipe does
+       (seq 61): over the fitted tree a vertical wheel scrolls
+       the page, and zoomed in it pans the tree until the edge,
+       then the next notch scrolls the page. Ctrl/cmd+wheel
+       still zooms, and full screen never hands off. */
+    if(!e.ctrlKey && !e.metaKey && !fsActive && dy &&
+       Math.abs(dy) >= Math.abs(dx)){
+      var atFitTree = vp===treeViewport &&
+        a.s <= fullViewScale(a)*1.02;
+      var hardTy = clampAxis(a.ty-dy, a.vpH, a.h*a.s, 0);
+      if(atFitTree || hardTy === a.ty) return;  /* native scroll */
+    }
+    e.preventDefault();
     motionPaintOn(a);
     motionPaintOffSoon(a);
-    var unit = e.deltaMode===1 ? 33 : e.deltaMode===2 ? 400 : 1;
     if(e.ctrlKey || e.metaKey){
       zoomAnchored(a, e.clientX-(a.pageL-(window.scrollX||0))-(a.borderL||0),
                       e.clientY-(a.pageT-(window.scrollY||0))-(a.borderT||0),
                    a.s * Math.exp(-e.deltaY*unit*0.0022), false);
     } else {
       stopMotion();
-      var dx = e.deltaX*unit, dy = e.deltaY*unit;
-      if(e.shiftKey && !dx){ dx = dy; dy = 0; }
       a.tx -= dx; a.ty -= dy;
       clampView(a, 0);
       scheduleRender(a);
@@ -14729,9 +15074,11 @@ function placeStageChrome(){
      and below each plate, and nothing reaches into the
      scene to block the tree. The rail band runs from the
      border image's outset above the box to the padding
-     edge: 6px outset + 16px border on phones (band centre
-     5px into the box), 7px + 20px on wider screens
-     (centre 6.5px). The pedigree and timeline have no
+     edge: 6px outset + 20px border on phones (band centre
+     7px into the box), 7px + 24px on wider screens
+     (centre 8.5px) — seq 63's equal rails, the same
+     thickness on all four sides. The pedigree and
+     timeline have no
      root frame, so there the plates straddle the top
      edge instead. A narrow branch scene still lets the
      natural-width row spill equally into the margins,
@@ -14744,18 +15091,19 @@ function placeStageChrome(){
      and the dropdowns low. */
   var pillH = imgMenusEl.offsetHeight || 14;
   var railCentre = vp === treeViewport
-    ? (window.innerWidth >= 700 ? 6.5 : 5) : 0;
+    ? (window.innerWidth >= 700 ? 8.5 : 7) : 0;
   imgMenusEl.style.top =
     (vp.offsetTop + railCentre - pillH / 2) + "px";
   imgMenusEl.style.minWidth =
     Math.min(vp.offsetWidth - 20,
-      window.innerWidth - 16) + "px";
+      window.innerWidth - 20) + "px";
   /* seq 49: the pinch nameplate centred in the bottom
      rail, mirroring the top row — the bottom rail band
      runs from the padding edge to the border image's
-     outset below the box: 18px border + 6px outset on
-     phones (band centre 6px above the box's bottom
-     edge), 22px + 7px on wider screens (centre 7.5px),
+     outset below the box: 20px border + 6px outset on
+     phones (band centre 7px above the box's bottom
+     edge), 24px + 7px on wider screens (centre 8.5px),
+     exactly mirroring the top rail (seq 63),
      so the little plate sits centred top-to-bottom in
      the rail with frame showing above and below it.
      Horizontally the CSS centres it on the stage, whose
@@ -14763,7 +15111,7 @@ function placeStageChrome(){
      Tree view only (CSS hides it elsewhere). */
   if(vp === treeViewport){
     var plateH = pinchHintEl.offsetHeight || 14;
-    var bottomRailCentre = window.innerWidth >= 700 ? 7.5 : 6;
+    var bottomRailCentre = window.innerWidth >= 700 ? 8.5 : 7;
     pinchHintEl.style.top =
       (vp.offsetTop + vp.offsetHeight -
        bottomRailCentre - plateH / 2) + "px";
@@ -27460,6 +27808,352 @@ window.__twWhatsNew = {
   appliedData: twWhatsNewAppliedData,
   goToPerson: twWhatsNewGoToPerson
 };
+/* ---------- add to home screen (seq 64) ----------
+   Nathan: "For web version and windows version. Upon initial
+   launch can you make an add to home screen prompt or
+   something like that and use our thumbnail icon?"
+   One prompt, once per device, after the load page lifts:
+   the Party Tree thumbnail as the tile, steps worded for the
+   platform actually in hand (iPhone/iPad Share sheet, Android
+   browser menu, desktop install, the Windows app's taskbar
+   pin), and a real install button where the browser offers
+   beforeinstallprompt. Never in the Android app (already on
+   the home screen), never when already running installed /
+   standalone, and never auto-shown inside an embedded frame
+   (the Space preview), where the steps could not be followed
+   and the seen flag would be spent unseen. Dismissing it —
+   Got it, ✕, outside tap, Escape, Back — marks it seen for
+   good; the menu keeps the same prompt for anyone who wants
+   it later. A mid-place restore is not an initial launch, so
+   the prompt waits for the next fresh one instead of landing
+   on a restored bubble. */
+var TW_A2HS_SEEN_KEY = "tw-a2hs-seen";
+var twA2hsInstallEvent = null;
+function twA2hsInAndroidApp(){
+  try{
+    var b = window.AndroidBridge;
+    if(b && (typeof b.sendRelay === "function" ||
+             typeof b.copyText === "function" ||
+             typeof b.saveText === "function" ||
+             typeof b.printPage === "function" ||
+             typeof b.fetchText === "function")) return true;
+  }catch(e){}
+  var ua = navigator.userAgent || "";
+  return /Android/i.test(ua) && /;\s*wv\)/i.test(ua);
+}
+function twA2hsStandalone(){
+  try{
+    if(window.matchMedia &&
+       (window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: minimal-ui)").matches))
+      return true;
+  }catch(e){}
+  return !!(navigator && navigator.standalone);
+}
+function twA2hsEligible(){
+  return !twA2hsInAndroidApp() && !twA2hsStandalone();
+}
+function twA2hsSeen(){
+  try{
+    return !!(window.localStorage &&
+      localStorage.getItem(TW_A2HS_SEEN_KEY));
+  }catch(e){ return false; }
+}
+function twA2hsMarkSeen(){
+  try{
+    if(window.localStorage)
+      localStorage.setItem(TW_A2HS_SEEN_KEY, window.__twBuild || "1");
+  }catch(e){}
+}
+function twA2hsPlatform(){
+  var ua = navigator.userAgent || "";
+  if(/\bElectron\//.test(ua)) return "windows-app";
+  var ios = /iPhone|iPad|iPod/.test(ua) ||
+    (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var inApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|Pinterest/i
+      .test(ua) ||
+    (ios && !/Safari\//.test(ua) &&
+     !/CriOS|FxiOS|EdgiOS/.test(ua));
+  if(ios) return inApp ? "ios-inapp" : "ios";
+  if(/Android/i.test(ua)) return inApp ? "android-inapp" : "android";
+  if(/Macintosh/.test(ua) && /Safari\//.test(ua) &&
+     !/Chrome|Chromium|Edg\//.test(ua)) return "mac-safari";
+  return "desktop";
+}
+function twA2hsCopy(platform){
+  var note = "You only do this once. If you skip it now, " +
+    "the same steps are waiting in the \u2630 menu.";
+  switch(platform){
+    case "windows-app":
+      return {
+        title: "Pin TreeWing to your taskbar",
+        sub: "Keep the Party Tree one click away, just " +
+          "like any other Windows app.",
+        steps: [
+          "Right-click the <b>TreeWing icon on your " +
+            "taskbar</b>, at the bottom of the screen.",
+          "Choose <b>\u201CPin to taskbar\u201D</b>.",
+          "Want it on the desktop too? Right-click " +
+            "<b>TreeWing in its folder</b> \u2192 <b>Send " +
+            "to</b> \u2192 <b>Desktop (create shortcut)</b>" +
+            " \u2014 on Windows 11, <b>\u201CShow more " +
+            "options\u201D</b> comes first."
+        ],
+        note: note,
+        installLabel: "Pin TreeWing",
+        menuLabel: "Pin TreeWing to taskbar"
+      };
+    case "ios":
+      return {
+        title: "Add TreeWing to your Home Screen",
+        sub: "Put the Party Tree on your Home Screen and " +
+          "TreeWing opens like an app \u2014 no hunting " +
+          "for the link.",
+        steps: [
+          "Tap the <b>Share button</b> \u2014 the square " +
+            "with an arrow pointing up.",
+          "Scroll down and tap <b>\u201CAdd to Home " +
+            "Screen\u201D</b>.",
+          "Tap <b>\u201CAdd\u201D</b> \u2014 the Party " +
+            "Tree lands on your Home Screen as TreeWing."
+        ],
+        note: note,
+        installLabel: "Add to Home Screen",
+        menuLabel: "Add to Home Screen"
+      };
+    case "ios-inapp":
+      return {
+        title: "Add TreeWing to your Home Screen",
+        sub: "Put the Party Tree on your Home Screen and " +
+          "TreeWing opens like an app \u2014 no hunting " +
+          "for the link.",
+        steps: [
+          "Tap this app\u2019s <b>\u2022\u2022\u2022 or " +
+            "Share menu</b> and choose <b>\u201COpen in " +
+            "Safari\u201D</b>.",
+          "In Safari, tap the <b>Share button</b> \u2014 " +
+            "the square with an arrow pointing up.",
+          "Tap <b>\u201CAdd to Home Screen\u201D</b>, " +
+            "then <b>\u201CAdd\u201D</b>."
+        ],
+        note: note,
+        installLabel: "Add to Home Screen",
+        menuLabel: "Add to Home Screen"
+      };
+    case "android":
+      return {
+        title: "Add TreeWing to your Home Screen",
+        sub: "Put the Party Tree on your Home Screen and " +
+          "TreeWing opens like an app \u2014 no hunting " +
+          "for the link.",
+        steps: [
+          "Tap the browser\u2019s <b>menu</b> \u2014 " +
+            "<b>\u22EE</b> or <b>\u2630</b>, usually in a " +
+            "corner.",
+          "Tap <b>\u201CAdd to Home screen\u201D</b> " +
+            "\u2014 in some browsers it is under " +
+            "<b>\u201CAdd page to\u201D</b>, or called " +
+            "<b>\u201CInstall app\u201D</b>.",
+          "Tap <b>\u201CAdd\u201D</b> or " +
+            "<b>\u201CInstall\u201D</b> \u2014 the Party " +
+            "Tree lands on your Home Screen as TreeWing."
+        ],
+        note: note,
+        installLabel: "Add to Home Screen",
+        menuLabel: "Add to Home Screen"
+      };
+    case "android-inapp":
+      return {
+        title: "Add TreeWing to your Home Screen",
+        sub: "Put the Party Tree on your Home Screen and " +
+          "TreeWing opens like an app \u2014 no hunting " +
+          "for the link.",
+        steps: [
+          "Tap this app\u2019s <b>\u22EE menu</b> and " +
+            "choose <b>\u201COpen in Chrome\u201D</b> " +
+            "(or your browser).",
+          "In the browser, tap its <b>\u22EE menu</b>.",
+          "Tap <b>\u201CAdd to Home screen\u201D</b> " +
+            "or <b>\u201CInstall app\u201D</b>, then " +
+            "<b>\u201CAdd\u201D</b>."
+        ],
+        note: note,
+        installLabel: "Add to Home Screen",
+        menuLabel: "Add to Home Screen"
+      };
+    case "mac-safari":
+      return {
+        title: "Add TreeWing to your Dock",
+        sub: "Keep the Party Tree in your Dock and " +
+          "TreeWing opens like an app \u2014 no hunting " +
+          "for the link.",
+        steps: [
+          "Click the <b>Share button</b> in Safari\u2019s " +
+            "toolbar \u2014 the square with an arrow " +
+            "pointing up.",
+          "Choose <b>\u201CAdd to Dock\u201D</b>.",
+          "Click <b>\u201CAdd\u201D</b> \u2014 the Party " +
+            "Tree lands in your Dock as TreeWing."
+        ],
+        note: note,
+        installLabel: "Add to Dock",
+        menuLabel: "Add TreeWing to Dock"
+      };
+    default:
+      return {
+        title: "Keep TreeWing on your desktop",
+        sub: "Put the Party Tree on your desktop or " +
+          "taskbar and TreeWing opens like an app " +
+          "\u2014 no hunting for the link.",
+        steps: [
+          "Click the <b>install icon</b> at the right " +
+            "end of the address bar, if your browser " +
+            "shows one.",
+          "No icon? Open the browser\u2019s <b>\u22EE " +
+            "or \u2026 menu</b> \u2192 <b>\u201CSave and " +
+            "share\u201D</b> \u2192 <b>\u201CInstall " +
+            "TreeWing\u201D</b> or <b>\u201CCreate " +
+            "shortcut\u201D</b>.",
+          "Confirm <b>\u201CInstall\u201D</b> or " +
+            "<b>\u201CCreate\u201D</b> \u2014 the Party " +
+            "Tree lands on your desktop as TreeWing."
+        ],
+        note: "No install option in your browser? " +
+          "Bookmark this page instead and TreeWing is " +
+          "still one click away. " + note,
+        installLabel: "Install TreeWing",
+        menuLabel: "Add TreeWing to desktop"
+      };
+  }
+}
+function twA2hsRefreshButtons(){
+  var install = document.getElementById("a2hsInstallBtn");
+  var done = document.getElementById("a2hsDoneBtn");
+  if(!install || !done) return;
+  var canInstall = !!twA2hsInstallEvent;
+  install.hidden = !canInstall;
+  done.textContent = canInstall ? "Not now" : "Got it";
+  done.className = canInstall ? "btn-ghost" : "btn-primary";
+}
+function openA2hs(){
+  if(!twA2hsEligible()) return;
+  var copy = twA2hsCopy(twA2hsPlatform());
+  var title = document.getElementById("a2hsTitle");
+  var sub = document.getElementById("a2hsSub");
+  var steps = document.getElementById("a2hsSteps");
+  var note = document.getElementById("a2hsNote");
+  var install = document.getElementById("a2hsInstallBtn");
+  if(title) title.textContent = copy.title;
+  if(sub) sub.textContent = copy.sub;
+  if(steps) steps.innerHTML = copy.steps.map(function(step){
+    return "<li><span>" + step + "</span></li>";
+  }).join("");
+  if(note) note.textContent = copy.note;
+  if(install) install.textContent = copy.installLabel;
+  twA2hsRefreshButtons();
+  var overlay = document.getElementById("a2hsOverlay");
+  if(!overlay) return;
+  var wasOpen = overlay.classList.contains("open");
+  overlay.classList.add("open");
+  if(!wasOpen) navPush({kind: "overlay", id: "a2hsOverlay"});
+  var dialog = overlay.querySelector(".dialog");
+  if(dialog) dialog.scrollTop = 0;
+  fitBubbleText(overlay);
+  var focusBtn = twA2hsInstallEvent ? install
+    : document.getElementById("a2hsDoneBtn");
+  if(focusBtn) focusBtn.focus({preventScroll: true});
+}
+function closeA2hs(){
+  var overlay = document.getElementById("a2hsOverlay");
+  if(!overlay || !overlay.classList.contains("open")) return;
+  if(navCloseState("overlay", "a2hsOverlay",
+                   {throughMenu: true}))
+    return;
+  overlay.classList.remove("open");
+  /* closing it, however it was opened, is the dismissal:
+     the first-launch prompt never shows again */
+  twA2hsMarkSeen();
+}
+window.openA2hs = openA2hs;
+window.closeA2hs = closeA2hs;
+window.__twA2hs = {
+  eligible: twA2hsEligible,
+  platform: twA2hsPlatform,
+  seen: twA2hsSeen,
+  open: openA2hs,
+  close: closeA2hs
+};
+(function(){
+  var menuBtn = document.getElementById("a2hsBtn");
+  if(menuBtn && twA2hsEligible()){
+    var label = document.getElementById("a2hsMenuLabel");
+    if(label)
+      label.textContent =
+        twA2hsCopy(twA2hsPlatform()).menuLabel;
+    menuBtn.hidden = false;
+    menuBtn.addEventListener("click", openA2hs);
+  }
+  var done = document.getElementById("a2hsDoneBtn");
+  if(done) done.addEventListener("click", closeA2hs);
+  var x = document.getElementById("a2hsCloseX");
+  if(x) x.addEventListener("click", closeA2hs);
+  var install = document.getElementById("a2hsInstallBtn");
+  if(install) install.addEventListener("click", function(){
+    var ev = twA2hsInstallEvent;
+    if(!ev){ closeA2hs(); return; }
+    twA2hsInstallEvent = null;
+    try{
+      ev.prompt();
+      if(ev.userChoice && ev.userChoice.then)
+        ev.userChoice.then(function(){ closeA2hs(); },
+                           function(){ closeA2hs(); });
+      else closeA2hs();
+    }catch(e){ closeA2hs(); }
+  });
+  /* the browser's own install offer, held for our button
+     instead of its mini-infobar */
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    twA2hsInstallEvent = e;
+    twA2hsRefreshButtons();
+  });
+  window.addEventListener("appinstalled", function(){
+    twA2hsInstallEvent = null;
+    twA2hsMarkSeen();
+    if(menuBtn) menuBtn.hidden = true;
+    closeA2hs();
+  });
+  /* first launch only: unseen, eligible, top-level (the web
+     link or the Windows app, never an embedded preview), and
+     not a mid-place restore. Waits for the load page to lift
+     and for any other dialog to be out of the way. */
+  var inFrame = false;
+  try{ inFrame = window.self !== window.top; }
+  catch(e){ inFrame = true; }
+  if(inFrame || window.__twRestore ||
+     !twA2hsEligible() || twA2hsSeen()) return;
+  var tries = 0;
+  (function waitLaunch(){
+    if(twA2hsSeen() || !twA2hsEligible()) return;
+    var splash = document.getElementById("splash");
+    var splashUp = splash && !window.__splashDismissed &&
+      !window.__splashSkipped;
+    var busy = document.hidden ||
+      document.querySelector(".overlay.open") ||
+      document.querySelector(".sheet.open");
+    if(!splashUp && !busy){
+      setTimeout(function(){
+        if(!twA2hsSeen() && twA2hsEligible() &&
+           !document.querySelector(".overlay.open"))
+          openA2hs();
+      }, 800);
+      return;
+    }
+    if(++tries > 240) return; /* ~2 minutes: next launch */
+    setTimeout(waitLaunch, 500);
+  })();
+})();
+
 /* ---------- code pull (seq 25) ----------
    Fetch app.html for a newer master seq, validate it
    with the head script's rules, cache it in IndexedDB
@@ -28038,6 +28732,7 @@ function markImportedAsSent(data){
  ["posterOverlay", closePoster],
  ["bookOverlay", closeBook],
  ["whatsNewOverlay", closeWhatsNew],
+ ["a2hsOverlay", closeA2hs],
  ["transferOverlay", closeTransfer]
 ].forEach(function(pair){
   $(pair[0]).addEventListener("pointerdown", function(e){
@@ -28057,6 +28752,7 @@ document.addEventListener("keydown", function(e){
   else if($("posterOverlay").classList.contains("open")) closePoster();
   else if($("bookOverlay").classList.contains("open")) closeBook();
   else if($("whatsNewOverlay").classList.contains("open")) closeWhatsNew();
+  else if($("a2hsOverlay").classList.contains("open")) closeA2hs();
   else if($("transferOverlay").classList.contains("open")) closeTransfer();
 });
 updateStatAndStatus();
@@ -28507,10 +29203,13 @@ window.addEventListener("pagehide", function(){
    main stylesheet; this only toggles the classes. */
 (function(){
   var root = document.documentElement;
-  /* seq 51: the ticker stills while the page itself is
-     scrolling, but with one flip per gesture, not the
-     old stop-start: seq 50 let it run through page
-     scroll and the two motions compositing together
+  /* seq 51: decorations still while the page itself is
+     scrolling (seq 60 leaves only the header band
+     pausing for scroll; the flag, stars, Christmas
+     bulbs, brass shine, and ticker run through it), but
+     with one flip per gesture, not the
+     old stop-start: seq 50 let it all run through page
+     scroll and the motions compositing together
      glitched on Nathan's phone; the pre-50 version
      resumed 140ms after the last scroll event, which
      expired between momentum events and stuttered.
@@ -29052,9 +29751,9 @@ refreshPlaquePhotos();
        straight through page scroll on the home page —
        tw-page-scrolling no longer stills it (seq 51 had
        paused it there). The redraw is already capped at
-       ~30fps, and the ticker and other decorations still
-       pause for the scroll, so the flag is the one motion
-       compositing. Only a dialog covering the flag (or
+       ~30fps. (Seq 59/60 later let the stars, Christmas
+       bulbs, brass shine, and ticker run through scroll
+       too.) Only a dialog covering the flag (or
        it leaving the screen / the page hiding) stills it.
        The class watch below still fires on scroll-class
        flips, but start() is a no-op while running, so
