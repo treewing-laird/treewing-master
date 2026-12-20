@@ -237,7 +237,7 @@
      quick reopen or a fresh install minutes after the last
      use skipped the loading screen entirely. Both are gone,
      and the heartbeat key is cleared below. */
-  window.__twBuild = "2026-12-19-obituary-sweep";
+  window.__twBuild = "2026-12-19-stars-scroll-continuous";
   /* Monotonic build sequence for the automatic update
      system (see the twMasterData block and the auto-update
      section near the end of the main script). Bump this by
@@ -247,7 +247,7 @@
      slug can sort earlier), so this number is what an
      installed copy compares against the published master to
      decide whether a newer master exists. */
-  window.__twSeq = 55;
+  window.__twSeq = 59;
   window.__twCodeUpdater = 2;
   /* The ONLY reloads that skip the load page are the ones
      TreeWing itself asks for to rebuild the tree in place
@@ -3412,8 +3412,15 @@
   .sheet .frame .children,.sheet .frame .records{border-top-color:rgba(246,179,82,.55)}
   .sheet .frame details.more{border-top-color:rgba(246,179,82,.3)}
   .sheet .frame .kin{border-top-color:rgba(246,179,82,.3)}
+  /* the bubble header sticks to the top of the scrolling hollow
+     and everything else slides UNDER it: opaque ground, and a
+     z-index above every in-flow row that can scroll beneath it
+     (the Photos head/Add photo row, the pending-photo close X,
+     the Christmas lights) so no scrolled text ever paints over
+     the name — seq 57, after the Photos row rode over Michael
+     Laird's name mid-scroll at z-index:5 against the header's 4 */
   .sheet .row{display:flex;align-items:flex-start;gap:14px;
-    position:sticky;top:-14px;z-index:4;margin:-14px -14px 10px;
+    position:sticky;top:-14px;z-index:8;margin:-14px -14px 10px;
     padding:12px 44px 10px 14px;
     background:linear-gradient(180deg,#3a2511,#2e1c0d);
     border-bottom:1px solid rgba(246,179,82,.35);
@@ -3466,6 +3473,15 @@
   .chip.speculative{color:var(--spec);border-style:dashed;border-color:var(--spec);background:var(--spec-bg)}
   .chip.unknown{color:var(--unknown);border-style:dashed;border-color:var(--unknown);background:var(--unknown-bg)}
   .sheet .rel{color:var(--muted);font-size:.92rem;margin:6px 0 0;line-height:1.4;overflow-wrap:break-word}
+  /* the Obituary / Gravestone inscription hyperlink sits directly
+     under the name in the bubble header (sky-blue solid underline
+     from the .sheet a rule below); tapping it opens the obituary
+     bubble over this one */
+  .sheet .obit-link-row{margin:2px 0 0}
+  .sheet .obit-link-row[hidden]{display:none}
+  .sheet .obit-link-row a{display:inline-flex;align-items:center;
+    min-height:36px;padding:2px 0;font-weight:800;font-size:1rem;
+    line-height:1.3;overflow-wrap:break-word}
   .sheet .facts{margin:12px 0 0;font-size:.98rem;line-height:1.45;overflow-wrap:break-word}
   .sheet .facts p{margin:0 0 8px}
   .sheet .vitals{margin:0 0 4px;padding:2px 12px;border:1px solid var(--line);
@@ -3603,24 +3619,29 @@
     font-size:1rem;line-height:1.18}
   .sheet .child-grid .cmeta{display:block;color:var(--muted);font-size:.8rem;margin-top:2px;line-height:1.3}
   .sheet .sources{font-size:.88rem;color:var(--muted)}
-  .sheet .obit-block{margin:.9em 0;padding:.85em 1em;border:1px solid var(--line,rgba(120,90,40,.35));border-radius:10px;background:rgba(120,90,40,.07)}
-  .sheet .obit-head{margin:0 0 .5em;font-weight:700}
-  .sheet .obit-text{margin:0 0 .6em;line-height:1.6}
-  .sheet .obit-block .sources{margin:0}
+  .obit-viewer .obit-block{margin:.9em 0;padding:.85em 1em;border:1px solid var(--line,rgba(120,90,40,.35));border-radius:10px;background:rgba(120,90,40,.07)}
+  .obit-viewer .obit-head{margin:0 0 .5em;font-weight:700}
+  .obit-viewer .obit-text{margin:0 0 .6em;line-height:1.6}
+  .obit-viewer .obit-block .sources{margin:0;font-size:.88rem;color:var(--muted)}
   /* record photos in the bubble: thumbnails only — the full image
      loads when one is tapped, so the tree never carries them */
   .sheet .records{margin-top:14px;padding-top:12px;border-top:1.5px solid var(--brass)}
+  /* no z-index here or on the button: this row scrolls under
+     the sticky bubble header (.row, z-index:8) like everything
+     else in the hollow — giving it a z-index of its own is what
+     painted "Photos" over the flag and name mid-scroll */
   .sheet .records-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;
-    position:relative;z-index:5}
+    position:relative}
   .sheet .records-head h4{font-family:"Bitter",Georgia,serif;font-weight:900;
     font-size:1.12rem;margin:0;flex:1}
-  /* a finger-sized, unambiguous tap target: nothing overlays
-     it (frame pseudos are pointer-transparent, the head sits
-     above them), no double-tap-zoom delay, no text selection
-     stealing the tap, and the pressed state answers on
-     pointerdown, before the click lands */
+  /* a finger-sized, unambiguous tap target: the frame pseudos
+     are pointer-transparent so nothing steals the tap, no
+     double-tap-zoom delay, no text selection stealing it
+     either, and the pressed state answers on pointerdown,
+     before the click lands. Deliberately no z-index — the
+     sticky header must cover this pill as it scrolls under */
   .sheet .add-photo-btn{min-height:50px;min-width:150px;padding:10px 20px;
-    border-radius:999px;position:relative;z-index:5;
+    border-radius:999px;position:relative;
     border:1px solid var(--brass);background:var(--brass);color:#2b1608;
     font-weight:900;font-size:.98rem;flex:none;cursor:pointer;
     touch-action:manipulation;-webkit-tap-highlight-color:transparent;
@@ -5521,8 +5542,13 @@
   /* seq 51: every perpetual decoration stills while the
      page itself scrolls and while a dialog covers the
      home page — the ticker, header band, brass nameplate
-     shine sweeps, veteran stars, the flag's fallback
-     ripple, and the Christmas bulbs. The smoothing
+     shine sweeps, veteran stars, and the Christmas bulbs.
+     Seq 58 exception, at Nathan's ask: the flag keeps
+     moving through page scroll (its canvas cloth and,
+     when that is unavailable, this fallback ripple) —
+     only a dialog covering it stills it. Seq 59, same
+     ask: the silver veteran stars (and their sparkle
+     glints) twinkle through page scroll too. The smoothing
      script flips tw-page-scrolling once per scroll
      gesture (320ms after the last scroll event, so
      momentum cannot stop-start it the way the old 140ms
@@ -5549,13 +5575,9 @@
   html.tw-overlay-open .tree-pinch-hint::after,
   html.tw-page-scrolling .tree-pinch-hint::after,
   html.tw-overlay-open .veterans-bubble-title .vet-star,
-  html.tw-page-scrolling .veterans-bubble-title .vet-star,
   html.tw-overlay-open .veterans-bubble-title .vet-star::before,
-  html.tw-page-scrolling .veterans-bubble-title .vet-star::before,
   html.tw-overlay-open .veterans-bubble-title .vet-star::after,
-  html.tw-page-scrolling .veterans-bubble-title .vet-star::after,
   html.tw-overlay-open .veterans-flag .vf-ripple,
-  html.tw-page-scrolling .veterans-flag .vf-ripple,
   html.tw-page-scrolling .xmas-lights i,
   .xmas-lights.tw-anim-paused i{
     animation-play-state:paused}
@@ -6321,6 +6343,7 @@
           <h3 id="sheetName"></h3>
           <img class="ph-thumb name-medal" id="sheetMedal" data-purple-heart alt="Purple Heart medal" title="Purple Heart" draggable="false" decoding="async" hidden>
         </div>
+        <p class="obit-link-row" id="sheetObitRow" hidden><a href="#" id="sheetObitLink">Obituary</a></p>
         <p class="rel" id="sheetRel"></p>
         <p class="branch-line" id="sheetBranchLine" hidden></p>
       </div>
@@ -6387,6 +6410,20 @@
     </div>
   </div>
  </div>
+</div>
+
+<div class="conflict-viewer obit-viewer" id="obituaryViewer" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+  <div class="cv-card">
+    <div class="cv-bar">
+      <button type="button" class="cv-back" id="obBack">&lsaquo; Back</button>
+      <span class="cv-count" id="obCount"></span>
+      <button type="button" class="xclose" id="obClose" aria-label="Close obituary">✕</button>
+    </div>
+    <div class="cv-body">
+      <h4 class="cv-title" id="obTitle" tabindex="-1"></h4>
+      <div id="obBody"></div>
+    </div>
+  </div>
 </div>
 
 <div class="conflict-viewer" id="conflictViewer" role="dialog" aria-modal="true" aria-labelledby="cvTitle">
@@ -7366,7 +7403,7 @@
           the web link is always current.
      =========================================================== -->
 <script type="application/json" id="twMasterData">
-{"twMaster":1,"build":"2026-12-19-obituary-sweep","seq":55,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
+{"twMaster":1,"build":"2026-12-19-stars-scroll-continuous","seq":59,"baseSeq":1,"whatsNew":"","whatsNewLog":[],"delta":{"added":[],"edits":{},"removed":[],"customBranches":[],"marriages":[],"photos":[],"deletedAdded":[],"deletedPhotos":[{"id":"phmxs8xfjzjg67nobx","personKey":"b:Nathan Laird#0","personName":"Nathan Laird"}],"hiddenPhotos":[{"id":"master-nathan-laird-tent-sunrise-photo","personKey":"b:Nathan Laird#0","personName":"Nathan Laird","title":"Nathan Laird","caption":"Tent at sunrise by the lake.","full":"","bakedIn":true}],"revertedEdits":[],"context":{"added":[],"customBranches":[]}}}
 </script>
 
 <script>
@@ -8988,9 +9025,10 @@ setNode("Elizabeth Reuter", {"note": "m. Anthony Esper 24 Oct 1871 · d. 13 Nov 
 setNode("Frank Reuter", {"note": "alive, age 96, in 1922 · origin not found", "detail": "Elizabeth Reuter's father, alive aged 96 in 1922, so born about 1825/26, who 'arrived in a very early day' per the 1922 Detroit history. His exact birth, birthplace, immigration, parents, and death after 1922 were not found in the December 2026 sweep. The Endorf Francis Xavier Reuter (1795–1848) cannot be Elizabeth's father and is at most a speculative candidate for Frank's."});
 setNode("Elizabeth Korte", {"note": "emigrated Germany to Dearborn 1847 (probable)", "detail": "Elizabeth Reuter's mother, firmed up in December 2026: Elizabeth Korte, 1831–1900, sister of Wilhelm Korte (1836–1878), emigrated from Germany to Dearborn in 1847 with her parents and five siblings (probable, from a Korte cousin's comment on Irene Reuter Madar's obituary, consistent with the Dearborn Historical Museum portrait caption naming Frank Reuter, his wife Elizabeth Korte, and children Elizabeth and Peter). Irene Madar's research files are a prime next source for this line."});
 setNode("Veronica Elizabeth Esper", {"detail": "Daughter of Anthony Esper and Elizabeth Reuter, wife of William John Horger. She had nine brothers and sisters; her brother Joseph N. Esper had seven children by Emma Horger."});
-setNode("Gordon Henry Pocock", {"detail": "Gordon served as a Marine PFC with Company C, 5th Amphibious Tractor Battalion, and received a Purple Heart. His battalion fought at Saipan, Tinian, and Iwo Jima; whether Gordon personally was at Iwo Jima — the family rumor says he was wounded there — is unproven until his Marine service file is read. He married Bernice Robak on 27 January 1951 in Windsor, Ontario; the record lists him as a bachelor, a Baptist, and a farmer, which settles the old question of a prior marriage. His brother James Walter Pocock (1933–2010) served in the US Army; his sister Lilly Reid predeceased him (proven by his 2007 obituary, transcribed below) — probably the Lilly Emma Pocock of the Platt tree, whose 1919–1991 dates remain speculative with a marriage-date conflict. His burial was earlier recorded as Woodmere Cemetery, Detroit, but the VA Veterans Legacy Memorial page now shows no resting-place information for him, so Woodmere is probable and conflicting until the interment record itself is re-read — not settled. "});
-/* Gordon's full obituary, found 19 December 2026 — shown in his
-   bubble's More details, above Sources. Text only, no asset. */
+setNode("Gordon Henry Pocock", {"detail": "Gordon served as a Marine PFC with Company C, 5th Amphibious Tractor Battalion, and received a Purple Heart. His battalion fought at Saipan, Tinian, and Iwo Jima; whether Gordon personally was at Iwo Jima — the family rumor says he was wounded there — is unproven until his Marine service file is read. He married Bernice Robak on 27 January 1951 in Windsor, Ontario; the record lists him as a bachelor, a Baptist, and a farmer, which settles the old question of a prior marriage. His brother James Walter Pocock (1933–2010) served in the US Army; his sister Lilly Reid predeceased him (proven by his 2007 obituary — tap the Obituary link under his name) — probably the Lilly Emma Pocock of the Platt tree, whose 1919–1991 dates remain speculative with a marriage-date conflict. His burial was earlier recorded as Woodmere Cemetery, Detroit, but the VA Veterans Legacy Memorial page now shows no resting-place information for him, so Woodmere is probable and conflicting until the interment record itself is re-read — not settled. "});
+/* Gordon's full obituary, found 19 December 2026 — behind the
+   Obituary hyperlink under his name in his bubble (seq 56).
+   Text only, no asset. */
 find("Gordon Henry Pocock").obituary = {
   title: "Obituary — Livingston County Daily Press and Argus, 3 May 2007",
   text: "POCOCK, GORDON Fowlerville, MI, died April 30, 2007 at the age of 82. Gordon was born April 6, 1925 to Walter and Margaret (Farmer) Pocock in Detroit. He married Bernice Robak January 27, 1951 in Windsor, Ontario and she survives. Gordon is also survived by a son, Mark (Christine) Pocock of Howell; four daughters; Darlene (Michael) Laird of White Lake, Katherine (Robert) Hornberger of Detroit, Annette (Anthony) Dubanik of Howell and Lydia Phillips of Jackson, MI; one brother, James Pocock of Gainesville, GA; 15 grandchildren and 7 great-grandchildren. He is preceded in death by a sister, Lilly Reid. A Healing Farewell will take place at 11:00 AM on Friday May 4, 2007 at Borek Jennings Funeral Home Lamb Chapel, Howell … with Rev. June Westgate officiating. Memorial contributions are suggested to Howell American Legion Post 141…",
@@ -8998,8 +9036,9 @@ find("Gordon Henry Pocock").obituary = {
 };
 /* Obituary sweep, 19 December 2026: every deceased name on the
    tree was searched; these 19 finds (14 newspaper obituaries,
-   5 gravestone inscriptions labelled as such) go in each
-   person's bubble More details, like Gordon's above. Gordon,
+   5 gravestone inscriptions labelled as such) sit behind the
+   Obituary / Gravestone inscription hyperlink under each
+   person's name in their bubble, like Gordon's above. Gordon,
    Thomas D. Marsh and Dr. William H. Marsh already had theirs.
    Text only, no assets. */
 (function(){
@@ -9538,6 +9577,7 @@ function navUndo(entry){
       closeBubble(!(navTop() && navTop().kind === "bubble"));
       break;
     case "place": closePlace(); break;
+    case "obituary": closeObituary(); break;
     case "record": closeRecord(); break;
     case "conflict": closeConflict(true); break;
     case "notes": closeNotes(); break;
@@ -9585,6 +9625,11 @@ function navRedo(entry){
     case "place":
       if(entry.placeId) openPlace(entry.placeId, entry.placeText);
       break;
+    case "obituary": {
+      var obNode = byId[entry.personId];
+      if(obNode) openObituary(obNode);
+      break;
+    }
     case "record":
       if(entry.recordList) openRecord(entry.recordList,
                                       entry.recordIndex || 0);
@@ -9630,6 +9675,10 @@ function navApplyTop(){
     navRedo(top);
   else if(top.kind === "place" &&
           !document.getElementById("placeViewer")
+            .classList.contains("open"))
+    navRedo(top);
+  else if(top.kind === "obituary" &&
+          !document.getElementById("obituaryViewer")
             .classList.contains("open"))
     navRedo(top);
   else if(top.kind === "record" &&
@@ -9751,7 +9800,7 @@ function goHome(){
   closeMenu();
   ["editorOverlay","branchOverlay","aboutOverlay","recipesOverlay","notesOverlay",
    "otdOverlay","relOverlay","posterOverlay","bookOverlay","transferOverlay","confirmOverlay",
-   "placeViewer","recordViewer","conflictViewer"].forEach(function(id){
+   "placeViewer","recordViewer","conflictViewer","obituaryViewer"].forEach(function(id){
     document.getElementById(id).classList.remove("open");
   });
   confirmCb = null;
@@ -15525,7 +15574,8 @@ document.addEventListener("scroll", function(){
 document.addEventListener("pointerdown", function(e){
   if(!sheet.classList.contains("open") && !pendingBubbleOpen) return;
   if(e.target.closest("#sheet") || e.target.closest(".person,.plate")
-     || e.target.closest("#recordViewer") || e.target.closest("#placeViewer")) return;
+     || e.target.closest("#recordViewer") || e.target.closest("#placeViewer")
+     || e.target.closest("#obituaryViewer")) return;
   /* inside the tree, the gesture handler decides: a tap on the sky
      closes the bubble, but a drag or pinch leaves it following along */
   if(e.target.closest(".viewport")) return;
@@ -17711,6 +17761,81 @@ function resetMapZoom(){
   }, {passive:false});
 })();
 
+/* ---------- obituary bubble ----------
+   Seq 56 (Nathan, 19 Dec 2026): the obituary no longer sits in
+   More details. A sky-blue hyperlink directly under the person's
+   name in their bubble — "Obituary", or "Gravestone inscription"
+   for the five stones — opens this panel over the person bubble
+   with the full text, source and date line. Back, the back
+   button, the X, Escape, or a tap outside closes the panel
+   first and lands back on the person bubble. Thomas D. Marsh
+   and Dr. William H. Marsh hold their obituaries as clipping
+   photos; their panel text is the clipping transcription, and
+   the photo itself stays in Photos as before. */
+var OBIT_RECORD_BY_NAME = {"Thomas D. Marsh":"tdMarshObit",
+                           "William H. Marsh":"drWilliamObit"};
+function obituaryFor(node){
+  if(!node || isPlaceholder(node)) return null;
+  if(node.obituary)
+    return {label: /^Gravestone/.test(node.obituary.title)
+              ? "Gravestone inscription" : "Obituary",
+            title: node.obituary.title, text: node.obituary.text,
+            source: node.obituary.source || null};
+  var r = RECORD_IMAGES[OBIT_RECORD_BY_NAME[node.name]];
+  if(!r) return null;
+  return {label: "Obituary", title: r.title,
+          text: String(r.caption || "")
+                  .replace(/^Transcription:\s*/, "")
+                  .replace(/^[\u201c"]/, "").replace(/[\u201d"]$/, ""),
+          source: r.source ? [r.source, null] : null};
+}
+function openObituary(node){
+  var ob = obituaryFor(node); if(!ob) return;
+  bubblePinned = true;
+  document.getElementById("obTitle").textContent = node.name;
+  document.getElementById("obCount").textContent = ob.label;
+  var paras = String(ob.text).split(/\n+/)
+    .filter(function(t){ return t.trim(); });
+  var html = '<div class="obit-block"><p class="obit-head">'
+    + esc(ob.title) + '</p>'
+    + paras.map(function(t, i){
+        return '<p class="obit-text">'
+          + (i === 0 ? "\u201c" : "") + esc(t)
+          + (i === paras.length - 1 ? "\u201d" : "") + '</p>';
+      }).join("")
+    + (ob.source
+        ? '<p class="sources">Source: '
+          + (ob.source[1]
+              ? '<a href="' + esc(ob.source[1])
+                + '" target="_blank" rel="noopener noreferrer">'
+                + esc(ob.source[0]) + '</a>'
+              : esc(ob.source[0]))
+          + '</p>' : '')
+    + '</div>';
+  document.getElementById("obBody").innerHTML = html;
+  var viewer = document.getElementById("obituaryViewer");
+  var wasOpen = viewer.classList.contains("open");
+  viewer.classList.add("open");
+  if(!wasOpen) navPush({kind:"obituary", personId:node.id});
+  viewer.querySelector(".cv-card").scrollTop = 0;
+  fitBubbleText(viewer);
+}
+function closeObituary(){
+  if(!document.getElementById("obituaryViewer")
+       .classList.contains("open")) return;
+  if(navCloseState("obituary")) return;
+  document.getElementById("obituaryViewer").classList.remove("open");
+}
+document.getElementById("obClose").addEventListener("click", closeObituary);
+document.getElementById("obBack").addEventListener("click", closeObituary);
+document.getElementById("obituaryViewer").addEventListener("click", function(e){
+  if(e.target === this) closeObituary(); /* tap outside goes back */
+});
+document.getElementById("sheetObitLink").addEventListener("click", function(e){
+  e.preventDefault();
+  if(currentBubbleNode) openObituary(currentBubbleNode);
+});
+
 function showPerson(node, scrollToCard, anchorEl, opts){
   opts = opts || {};
   var navWasOpen = sheet.classList.contains("open");
@@ -17781,6 +17906,15 @@ function showPerson(node, scrollToCard, anchorEl, opts){
                      node.grade.charAt(0).toUpperCase()+node.grade.slice(1);
   document.getElementById("sheetName").textContent =
     isPlaceholder(node) ? "Unknown " + node.place : node.name;
+  var sheetOb = obituaryFor(node);
+  var sheetObRow = document.getElementById("sheetObitRow");
+  sheetObRow.hidden = !sheetOb;
+  if(sheetOb){
+    var sheetObLink = document.getElementById("sheetObitLink");
+    sheetObLink.textContent = sheetOb.label;
+    sheetObLink.setAttribute("aria-label",
+      sheetOb.label + " for " + node.name);
+  }
   document.getElementById("sheetMedal").hidden =
     node.name !== "Gordon Henry Pocock";
   document.getElementById("sheetRel").textContent = relation(node);
@@ -17845,16 +17979,6 @@ function showPerson(node, scrollToCard, anchorEl, opts){
   var more = "";
   if(node.note) more += "<p>"+esc(node.note.charAt(0).toUpperCase()+node.note.slice(1))+".</p>";
   if(node.detail) more += "<p>"+esc(node.detail)+"</p>";
-  if(node.obituary){
-    more += '<div class="obit-block"><p class="obit-head">'
-      + esc(node.obituary.title) + '</p><p class="obit-text">\u201c'
-      + esc(node.obituary.text) + '\u201d</p>'
-      + (node.obituary.source
-        ? '<p class="sources">Source: <a href="' + esc(node.obituary.source[1])
-          + '" target="_blank" rel="noopener noreferrer">'
-          + esc(node.obituary.source[0]) + '</a></p>' : '')
-      + '</div>';
-  }
   if(node.sources && node.sources.length){
     more += '<p class="sources">Sources: ' + node.sources.map(function(s){
       return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer">'
@@ -18166,7 +18290,8 @@ document.addEventListener("keydown",function(e){
   /* one layer per Escape: mark it handled so the dialog Escape
      handler below doesn't also close the panel underneath a
      photo card (Sharon's Recipes under its pinch-zoom viewer) */
-  if(document.getElementById("conflictViewer").classList.contains("open")){ e.preventDefault(); closeConflict(false); }
+  if(document.getElementById("obituaryViewer").classList.contains("open")){ e.preventDefault(); closeObituary(); }
+  else if(document.getElementById("conflictViewer").classList.contains("open")){ e.preventDefault(); closeConflict(false); }
   else if(document.getElementById("recordViewer").classList.contains("open")){ e.preventDefault(); closeRecord(); }
   else if(document.getElementById("placeViewer").classList.contains("open")){ e.preventDefault(); closePlace(); }
   else if(document.querySelector(".overlay.open")) return; /* dialog handler below owns this Escape */
@@ -28908,7 +29033,7 @@ refreshPlaquePhotos();
     if(running || !texture) return;
     if(mq && mq.matches) return;
     /* resume the wave where it froze, not from zero:
-       a scroll or dialog pause must not snap the cloth */
+       a dialog or off-screen pause must not snap the cloth */
     if(t0 && pausedAt) t0 += performance.now() - pausedAt;
     pausedAt = 0;
     lastDraw = 0;
@@ -28923,15 +29048,19 @@ refreshPlaquePhotos();
     raf = 0;
   }
   function sync(){
-    /* a dialog over the home page covers the flag too,
-       and while the page itself scrolls the redraws
-       compete with the scroll and the ticker: still
-       the cloth for both (seq 51). The class watch
-       below already fires on tw-page-scrolling flips,
-       once per gesture. */
+    /* seq 58, at Nathan's ask: the cloth keeps rippling
+       straight through page scroll on the home page —
+       tw-page-scrolling no longer stills it (seq 51 had
+       paused it there). The redraw is already capped at
+       ~30fps, and the ticker and other decorations still
+       pause for the scroll, so the flag is the one motion
+       compositing. Only a dialog covering the flag (or
+       it leaving the screen / the page hiding) stills it.
+       The class watch below still fires on scroll-class
+       flips, but start() is a no-op while running, so
+       the wave phase runs on uninterrupted. */
     var root = document.documentElement.classList;
-    var covered = root.contains("tw-overlay-open") ||
-      root.contains("tw-page-scrolling");
+    var covered = root.contains("tw-overlay-open");
     if(visible && !document.hidden && !covered) start();
     else stop();
   }
