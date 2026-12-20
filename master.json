@@ -8,41 +8,38 @@
   "delta": {
     "added": [],
     "edits": {},
-    "revertedEdits": [],
     "removed": [],
     "customBranches": [],
     "marriages": [],
     "photos": [],
     "deletedAdded": [],
     "deletedPhotos": [
-      "master-nathan-laird-tent-sunrise-photo",
-      "master-nathan-laird-tent-sunrise-photo"
+      {
+        "id": "phmxs8xfjzjg67nobx",
+        "personKey": "b:Nathan Laird#0",
+        "personName": "Nathan Laird"
+      },
+      {
+        "id": "phmxv76t61aysovudf",
+        "personKey": "b:Sharon Laird Steck#0",
+        "personName": "Sharon Laird Steck"
+      }
     ],
     "hiddenPhotos": [
       {
         "id": "master-nathan-laird-tent-sunrise-photo",
-        "title": "",
-        "caption": "",
         "personKey": "b:Nathan Laird#0",
         "personName": "Nathan Laird",
-        "bakedIn": true,
-        "context": "master"
+        "title": "Nathan Laird",
+        "caption": "Tent at sunrise by the lake.",
+        "full": "",
+        "bakedIn": true
       }
     ],
-    "photoCaptions": {},
-    "spousePhotos": {},
-    "photoOrder": {},
-    "sourcePhotos": [],
-    "deletedSourcePhotos": [],
-    "hiddenSourcePhotos": [],
-    "sourcePhotoCaptions": {},
-    "sourcePhotoOrder": {},
-    "deletedFamilies": [],
-    "restoredFamilies": [],
-    "familyPhotos": [],
-    "deletedFamilyPhotos": [],
-    "familyPhotoCaptions": {},
-    "familyPhotoOrder": {},
-    "familySettings": {}
+    "revertedEdits": [],
+    "context": {
+      "added": [],
+      "customBranches": []
+    }
   }
 }
